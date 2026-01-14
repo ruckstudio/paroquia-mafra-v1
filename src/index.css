@@ -1,96 +1,136 @@
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* 
+  Portal da Paróquia de Santo André de Mafra
+  Design System: Heritage Modern
+  
+  Equilibra o património histórico da Basílica de Mafra (UNESCO) 
+  com uma estética contemporânea minimalista.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
+    /* Heritage Stone - Tons da pedra da Basílica */
+    --heritage-stone: 30 27% 13%;
+    --heritage-stone-light: 30 15% 25%;
+    --heritage-stone-muted: 30 10% 45%;
+    
+    /* Heritage Marble - Tons do mármore */
+    --heritage-marble: 40 33% 96%;
+    --heritage-marble-warm: 38 40% 92%;
+    --heritage-marble-cool: 45 20% 98%;
+    
+    /* Heritage Gold - Dourado litúrgico */
+    --heritage-gold: 43 52% 59%;
+    --heritage-gold-light: 43 60% 70%;
+    --heritage-gold-dark: 43 45% 45%;
+    
+    /* Liturgical Colors */
+    --liturgy-green: 142 40% 35%;
+    --liturgy-purple: 280 35% 40%;
+    --liturgy-red: 0 65% 45%;
+    --liturgy-white: 0 0% 98%;
+    --liturgy-rose: 350 45% 65%;
+    
+    /* Semantic Tokens */
+    --background: var(--heritage-marble);
+    --foreground: var(--heritage-stone);
+    
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
+    --card-foreground: var(--heritage-stone);
+    
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
+    --popover-foreground: var(--heritage-stone);
+    
+    --primary: var(--heritage-stone);
+    --primary-foreground: var(--heritage-marble);
+    
+    --secondary: var(--heritage-marble-warm);
+    --secondary-foreground: var(--heritage-stone);
+    
+    --muted: 40 20% 90%;
+    --muted-foreground: var(--heritage-stone-muted);
+    
+    --accent: var(--heritage-gold);
+    --accent-foreground: var(--heritage-stone);
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: var(--heritage-gold);
+    
+    --radius: 0.375rem;
+    
+    /* Component-specific tokens */
+    --header-bg: 0 0% 100%;
+    --header-border: 40 20% 90%;
+    --footer-bg: var(--heritage-stone);
+    --footer-foreground: var(--heritage-marble);
+    
     --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-foreground: var(--heritage-stone);
+    --sidebar-primary: var(--heritage-stone);
+    --sidebar-primary-foreground: var(--heritage-marble);
+    --sidebar-accent: var(--heritage-marble-warm);
+    --sidebar-accent-foreground: var(--heritage-stone);
+    --sidebar-border: 40 20% 90%;
+    --sidebar-ring: var(--heritage-gold);
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 30 20% 8%;
+    --foreground: 40 33% 96%;
+    
+    --card: 30 20% 10%;
+    --card-foreground: 40 33% 96%;
+    
+    --popover: 30 20% 10%;
+    --popover-foreground: 40 33% 96%;
+    
+    --primary: var(--heritage-marble);
+    --primary-foreground: var(--heritage-stone);
+    
+    --secondary: 30 15% 18%;
+    --secondary-foreground: 40 33% 96%;
+    
+    --muted: 30 15% 18%;
+    --muted-foreground: 30 10% 60%;
+    
+    --accent: var(--heritage-gold);
+    --accent-foreground: var(--heritage-stone);
+    
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 30 15% 20%;
+    --input: 30 15% 20%;
+    --ring: var(--heritage-gold);
+    
+    --header-bg: 30 20% 10%;
+    --header-border: 30 15% 18%;
+    --footer-bg: 30 25% 6%;
+    --footer-foreground: 40 33% 96%;
+    
+    --sidebar-background: 30 20% 10%;
+    --sidebar-foreground: 40 33% 96%;
+    --sidebar-primary: var(--heritage-gold);
+    --sidebar-primary-foreground: var(--heritage-stone);
+    --sidebar-accent: 30 15% 18%;
+    --sidebar-accent-foreground: 40 33% 96%;
+    --sidebar-border: 30 15% 20%;
+    --sidebar-ring: var(--heritage-gold);
   }
 }
 
@@ -98,8 +138,117 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
-
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-semibold tracking-tight;
+  }
+  
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+  
+  h4 {
+    @apply text-xl md:text-2xl;
+  }
+}
+
+@layer components {
+  .heritage-section {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+  
+  .heritage-container {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .heritage-card {
+    @apply bg-card rounded-lg border border-border shadow-sm 
+           transition-shadow duration-300 hover:shadow-md;
+  }
+  
+  .heritage-btn {
+    @apply inline-flex items-center justify-center gap-2 
+           px-6 py-3 rounded-md font-medium
+           transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2 
+           focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+  
+  .heritage-btn-primary {
+    @apply heritage-btn bg-primary text-primary-foreground 
+           hover:bg-heritage-stone-light;
+  }
+  
+  .heritage-btn-secondary {
+    @apply heritage-btn bg-secondary text-secondary-foreground 
+           hover:bg-heritage-marble-warm border border-border;
+  }
+  
+  .heritage-btn-accent {
+    @apply heritage-btn bg-accent text-accent-foreground 
+           hover:bg-heritage-gold-light;
+  }
+  
+  .heritage-link {
+    @apply text-accent hover:text-heritage-gold-dark 
+           underline-offset-4 hover:underline transition-colors;
+  }
+  
+  .liturgy-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full 
+           text-xs font-medium uppercase tracking-wider;
+  }
+  
+  .liturgy-green {
+    @apply bg-liturgy-green/15 text-liturgy-green;
+  }
+  
+  .liturgy-purple {
+    @apply bg-liturgy-purple/15 text-liturgy-purple;
+  }
+  
+  .liturgy-red {
+    @apply bg-liturgy-red/15 text-liturgy-red;
+  }
+  
+  .liturgy-white {
+    @apply bg-gray-100 text-gray-700 border border-gray-200;
+  }
+  
+  .liturgy-rose {
+    @apply bg-liturgy-rose/15 text-liturgy-rose;
+  }
+}
+
+/* Decorative elements inspired by baroque patterns */
+@layer utilities {
+  .heritage-divider {
+    @apply relative;
+  }
+  
+  .heritage-divider::after {
+    content: "";
+    @apply absolute left-1/2 -translate-x-1/2 w-16 h-0.5 
+           bg-gradient-to-r from-transparent via-accent to-transparent;
+  }
+  
+  .heritage-ornament {
+    @apply text-accent/60;
   }
 }
