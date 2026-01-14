@@ -1,10 +1,10 @@
-@import "@fontsource/cormorant-garamond/400.css";
-@import "@fontsource/cormorant-garamond/500.css";
-@import "@fontsource/cormorant-garamond/600.css";
-@import "@fontsource/cormorant-garamond/700.css";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/source-sans-3/400.css";
+@import "@fontsource/source-sans-3/500.css";
+@import "@fontsource/source-sans-3/600.css";
 
 @tailwind base;
 @tailwind components;
@@ -30,10 +30,10 @@
     --heritage-marble-warm: 38 40% 92%;
     --heritage-marble-cool: 45 20% 98%;
     
-    /* Heritage Gold - Dourado litúrgico */
-    --heritage-gold: 43 52% 59%;
-    --heritage-gold-light: 43 60% 70%;
-    --heritage-gold-dark: 43 45% 45%;
+    /* Heritage Gold - Dourado litúrgico (mais saturado) */
+    --heritage-gold: 43 65% 55%;
+    --heritage-gold-light: 43 70% 68%;
+    --heritage-gold-dark: 43 55% 42%;
     
     /* Liturgical Colors */
     --liturgy-green: 142 40% 35%;
@@ -59,7 +59,7 @@
     --secondary-foreground: var(--heritage-stone);
     
     --muted: 40 20% 90%;
-    --muted-foreground: var(--heritage-stone-muted);
+    --muted-foreground: 30 15% 40%;
     
     --accent: var(--heritage-gold);
     --accent-foreground: var(--heritage-stone);
