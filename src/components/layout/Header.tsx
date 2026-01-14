@@ -71,31 +71,20 @@ export function Header() {
   const isActive = (href: string) => location.pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-header-border bg-header/95 backdrop-blur supports-[backdrop-filter]:bg-header/80">
+    <header className="sticky top-0 z-50 w-full border-b border-header-border bg-header/95 backdrop-blur supports-[backdrop-filter]:bg-header/80 shadow-sm">
       <div className="heritage-container">
-        {/* Top bar with contact info */}
-        <div className="hidden md:flex items-center justify-between py-2 text-sm text-muted-foreground border-b border-header-border">
-          <div className="flex items-center gap-4">
-            <span>📍 Terreiro D. João V, 2640-492 Mafra</span>
-            <span>📞 261 816 170</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span>Secretaria: Seg-Sex 9h30-12h30, 14h30-18h</span>
-          </div>
-        </div>
-
-        {/* Main navigation */}
-        <nav className="flex items-center justify-between h-16 md:h-20">
+        {/* Main navigation - simplified without top bar */}
+        <nav className="flex items-center justify-between h-14 md:h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-primary text-primary-foreground">
-              <Church className="w-5 h-5 md:w-6 md:h-6" />
+            <div className="flex items-center justify-center w-11 h-11 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-heritage-stone to-heritage-stone-light text-primary-foreground shadow-md group-hover:shadow-lg transition-shadow">
+              <Church className="w-6 h-6 md:w-7 md:h-7" />
             </div>
             <div className="flex flex-col">
-              <span className="font-serif font-semibold text-lg md:text-xl text-foreground leading-tight">
+              <span className="font-serif font-bold text-lg md:text-xl text-foreground leading-tight tracking-tight">
                 Paróquia de Mafra
               </span>
-              <span className="text-xs text-muted-foreground hidden sm:block">
+              <span className="text-xs text-muted-foreground hidden sm:block font-medium">
                 Santo André • Diocese de Lisboa
               </span>
             </div>
@@ -161,7 +150,7 @@ export function Header() {
 
           {/* CTA Button */}
           <div className="hidden md:flex items-center gap-4">
-            <Button asChild variant="default" className="bg-accent text-accent-foreground hover:bg-heritage-gold-dark">
+            <Button asChild variant="default" className="bg-accent text-accent-foreground hover:bg-heritage-gold-dark shadow-gold hover:scale-[1.02] transition-all duration-200">
               <Link to="/liturgia/horarios">
                 <Cross className="w-4 h-4 mr-2" />
                 Horários de Missas

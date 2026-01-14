@@ -87,15 +87,15 @@ const mockProximosEventos = [
 ];
 
 const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5 },
+  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
 };
 
 const staggerContainer = {
   animate: {
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.15,
     },
   },
 };
@@ -103,58 +103,99 @@ const staggerContainer = {
 const Index = () => {
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-heritage-gradient" />
-        
-        {/* Decorative pattern overlay */}
+      {/* Hero Section - Impactante */}
+      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
+        {/* Background image with overlay */}
         <div 
-          className="absolute inset-0 opacity-5"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+            backgroundImage: `url('https://images.unsplash.com/photo-1548625149-fc4a29cf7092?q=80&w=2070&auto=format&fit=crop')`,
+          }}
+        />
+        
+        {/* Dark gradient overlay for text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-heritage-stone/80 via-heritage-stone/70 to-heritage-stone/90" />
+        
+        {/* Subtle pattern overlay */}
+        <div 
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
           }}
         />
 
-        <div className="heritage-container relative z-10 text-center py-16">
+        <div className="heritage-container relative z-10 text-center py-20">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-4xl mx-auto"
           >
+            {/* UNESCO Badge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-accent/20 backdrop-blur-sm border border-accent/30"
+            >
+              <span className="text-accent font-semibold text-sm tracking-wide uppercase">
+                ✦ Património Mundial da UNESCO ✦
+              </span>
+            </motion.div>
+
             {/* Ornament */}
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="h-px w-16 bg-gradient-to-r from-transparent to-accent" />
-              <Church className="w-8 h-8 text-accent" />
-              <div className="h-px w-16 bg-gradient-to-l from-transparent to-accent" />
+            <div className="flex items-center justify-center gap-4 mb-8">
+              <div className="h-px w-20 bg-gradient-to-r from-transparent to-accent" />
+              <Church className="w-10 h-10 text-accent drop-shadow-lg" />
+              <div className="h-px w-20 bg-gradient-to-l from-transparent to-accent" />
             </div>
 
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground mb-4">
+            <h1 className="font-serif text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-6 drop-shadow-lg tracking-tight">
               Paróquia de Santo André
             </h1>
-            <p className="text-xl md:text-2xl text-heritage-gold-dark font-serif mb-2">
+            <p className="text-2xl md:text-3xl text-accent font-serif mb-3 drop-shadow-md">
               Mafra
             </p>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-              Servindo a comunidade há mais de 700 anos • Património Mundial da UNESCO
+            <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-10 drop-shadow-sm">
+              Servindo a comunidade há mais de 700 anos
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-heritage-gold-dark">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            >
+              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-heritage-gold-light shadow-gold hover:scale-[1.02] transition-all duration-200 text-base px-8">
                 <Link to="/liturgia/horarios">
                   <Clock className="w-5 h-5 mr-2" />
                   Horários de Missas
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="border-white/40 text-white hover:bg-white/10 hover:border-white/60 backdrop-blur-sm text-base px-8">
                 <Link to="/contacto">
                   Contactar Secretaria
                 </Link>
               </Button>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
+
+        {/* Scroll indicator */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        >
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            className="w-6 h-10 rounded-full border-2 border-white/40 flex items-start justify-center p-1.5"
+          >
+            <div className="w-1.5 h-2.5 bg-white/60 rounded-full" />
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* Liturgia do Dia - Quick Widget */}
@@ -238,19 +279,19 @@ const Index = () => {
               </p>
             </motion.div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
               {mockMissas.map((missa, index) => (
                 <motion.div key={index} variants={fadeInUp}>
-                  <Card className={`h-full ${missa.destaque ? 'border-accent shadow-gold' : ''}`}>
+                  <Card className={`h-full hover:shadow-heritage-lg hover:-translate-y-1 transition-all duration-300 ${missa.destaque ? 'border-accent shadow-gold ring-1 ring-accent/20' : 'border-border'}`}>
                     <CardContent className="p-6 text-center">
-                      <p className="text-sm font-medium text-muted-foreground mb-2">
+                      <p className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wide">
                         {missa.dia}
                       </p>
-                      <p className="font-serif text-3xl font-semibold text-foreground mb-2">
+                      <p className="font-serif text-4xl font-bold text-foreground mb-3">
                         {missa.hora}
                       </p>
                       <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                        <MapPin className="w-4 h-4" />
+                        <MapPin className="w-4 h-4 text-accent" />
                         {missa.local}
                       </div>
                     </CardContent>
@@ -260,7 +301,7 @@ const Index = () => {
             </div>
 
             <div className="text-center">
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="hover:border-accent hover:text-accent transition-colors">
                 <Link to="/liturgia/horarios">
                   Ver todos os horários
                   <ArrowRight className="w-4 h-4 ml-2" />
