@@ -7,6 +7,14 @@ import { Layout } from "@/components/layout";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 
+// Paróquia
+import Historia from "./pages/paroquia/Historia";
+import Templos from "./pages/paroquia/Templos";
+import Paroco from "./pages/paroquia/Paroco";
+
+// Liturgia
+import Horarios from "./pages/liturgia/Horarios";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -18,6 +26,15 @@ const App = () => (
         <Layout>
           <Routes>
             <Route path="/" element={<Index />} />
+            
+            {/* Paróquia */}
+            <Route path="/paroquia/historia" element={<Historia />} />
+            <Route path="/paroquia/templos" element={<Templos />} />
+            <Route path="/paroquia/paroco" element={<Paroco />} />
+            
+            {/* Liturgia */}
+            <Route path="/liturgia/horarios" element={<Horarios />} />
+            
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
