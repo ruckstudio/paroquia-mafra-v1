@@ -11,7 +11,6 @@ import {
   MapPin,
   Bell
 } from "lucide-react";
-import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -103,7 +102,7 @@ const staggerContainer = {
 
 const Index = () => {
   return (
-    <Layout>
+    <>
       {/* Hero Section */}
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
         {/* Background gradient */}
@@ -517,7 +516,7 @@ const Index = () => {
           </motion.div>
         </div>
       </section>
-    </Layout>
+    </>
   );
 };
 
