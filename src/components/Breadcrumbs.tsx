@@ -19,6 +19,7 @@ const routeLabels: BreadcrumbConfig = {
   "historia": "História",
   "paroco": "Pároco",
   "templos": "Templos",
+  "galeria": "Galeria",
   "equipa": "Equipa Pastoral",
   "liturgia": "Liturgia",
   "horarios": "Horários",

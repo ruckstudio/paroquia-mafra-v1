@@ -11,6 +11,7 @@ import NotFound from "./pages/NotFound";
 import Historia from "./pages/paroquia/Historia";
 import Templos from "./pages/paroquia/Templos";
 import Paroco from "./pages/paroquia/Paroco";
+import Galeria from "./pages/paroquia/Galeria";
 
 // Liturgia
 import Horarios from "./pages/liturgia/Horarios";
@@ -31,6 +32,7 @@ const App = () => (
             <Route path="/paroquia/historia" element={<Historia />} />
             <Route path="/paroquia/templos" element={<Templos />} />
             <Route path="/paroquia/paroco" element={<Paroco />} />
+            <Route path="/paroquia/galeria" element={<Galeria />} />
             
             {/* Liturgia */}
             <Route path="/liturgia/horarios" element={<Horarios />} />
