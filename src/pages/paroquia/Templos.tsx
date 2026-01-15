@@ -4,6 +4,7 @@ import { MapPin, Clock, Phone, Mail, Calendar, ExternalLink, Church } from "luci
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import PageHero from "@/components/PageHero";
 
 const templos = [
   {
@@ -132,29 +133,13 @@ const Templos = () => {
   return (
     <>
       {/* Hero */}
-      <section className="bg-heritage-gradient py-16 md:py-24">
-        <div className="heritage-container text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="h-px w-12 bg-gradient-to-r from-transparent to-accent" />
-              <Church className="w-8 h-8 text-accent" />
-              <div className="h-px w-12 bg-gradient-to-l from-transparent to-accent" />
-            </div>
-            <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mb-4">
-              Nossos Templos
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A Paróquia de Santo André de Mafra possui 8 templos, incluindo a 
-              majestosa Basílica do Palácio Nacional (Património Mundial UNESCO) 
-              e a histórica Igreja Matriz de Santo André.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        icon={Church}
+        title="Nossos Templos"
+        description="A Paróquia de Santo André de Mafra possui 8 templos, incluindo a majestosa Basílica do Palácio Nacional (Património Mundial UNESCO) e a histórica Igreja Matriz de Santo André."
+        badge="8 Locais de Culto"
+        backgroundImage="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?q=80&w=2070&auto=format&fit=crop"
+      />
 
       {/* Templos em Destaque */}
       <section className="heritage-section">
