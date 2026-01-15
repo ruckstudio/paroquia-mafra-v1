@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { BookOpen, Church, Landmark, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import PageHero from "@/components/PageHero";
 
 const timelineEvents = [
   {
@@ -62,27 +63,13 @@ const Historia = () => {
   return (
     <>
       {/* Hero */}
-      <section className="bg-heritage-gradient py-16 md:py-24">
-        <div className="heritage-container text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="h-px w-12 bg-gradient-to-r from-transparent to-accent" />
-              <BookOpen className="w-8 h-8 text-accent" />
-              <div className="h-px w-12 bg-gradient-to-l from-transparent to-accent" />
-            </div>
-            <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mb-4">
-              Nossa História
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Mais de 700 anos de fé, tradição e serviço à comunidade de Mafra
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        icon={BookOpen}
+        title="Nossa História"
+        description="Mais de 700 anos de fé, tradição e serviço à comunidade de Mafra"
+        badge="Desde 1278"
+        backgroundImage="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?q=80&w=2070&auto=format&fit=crop"
+      />
 
       {/* Introdução */}
       <section className="heritage-section">
