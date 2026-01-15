@@ -3,32 +3,19 @@ import { Link } from "react-router-dom";
 import { User, Mail, Phone, Church, Heart, BookOpen, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import PageHero from "@/components/PageHero";
 
 const Paroco = () => {
   return (
     <>
       {/* Hero */}
-      <section className="bg-heritage-gradient py-16 md:py-24">
-        <div className="heritage-container text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="h-px w-12 bg-gradient-to-r from-transparent to-accent" />
-              <User className="w-8 h-8 text-accent" />
-              <div className="h-px w-12 bg-gradient-to-l from-transparent to-accent" />
-            </div>
-            <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mb-4">
-              O Nosso Pároco
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Padre Lourenço Lino, ao serviço da comunidade de Mafra
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        icon={User}
+        title="O Nosso Pároco"
+        description="Padre Lourenço Lino, ao serviço da comunidade de Mafra"
+        badge="Pastor da Comunidade"
+        backgroundImage="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2070&auto=format&fit=crop"
+      />
 
       {/* Perfil */}
       <section className="heritage-section">

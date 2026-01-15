@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import PageHero from "@/components/PageHero";
 
 // Dados mock - serão substituídos por dados do Supabase
 const horariosMissa = {
@@ -63,28 +64,13 @@ const Horarios = () => {
   return (
     <>
       {/* Hero */}
-      <section className="bg-heritage-gradient py-16 md:py-24">
-        <div className="heritage-container text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="h-px w-12 bg-gradient-to-r from-transparent to-accent" />
-              <Clock className="w-8 h-8 text-accent" />
-              <div className="h-px w-12 bg-gradient-to-l from-transparent to-accent" />
-            </div>
-            <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mb-4">
-              Horários das Celebrações
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Junte-se a nós em qualquer das nossas celebrações. Será sempre bem-vindo, 
-              seja paroquiano há anos ou esteja apenas de passagem.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        icon={Clock}
+        title="Horários das Celebrações"
+        description="Junte-se a nós em qualquer das nossas celebrações. Será sempre bem-vindo, seja paroquiano há anos ou esteja apenas de passagem."
+        badge="Celebrações Litúrgicas"
+        backgroundImage="https://images.unsplash.com/photo-1548625149-fc4a29cf7092?q=80&w=2070&auto=format&fit=crop"
+      />
 
       {/* Aviso */}
       {aviso.ativo && (
