@@ -1,0 +1,181 @@
+import { NavLink, useLocation } from "react-router-dom";
+import {
+  LayoutDashboard,
+  Mic,
+  FileText,
+  Bell,
+  Calendar,
+  Clock,
+  Settings,
+  LogOut,
+  ChevronLeft,
+  ChevronRight,
+  Church,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useAuth } from "@/contexts/AuthContext";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+
+interface AdminSidebarProps {
+  collapsed: boolean;
+  onToggle: () => void;
+}
+
+const navItems = [
+  { to: "/admin", icon: LayoutDashboard, label: "Dashboard", end: true },
+  { to: "/admin/homilias", icon: Mic, label: "Homilias" },
+  { to: "/admin/pedidos", icon: FileText, label: "Pedidos" },
+  { to: "/admin/avisos", icon: Bell, label: "Avisos" },
+  { to: "/admin/eventos", icon: Calendar, label: "Eventos" },
+  { to: "/admin/horarios", icon: Clock, label: "Horários" },
+];
+
+const settingsItems = [
+  { to: "/admin/configuracoes", icon: Settings, label: "Definições" },
+];
+
+export function AdminSidebar({ collapsed, onToggle }: AdminSidebarProps) {
+  const location = useLocation();
+  const { signOut, profile } = useAuth();
+
+  const isActive = (path: string, end?: boolean) => {
+    if (end) {
+      return location.pathname === path;
+    }
+    return location.pathname.startsWith(path);
+  };
+
+  const NavItem = ({
+    to,
+    icon: Icon,
+    label,
+    end,
+  }: {
+    to: string;
+    icon: typeof LayoutDashboard;
+    label: string;
+    end?: boolean;
+  }) => {
+    const active = isActive(to, end);
+
+    const content = (
+      <NavLink
+        to={to}
+        className={cn(
+          "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+          active
+            ? "bg-sidebar-accent text-sidebar-accent-foreground"
+            : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+        )}
+      >
+        <Icon className="h-5 w-5 shrink-0" />
+        {!collapsed && <span>{label}</span>}
+      </NavLink>
+    );
+
+    if (collapsed) {
+      return (
+        <Tooltip>
+          <TooltipTrigger asChild>{content}</TooltipTrigger>
+          <TooltipContent side="right" sideOffset={10}>
+            {label}
+          </TooltipContent>
+        </Tooltip>
+      );
+    }
+
+    return content;
+  };
+
+  return (
+    <aside
+      className={cn(
+        "fixed left-0 top-0 z-40 flex h-screen flex-col border-r border-sidebar-border bg-sidebar transition-all duration-300",
+        collapsed ? "w-16" : "w-64"
+      )}
+    >
+      {/* Header */}
+      <div className="flex h-16 items-center justify-between border-b border-sidebar-border px-4">
+        {!collapsed && (
+          <div className="flex items-center gap-2">
+            <Church className="h-6 w-6 text-accent" />
+            <span className="font-serif text-lg font-semibold text-sidebar-foreground">
+              Admin
+            </span>
+          </div>
+        )}
+        {collapsed && <Church className="mx-auto h-6 w-6 text-accent" />}
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={onToggle}
+          className={cn(
+            "h-8 w-8 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground",
+            collapsed && "mx-auto"
+          )}
+        >
+          {collapsed ? (
+            <ChevronRight className="h-4 w-4" />
+          ) : (
+            <ChevronLeft className="h-4 w-4" />
+          )}
+        </Button>
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 overflow-y-auto p-3">
+        <div className="space-y-1">
+          {navItems.map((item) => (
+            <NavItem key={item.to} {...item} />
+          ))}
+        </div>
+
+        <Separator className="my-4 bg-sidebar-border" />
+
+        <div className="space-y-1">
+          {settingsItems.map((item) => (
+            <NavItem key={item.to} {...item} />
+          ))}
+        </div>
+      </nav>
+
+      {/* Footer */}
+      <div className="border-t border-sidebar-border p-3">
+        {!collapsed && profile && (
+          <div className="mb-3 px-3">
+            <p className="truncate text-sm font-medium text-sidebar-foreground">
+              {profile.nome}
+            </p>
+          </div>
+        )}
+        
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              onClick={signOut}
+              className={cn(
+                "w-full justify-start gap-3 text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground",
+                collapsed && "justify-center px-0"
+              )}
+            >
+              <LogOut className="h-5 w-5 shrink-0" />
+              {!collapsed && <span>Sair</span>}
+            </Button>
+          </TooltipTrigger>
+          {collapsed && (
+            <TooltipContent side="right" sideOffset={10}>
+              Sair
+            </TooltipContent>
+          )}
+        </Tooltip>
+      </div>
+    </aside>
+  );
+}
