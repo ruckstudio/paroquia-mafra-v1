@@ -14,16 +14,285 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      avisos: {
+        Row: {
+          ativo: boolean | null
+          conteudo: string | null
+          created_at: string | null
+          created_by: string | null
+          data_expiracao: string | null
+          data_publicacao: string | null
+          id: string
+          link_url: string | null
+          tipo: string
+          titulo: string
+        }
+        Insert: {
+          ativo?: boolean | null
+          conteudo?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          data_expiracao?: string | null
+          data_publicacao?: string | null
+          id?: string
+          link_url?: string | null
+          tipo: string
+          titulo: string
+        }
+        Update: {
+          ativo?: boolean | null
+          conteudo?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          data_expiracao?: string | null
+          data_publicacao?: string | null
+          id?: string
+          link_url?: string | null
+          tipo?: string
+          titulo?: string
+        }
+        Relationships: []
+      }
+      eventos: {
+        Row: {
+          categoria: string
+          created_at: string | null
+          created_by: string | null
+          data_fim: string | null
+          data_inicio: string
+          descricao: string | null
+          id: string
+          imagem_url: string | null
+          inscricao_necessaria: boolean | null
+          limite_vagas: number | null
+          local: string
+          publicado: boolean | null
+          slug: string | null
+          titulo: string
+        }
+        Insert: {
+          categoria: string
+          created_at?: string | null
+          created_by?: string | null
+          data_fim?: string | null
+          data_inicio: string
+          descricao?: string | null
+          id?: string
+          imagem_url?: string | null
+          inscricao_necessaria?: boolean | null
+          limite_vagas?: number | null
+          local: string
+          publicado?: boolean | null
+          slug?: string | null
+          titulo: string
+        }
+        Update: {
+          categoria?: string
+          created_at?: string | null
+          created_by?: string | null
+          data_fim?: string | null
+          data_inicio?: string
+          descricao?: string | null
+          id?: string
+          imagem_url?: string | null
+          inscricao_necessaria?: boolean | null
+          limite_vagas?: number | null
+          local?: string
+          publicado?: boolean | null
+          slug?: string | null
+          titulo?: string
+        }
+        Relationships: []
+      }
+      homilias: {
+        Row: {
+          audio_url: string
+          created_at: string | null
+          created_by: string | null
+          data: string
+          downloads: number | null
+          duracao: number | null
+          evangelho_referencia: string | null
+          evangelho_texto: string | null
+          id: string
+          publicado: boolean | null
+          reproducoes: number | null
+          slug: string | null
+          tags: string[] | null
+          tempo_liturgico: string | null
+          titulo: string
+          transcricao: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          audio_url: string
+          created_at?: string | null
+          created_by?: string | null
+          data: string
+          downloads?: number | null
+          duracao?: number | null
+          evangelho_referencia?: string | null
+          evangelho_texto?: string | null
+          id?: string
+          publicado?: boolean | null
+          reproducoes?: number | null
+          slug?: string | null
+          tags?: string[] | null
+          tempo_liturgico?: string | null
+          titulo: string
+          transcricao?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          audio_url?: string
+          created_at?: string | null
+          created_by?: string | null
+          data?: string
+          downloads?: number | null
+          duracao?: number | null
+          evangelho_referencia?: string | null
+          evangelho_texto?: string | null
+          id?: string
+          publicado?: boolean | null
+          reproducoes?: number | null
+          slug?: string | null
+          tags?: string[] | null
+          tempo_liturgico?: string | null
+          titulo?: string
+          transcricao?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      horarios_missas: {
+        Row: {
+          ativo: boolean | null
+          dia_semana: number
+          hora: string
+          id: string
+          local: string
+          observacao: string | null
+          tipo: string
+          updated_at: string | null
+        }
+        Insert: {
+          ativo?: boolean | null
+          dia_semana: number
+          hora: string
+          id?: string
+          local: string
+          observacao?: string | null
+          tipo: string
+          updated_at?: string | null
+        }
+        Update: {
+          ativo?: boolean | null
+          dia_semana?: number
+          hora?: string
+          id?: string
+          local?: string
+          observacao?: string | null
+          tipo?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      pedidos_sacramentos: {
+        Row: {
+          created_at: string | null
+          dados: Json
+          data_agendada: string | null
+          data_pretendida: string | null
+          estado: string | null
+          id: string
+          notas_internas: string | null
+          numero_pedido: string | null
+          tipo: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          dados: Json
+          data_agendada?: string | null
+          data_pretendida?: string | null
+          estado?: string | null
+          id?: string
+          notas_internas?: string | null
+          numero_pedido?: string | null
+          tipo: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          dados?: Json
+          data_agendada?: string | null
+          data_pretendida?: string | null
+          estado?: string | null
+          id?: string
+          notas_internas?: string | null
+          numero_pedido?: string | null
+          tipo?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string | null
+          id: string
+          nome: string
+          updated_at: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string | null
+          id: string
+          nome: string
+          updated_at?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string | null
+          id?: string
+          nome?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "super_admin" | "admin" | "editor" | "viewer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +419,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["super_admin", "admin", "editor", "viewer"],
+    },
   },
 } as const
