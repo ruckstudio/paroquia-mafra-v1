@@ -21,6 +21,7 @@ const navigationItems = [
       { title: "História", href: "/paroquia/historia", description: "Mais de 700 anos de fé" },
       { title: "Padre Lourenço Lino", href: "/paroquia/paroco", description: "O nosso pároco" },
       { title: "Nossos Templos", href: "/paroquia/templos", description: "8 templos da paróquia" },
+      { title: "Galeria de Imagens", href: "/paroquia/galeria", description: "Fotos dos nossos templos" },
       { title: "Real Irmandade", href: "/paroquia/irmandade", description: "Santíssimo Sacramento" },
     ],
   },
