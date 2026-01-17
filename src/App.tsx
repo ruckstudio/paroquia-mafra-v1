@@ -22,6 +22,7 @@ import Horarios from "./pages/liturgia/Horarios";
 import AdminLogin from "./pages/admin/Login";
 import AdminDashboard from "./pages/admin/Dashboard";
 import { HomiliasLista, HomiliaNova, HomiliaEditar } from "./pages/admin/homilias";
+import { PedidosLista, PedidoDetalhe } from "./pages/admin/pedidos";
 
 const queryClient = new QueryClient();
 
@@ -61,9 +62,10 @@ const App = () => (
               <Route path="homilias" element={<HomiliasLista />} />
               <Route path="homilias/nova" element={<HomiliaNova />} />
               <Route path="homilias/:id" element={<HomiliaEditar />} />
+              {/* Pedidos */}
+              <Route path="pedidos" element={<PedidosLista />} />
+              <Route path="pedidos/:id" element={<PedidoDetalhe />} />
               {/* Placeholder routes */}
-              <Route path="pedidos" element={<PlaceholderPage title="Pedidos" />} />
-              <Route path="pedidos/:id" element={<PlaceholderPage title="Detalhe do Pedido" />} />
               <Route path="avisos" element={<PlaceholderPage title="Avisos" />} />
               <Route path="eventos" element={<PlaceholderPage title="Eventos" />} />
               <Route path="horarios" element={<PlaceholderPage title="Horários de Missas" />} />
