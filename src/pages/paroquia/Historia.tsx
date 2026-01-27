@@ -169,6 +169,7 @@ const Historia = () => {
                   <img
                     src="https://images.unsplash.com/photo-1548625149-fc4a29cf7092?w=800"
                     alt="Igreja de Santo André"
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
@@ -207,6 +208,7 @@ const Historia = () => {
                   <img
                     src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800"
                     alt="Basílica de Mafra"
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />

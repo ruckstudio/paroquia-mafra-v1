@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,25 +7,45 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "@/components/layout";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { AdminLayout, ProtectedRoute } from "@/components/admin";
+import { PageLoading, AdminPageLoading } from "@/components/ui/page-loading";
+
+// Eager load - critical path
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 
-// Paróquia
-import Historia from "./pages/paroquia/Historia";
-import Templos from "./pages/paroquia/Templos";
-import Paroco from "./pages/paroquia/Paroco";
-import Galeria from "./pages/paroquia/Galeria";
+// Lazy load - Paróquia pages
+const Historia = lazy(() => import("./pages/paroquia/Historia"));
+const Templos = lazy(() => import("./pages/paroquia/Templos"));
+const Paroco = lazy(() => import("./pages/paroquia/Paroco"));
+const Galeria = lazy(() => import("./pages/paroquia/Galeria"));
 
-// Liturgia
-import Horarios from "./pages/liturgia/Horarios";
+// Lazy load - Liturgia pages
+const Horarios = lazy(() => import("./pages/liturgia/Horarios"));
 
-// Admin
-import AdminLogin from "./pages/admin/Login";
-import AdminDashboard from "./pages/admin/Dashboard";
-import { HomiliasLista, HomiliaNova, HomiliaEditar } from "./pages/admin/homilias";
-import { PedidosLista, PedidoDetalhe } from "./pages/admin/pedidos";
+// Lazy load - Admin pages
+const AdminLogin = lazy(() => import("./pages/admin/Login"));
+const AdminDashboard = lazy(() => import("./pages/admin/Dashboard"));
+
+// Lazy load - Admin Homilias
+const HomiliasLista = lazy(() => import("./pages/admin/homilias/HomiliasLista"));
+const HomiliaNova = lazy(() => import("./pages/admin/homilias/HomiliaNova"));
+const HomiliaEditar = lazy(() => import("./pages/admin/homilias/HomiliaEditar"));
+
+// Lazy load - Admin Pedidos
+const PedidosLista = lazy(() => import("./pages/admin/pedidos/PedidosLista"));
+const PedidoDetalhe = lazy(() => import("./pages/admin/pedidos/PedidoDetalhe"));
 
 const queryClient = new QueryClient();
+
+// Wrapper for public pages with Suspense
+function LazyPage({ children }: { children: React.ReactNode }) {
+  return <Suspense fallback={<PageLoading />}>{children}</Suspense>;
+}
+
+// Wrapper for admin pages with Suspense
+function LazyAdminPage({ children }: { children: React.ReactNode }) {
+  return <Suspense fallback={<AdminPageLoading />}>{children}</Suspense>;
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -34,21 +55,22 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            {/* Public Site Routes */}
+            {/* Public Site Routes - Index eager loaded */}
             <Route element={<Layout><Index /></Layout>} path="/" />
             
-            {/* Paróquia */}
-            <Route path="/paroquia/historia" element={<Layout><Historia /></Layout>} />
-            <Route path="/paroquia/templos" element={<Layout><Templos /></Layout>} />
-            <Route path="/paroquia/paroco" element={<Layout><Paroco /></Layout>} />
-            <Route path="/paroquia/galeria" element={<Layout><Galeria /></Layout>} />
+            {/* Paróquia - Lazy loaded */}
+            <Route path="/paroquia/historia" element={<Layout><LazyPage><Historia /></LazyPage></Layout>} />
+            <Route path="/paroquia/templos" element={<Layout><LazyPage><Templos /></LazyPage></Layout>} />
+            <Route path="/paroquia/paroco" element={<Layout><LazyPage><Paroco /></LazyPage></Layout>} />
+            <Route path="/paroquia/galeria" element={<Layout><LazyPage><Galeria /></LazyPage></Layout>} />
             
-            {/* Liturgia */}
-            <Route path="/liturgia/horarios" element={<Layout><Horarios /></Layout>} />
+            {/* Liturgia - Lazy loaded */}
+            <Route path="/liturgia/horarios" element={<Layout><LazyPage><Horarios /></LazyPage></Layout>} />
 
-            {/* Admin Routes */}
-            <Route path="/admin/login" element={<AdminLogin />} />
+            {/* Admin Login - Lazy loaded */}
+            <Route path="/admin/login" element={<LazyPage><AdminLogin /></LazyPage>} />
             
+            {/* Admin Routes - Lazy loaded */}
             <Route
               path="/admin"
               element={
@@ -57,14 +79,14 @@ const App = () => (
                 </ProtectedRoute>
               }
             >
-              <Route index element={<AdminDashboard />} />
+              <Route index element={<LazyAdminPage><AdminDashboard /></LazyAdminPage>} />
               {/* Homilias */}
-              <Route path="homilias" element={<HomiliasLista />} />
-              <Route path="homilias/nova" element={<HomiliaNova />} />
-              <Route path="homilias/:id" element={<HomiliaEditar />} />
+              <Route path="homilias" element={<LazyAdminPage><HomiliasLista /></LazyAdminPage>} />
+              <Route path="homilias/nova" element={<LazyAdminPage><HomiliaNova /></LazyAdminPage>} />
+              <Route path="homilias/:id" element={<LazyAdminPage><HomiliaEditar /></LazyAdminPage>} />
               {/* Pedidos */}
-              <Route path="pedidos" element={<PedidosLista />} />
-              <Route path="pedidos/:id" element={<PedidoDetalhe />} />
+              <Route path="pedidos" element={<LazyAdminPage><PedidosLista /></LazyAdminPage>} />
+              <Route path="pedidos/:id" element={<LazyAdminPage><PedidoDetalhe /></LazyAdminPage>} />
               {/* Placeholder routes */}
               <Route path="avisos" element={<PlaceholderPage title="Avisos" />} />
               <Route path="eventos" element={<PlaceholderPage title="Eventos" />} />

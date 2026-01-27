@@ -217,6 +217,7 @@ const Galeria = () => {
                   <img
                     src={image.src}
                     alt={image.title}
+                    loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   
@@ -367,6 +368,7 @@ const Galeria = () => {
                   <img
                     src={img.src}
                     alt={img.title}
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 </button>
