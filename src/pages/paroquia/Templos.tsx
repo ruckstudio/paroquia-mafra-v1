@@ -167,6 +167,7 @@ const Templos = () => {
                     <img
                       src={templo.imagePlaceholder}
                       alt={templo.nome}
+                      loading="lazy"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute top-4 left-4 flex gap-2">

@@ -32,6 +32,7 @@ const Paroco = () => {
                 <img
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"
                   alt="Padre Lourenço Lino"
+                  loading="lazy"
                   className="w-full h-full object-cover"
                 />
               </div>
