@@ -22,6 +22,10 @@ const Galeria = lazy(() => import("./pages/paroquia/Galeria"));
 // Lazy load - Liturgia pages
 const Horarios = lazy(() => import("./pages/liturgia/Horarios"));
 
+// Lazy load - Sacramentos pages
+const PedidoBatismo = lazy(() => import("./pages/sacramentos/PedidoBatismo"));
+const PedidoCasamento = lazy(() => import("./pages/sacramentos/PedidoCasamento"));
+
 // Lazy load - Admin pages
 const AdminLogin = lazy(() => import("./pages/admin/Login"));
 const AdminDashboard = lazy(() => import("./pages/admin/Dashboard"));
@@ -34,6 +38,11 @@ const HomiliaEditar = lazy(() => import("./pages/admin/homilias/HomiliaEditar"))
 // Lazy load - Admin Pedidos
 const PedidosLista = lazy(() => import("./pages/admin/pedidos/PedidosLista"));
 const PedidoDetalhe = lazy(() => import("./pages/admin/pedidos/PedidoDetalhe"));
+
+// Lazy load - Admin Avisos
+const AvisosLista = lazy(() => import("./pages/admin/avisos/AvisosLista"));
+const AvisoNovo = lazy(() => import("./pages/admin/avisos/AvisoNovo"));
+const AvisoEditar = lazy(() => import("./pages/admin/avisos/AvisoEditar"));
 
 const queryClient = new QueryClient();
 
@@ -67,6 +76,10 @@ const App = () => (
             {/* Liturgia - Lazy loaded */}
             <Route path="/liturgia/horarios" element={<Layout><LazyPage><Horarios /></LazyPage></Layout>} />
 
+            {/* Sacramentos - Lazy loaded */}
+            <Route path="/sacramentos/batismo" element={<Layout><LazyPage><PedidoBatismo /></LazyPage></Layout>} />
+            <Route path="/sacramentos/casamento" element={<Layout><LazyPage><PedidoCasamento /></LazyPage></Layout>} />
+
             {/* Admin Login - Lazy loaded */}
             <Route path="/admin/login" element={<LazyPage><AdminLogin /></LazyPage>} />
             
@@ -87,8 +100,11 @@ const App = () => (
               {/* Pedidos */}
               <Route path="pedidos" element={<LazyAdminPage><PedidosLista /></LazyAdminPage>} />
               <Route path="pedidos/:id" element={<LazyAdminPage><PedidoDetalhe /></LazyAdminPage>} />
+              {/* Avisos */}
+              <Route path="avisos" element={<LazyAdminPage><AvisosLista /></LazyAdminPage>} />
+              <Route path="avisos/novo" element={<LazyAdminPage><AvisoNovo /></LazyAdminPage>} />
+              <Route path="avisos/:id" element={<LazyAdminPage><AvisoEditar /></LazyAdminPage>} />
               {/* Placeholder routes */}
-              <Route path="avisos" element={<PlaceholderPage title="Avisos" />} />
               <Route path="eventos" element={<PlaceholderPage title="Eventos" />} />
               <Route path="horarios" element={<PlaceholderPage title="Horários de Missas" />} />
               <Route path="configuracoes" element={<PlaceholderPage title="Definições" />} />
