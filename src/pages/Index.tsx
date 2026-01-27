@@ -9,82 +9,44 @@ import {
   Heart,
   ArrowRight,
   MapPin,
-  Bell
+  Bell,
+  AlertCircle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import {
+  usePublicAvisos,
+  usePublicEventos,
+  usePublicHorarios,
+  useLatestHomilia,
+  diasSemana,
+  formatTime,
+  formatDuration,
+  formatDatePt,
+  formatEventDate,
+} from "@/hooks/usePublicData";
+import {
+  HorariosSkeleton,
+  AvisosSkeleton,
+  EventosSkeleton,
+  HomiliaSkeleton,
+  LiturgiaSkeleton,
+} from "@/components/home/HomeSkeletons";
 
-// Mock data - será substituído por dados do Supabase
-const mockMissas = [
-  { dia: "Domingo", hora: "10:00", local: "Basílica de Mafra", destaque: true },
-  { dia: "Domingo", hora: "12:00", local: "Igreja de Santo André", destaque: false },
-  { dia: "Sábado", hora: "18:00", local: "Basílica de Mafra", destaque: true },
-  { dia: "Dias de Semana", hora: "09:00", local: "Basílica de Mafra", destaque: false },
-];
-
-const mockAvisos = [
-  {
-    id: 1,
-    tipo: "urgente",
-    titulo: "Inscrições Catequese 2024/2025",
-    descricao: "As inscrições para o novo ano catequético estão abertas até 15 de Setembro.",
-    data: "2024-09-01",
-  },
-  {
-    id: 2,
-    tipo: "importante",
-    titulo: "Festa de Santo André",
-    descricao: "Celebração do padroeiro da paróquia no dia 30 de Novembro.",
-    data: "2024-11-30",
-  },
-  {
-    id: 3,
-    tipo: "informativo",
-    titulo: "Novo horário da secretaria",
-    descricao: "A partir de Outubro, a secretaria funcionará das 9h30 às 18h.",
-    data: "2024-10-01",
-  },
-];
-
+// Static mock data for liturgia do dia (would come from external API in future)
 const mockLiturgiaHoje = {
-  data: "14 de Janeiro de 2026",
+  data: new Date().toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" }),
   tempoLiturgico: "Tempo Comum",
-  semana: "1ª Semana",
+  semana: "3ª Semana",
   corLiturgica: "verde",
-  santo: "São Félix de Nola",
-  primeiraLeitura: "1 Sam 1, 9-20",
-  salmo: "Salmo 83",
-  evangelho: "Mc 1, 21-28",
-  tituloEvangelho: "Jesus ensina com autoridade",
+  santo: "São Timóteo e São Tito",
+  primeiraLeitura: "2 Tim 1, 1-8",
+  salmo: "Salmo 95",
+  evangelho: "Mc 3, 31-35",
+  tituloEvangelho: "Quem fizer a vontade de Deus, esse é meu irmão",
 };
-
-const mockProximosEventos = [
-  {
-    id: 1,
-    titulo: "Adoração Eucarística",
-    data: "17 Jan",
-    hora: "18:00",
-    local: "Basílica",
-    tipo: "liturgico",
-  },
-  {
-    id: 2,
-    titulo: "Encontro de Jovens",
-    data: "20 Jan",
-    hora: "20:00",
-    local: "Salão Paroquial",
-    tipo: "formativo",
-  },
-  {
-    id: 3,
-    titulo: "Ensaio do Coro",
-    data: "22 Jan",
-    hora: "21:00",
-    local: "Igreja",
-    tipo: "cultural",
-  },
-];
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -100,7 +62,24 @@ const staggerContainer = {
   },
 };
 
+// Helper to get display day for horarios
+function getDisplayDay(diaSemana: number, tipo: string): string {
+  if (tipo === "ferial") return "Dias de Semana";
+  if (diaSemana === 0) return "Domingo";
+  if (diaSemana === 6) return "Sábado";
+  return diasSemana[diaSemana];
+}
+
 const Index = () => {
+  // Fetch dynamic data
+  const { data: avisos, isLoading: avisosLoading } = usePublicAvisos(3);
+  const { data: eventos, isLoading: eventosLoading } = usePublicEventos(3);
+  const { data: horarios, isLoading: horariosLoading } = usePublicHorarios();
+  const { data: ultimaHomilia, isLoading: homiliaLoading } = useLatestHomilia();
+
+  // Process horarios for display - get main ones (destacados)
+  const horariosDestaque = horarios?.slice(0, 4) || [];
+
   return (
     <>
       {/* Hero Section - Impactante */}
@@ -279,26 +258,39 @@ const Index = () => {
               </p>
             </motion.div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-              {mockMissas.map((missa, index) => (
-                <motion.div key={index} variants={fadeInUp}>
-                  <Card className={`h-full hover:shadow-heritage-lg hover:-translate-y-1 transition-all duration-300 ${missa.destaque ? 'border-accent shadow-gold ring-1 ring-accent/20' : 'border-border'}`}>
-                    <CardContent className="p-6 text-center">
-                      <p className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wide">
-                        {missa.dia}
-                      </p>
-                      <p className="font-serif text-4xl font-bold text-foreground mb-3">
-                        {missa.hora}
-                      </p>
-                      <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                        <MapPin className="w-4 h-4 text-accent" />
-                        {missa.local}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
+            {horariosLoading ? (
+              <HorariosSkeleton />
+            ) : horariosDestaque.length > 0 ? (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+                {horariosDestaque.map((horario, index) => (
+                  <motion.div key={horario.id} variants={fadeInUp}>
+                    <Card className={`h-full hover:shadow-heritage-lg hover:-translate-y-1 transition-all duration-300 ${index === 0 ? 'border-accent shadow-gold ring-1 ring-accent/20' : 'border-border'}`}>
+                      <CardContent className="p-6 text-center">
+                        <p className="text-sm font-semibold text-muted-foreground mb-2 uppercase tracking-wide">
+                          {getDisplayDay(horario.dia_semana, horario.tipo)}
+                        </p>
+                        <p className="font-serif text-4xl font-bold text-foreground mb-3">
+                          {formatTime(horario.hora)}
+                        </p>
+                        <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                          <MapPin className="w-4 h-4 text-accent" />
+                          {horario.local}
+                        </div>
+                        {horario.observacao && (
+                          <p className="text-xs text-muted-foreground mt-2">
+                            ({horario.observacao})
+                          </p>
+                        )}
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <p className="text-muted-foreground">Consulte a secretaria para horários atualizados.</p>
+              </div>
+            )}
 
             <div className="text-center">
               <Button asChild variant="outline" size="lg" className="hover:border-accent hover:text-accent transition-colors">
@@ -338,41 +330,56 @@ const Index = () => {
               </Button>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-6">
-              {mockAvisos.map((aviso) => (
-                <motion.div key={aviso.id} variants={fadeInUp}>
-                  <Card className="h-full hover:shadow-heritage transition-shadow">
-                    <CardContent className="p-6">
-                      <div className="flex items-start gap-3 mb-4">
-                        <div className={`p-2 rounded-full ${
-                          aviso.tipo === 'urgente' 
-                            ? 'bg-destructive/10 text-destructive' 
-                            : aviso.tipo === 'importante'
-                            ? 'bg-accent/10 text-accent'
-                            : 'bg-muted text-muted-foreground'
-                        }`}>
-                          <Bell className="w-4 h-4" />
+            {avisosLoading ? (
+              <AvisosSkeleton />
+            ) : avisos && avisos.length > 0 ? (
+              <div className="grid md:grid-cols-3 gap-6">
+                {avisos.map((aviso) => (
+                  <motion.div key={aviso.id} variants={fadeInUp}>
+                    <Card className="h-full hover:shadow-heritage transition-shadow">
+                      <CardContent className="p-6">
+                        <div className="flex items-start gap-3 mb-4">
+                          <div className={`p-2 rounded-full ${
+                            aviso.tipo === 'urgente' 
+                              ? 'bg-destructive/10 text-destructive' 
+                              : aviso.tipo === 'importante'
+                              ? 'bg-accent/10 text-accent'
+                              : 'bg-muted text-muted-foreground'
+                          }`}>
+                            <Bell className="w-4 h-4" />
+                          </div>
+                          <div className="flex-1">
+                            <Badge variant={
+                              aviso.tipo === 'urgente' ? 'destructive' : 
+                              aviso.tipo === 'importante' ? 'default' : 'secondary'
+                            } className="mb-2">
+                              {aviso.tipo}
+                            </Badge>
+                            <h3 className="font-serif font-semibold text-lg">
+                              {aviso.titulo}
+                            </h3>
+                          </div>
                         </div>
-                        <div>
-                          <Badge variant={
-                            aviso.tipo === 'urgente' ? 'destructive' : 
-                            aviso.tipo === 'importante' ? 'default' : 'secondary'
-                          } className="mb-2">
-                            {aviso.tipo}
-                          </Badge>
-                          <h3 className="font-serif font-semibold text-lg">
-                            {aviso.titulo}
-                          </h3>
-                        </div>
-                      </div>
-                      <p className="text-muted-foreground text-sm">
-                        {aviso.descricao}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
+                        <p className="text-muted-foreground text-sm line-clamp-3">
+                          {aviso.conteudo}
+                        </p>
+                        {aviso.link_url && (
+                          <Button asChild variant="link" size="sm" className="px-0 mt-2 text-accent">
+                            <a href={aviso.link_url} target="_blank" rel="noopener noreferrer">
+                              Saber mais <ArrowRight className="w-3 h-3 ml-1" />
+                            </a>
+                          </Button>
+                        )}
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <p className="text-muted-foreground">Não há avisos ativos de momento.</p>
+              </div>
+            )}
           </motion.div>
         </div>
       </section>
@@ -401,31 +408,45 @@ const Index = () => {
                 </Button>
               </div>
 
-              <div className="space-y-4">
-                {mockProximosEventos.map((evento) => (
-                  <Card key={evento.id} className="hover:shadow-heritage transition-shadow">
-                    <CardContent className="p-4 flex items-center gap-4">
-                      <div className="flex flex-col items-center justify-center w-14 h-14 rounded-lg bg-secondary text-center">
-                        <span className="text-xs text-muted-foreground uppercase">
-                          {evento.data.split(' ')[1]}
-                        </span>
-                        <span className="font-serif text-xl font-semibold">
-                          {evento.data.split(' ')[0]}
-                        </span>
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-medium">{evento.titulo}</h3>
-                        <p className="text-sm text-muted-foreground">
-                          {evento.hora} • {evento.local}
-                        </p>
-                      </div>
-                      <Badge variant="outline" className="shrink-0">
-                        {evento.tipo}
-                      </Badge>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+              {eventosLoading ? (
+                <EventosSkeleton />
+              ) : eventos && eventos.length > 0 ? (
+                <div className="space-y-4">
+                  {eventos.map((evento) => {
+                    const eventDate = formatEventDate(evento.data_inicio);
+                    return (
+                      <Card key={evento.id} className="hover:shadow-heritage transition-shadow">
+                        <CardContent className="p-4 flex items-center gap-4">
+                          <div className="flex flex-col items-center justify-center w-14 h-14 rounded-lg bg-secondary text-center">
+                            <span className="text-xs text-muted-foreground uppercase">
+                              {eventDate.month}
+                            </span>
+                            <span className="font-serif text-xl font-semibold">
+                              {eventDate.day}
+                            </span>
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <h3 className="font-medium truncate">{evento.titulo}</h3>
+                            <p className="text-sm text-muted-foreground">
+                              {new Date(evento.data_inicio).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" })} • {evento.local}
+                            </p>
+                          </div>
+                          <Badge variant="outline" className="shrink-0">
+                            {evento.categoria}
+                          </Badge>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
+                </div>
+              ) : (
+                <Card className="border-dashed">
+                  <CardContent className="p-8 text-center">
+                    <Calendar className="w-12 h-12 mx-auto text-muted-foreground/50 mb-3" />
+                    <p className="text-muted-foreground">Não há eventos agendados.</p>
+                  </CardContent>
+                </Card>
+              )}
             </motion.div>
 
             {/* Última Homilia */}
@@ -448,48 +469,63 @@ const Index = () => {
                 </Button>
               </div>
 
-              <Card className="overflow-hidden">
-                <div className="aspect-video bg-gradient-to-br from-heritage-stone to-heritage-stone-light flex items-center justify-center">
-                  <div className="text-center text-primary-foreground p-6">
-                    <p className="text-sm opacity-80 mb-2">2º Domingo do Tempo Comum</p>
-                    <h3 className="font-serif text-xl md:text-2xl font-semibold mb-4">
-                      "O chamamento dos primeiros discípulos"
-                    </h3>
-                    <Badge className="bg-accent text-accent-foreground">
-                      Jo 1, 35-42
-                    </Badge>
-                  </div>
-                </div>
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <div>
-                      <p className="font-medium">Padre Lourenço Lino</p>
-                      <p className="text-sm text-muted-foreground">12 de Janeiro de 2026</p>
+              {homiliaLoading ? (
+                <HomiliaSkeleton />
+              ) : ultimaHomilia ? (
+                <Card className="overflow-hidden">
+                  <div className="aspect-video bg-gradient-to-br from-heritage-stone to-heritage-stone-light flex items-center justify-center">
+                    <div className="text-center text-primary-foreground p-6">
+                      <p className="text-sm opacity-80 mb-2">{ultimaHomilia.tempo_liturgico || "Tempo Comum"}</p>
+                      <h3 className="font-serif text-xl md:text-2xl font-semibold mb-4">
+                        "{ultimaHomilia.titulo}"
+                      </h3>
+                      {ultimaHomilia.evangelho_referencia && (
+                        <Badge className="bg-accent text-accent-foreground">
+                          {ultimaHomilia.evangelho_referencia}
+                        </Badge>
+                      )}
                     </div>
-                    <p className="text-sm text-muted-foreground">12:34</p>
                   </div>
-                  
-                  {/* Audio player placeholder */}
-                  <div className="bg-secondary rounded-lg p-4">
-                    <div className="flex items-center gap-4">
-                      <Button size="icon" className="bg-accent hover:bg-heritage-gold-dark shrink-0">
-                        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M8 5v14l11-7z"/>
-                        </svg>
-                      </Button>
-                      <div className="flex-1">
-                        <div className="h-2 bg-muted rounded-full overflow-hidden">
-                          <div className="h-full w-0 bg-accent rounded-full" />
-                        </div>
-                        <div className="flex justify-between text-xs text-muted-foreground mt-1">
-                          <span>0:00</span>
-                          <span>12:34</span>
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <p className="font-medium">Padre Lourenço Lino</p>
+                        <p className="text-sm text-muted-foreground">{formatDatePt(ultimaHomilia.data)}</p>
+                      </div>
+                      <p className="text-sm text-muted-foreground">{formatDuration(ultimaHomilia.duracao)}</p>
+                    </div>
+                    
+                    {/* Audio player placeholder */}
+                    <div className="bg-secondary rounded-lg p-4">
+                      <div className="flex items-center gap-4">
+                        <Button size="icon" className="bg-accent hover:bg-heritage-gold-dark shrink-0" asChild>
+                          <a href={ultimaHomilia.audio_url} target="_blank" rel="noopener noreferrer">
+                            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                              <path d="M8 5v14l11-7z"/>
+                            </svg>
+                          </a>
+                        </Button>
+                        <div className="flex-1">
+                          <div className="h-2 bg-muted rounded-full overflow-hidden">
+                            <div className="h-full w-0 bg-accent rounded-full" />
+                          </div>
+                          <div className="flex justify-between text-xs text-muted-foreground mt-1">
+                            <span>0:00</span>
+                            <span>{formatDuration(ultimaHomilia.duracao)}</span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              ) : (
+                <Card className="border-dashed">
+                  <CardContent className="p-8 text-center">
+                    <Headphones className="w-12 h-12 mx-auto text-muted-foreground/50 mb-3" />
+                    <p className="text-muted-foreground">Nenhuma homilia disponível.</p>
+                  </CardContent>
+                </Card>
+              )}
             </motion.div>
           </div>
         </div>
