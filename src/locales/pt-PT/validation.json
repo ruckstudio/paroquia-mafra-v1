@@ -1,0 +1,23 @@
+{
+  "required": "Este campo é obrigatório",
+  "email": "Introduza um email válido",
+  "phone": "Introduza um número de telefone válido",
+  "minLength": "Mínimo de {{min}} caracteres",
+  "maxLength": "Máximo de {{max}} caracteres",
+  "minValue": "O valor mínimo é {{min}}",
+  "maxValue": "O valor máximo é {{max}}",
+  "invalidDate": "Introduza uma data válida",
+  "futureDate": "A data deve ser no futuro",
+  "pastDate": "A data deve ser no passado",
+  "dateRange": "A data de fim deve ser posterior à de início",
+  "url": "Introduza um URL válido",
+  "number": "Introduza um número válido",
+  "integer": "Introduza um número inteiro",
+  "positive": "O valor deve ser positivo",
+  "fileSize": "O ficheiro é demasiado grande (máx. {{max}}MB)",
+  "fileType": "Tipo de ficheiro não suportado",
+  "passwordMatch": "As palavras-passe não coincidem",
+  "termsAccepted": "Deve aceitar os termos e condições",
+  "selectOption": "Selecione uma opção",
+  "invalidFormat": "Formato inválido"
+}

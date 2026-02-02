@@ -1,0 +1,23 @@
+{
+  "required": "This field is required",
+  "email": "Please enter a valid email",
+  "phone": "Please enter a valid phone number",
+  "minLength": "Minimum {{min}} characters",
+  "maxLength": "Maximum {{max}} characters",
+  "minValue": "Minimum value is {{min}}",
+  "maxValue": "Maximum value is {{max}}",
+  "invalidDate": "Please enter a valid date",
+  "futureDate": "Date must be in the future",
+  "pastDate": "Date must be in the past",
+  "dateRange": "End date must be after start date",
+  "url": "Please enter a valid URL",
+  "number": "Please enter a valid number",
+  "integer": "Please enter a whole number",
+  "positive": "Value must be positive",
+  "fileSize": "File is too large (max {{max}}MB)",
+  "fileType": "File type not supported",
+  "passwordMatch": "Passwords do not match",
+  "termsAccepted": "You must accept the terms and conditions",
+  "selectOption": "Please select an option",
+  "invalidFormat": "Invalid format"
+}

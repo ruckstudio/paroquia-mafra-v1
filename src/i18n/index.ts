@@ -1,0 +1,61 @@
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import LanguageDetector from "i18next-browser-languagedetector";
+
+// Import translation files
+import commonPT from "@/locales/pt-PT/common.json";
+import authPT from "@/locales/pt-PT/auth.json";
+import validationPT from "@/locales/pt-PT/validation.json";
+
+import commonEN from "@/locales/en/common.json";
+import authEN from "@/locales/en/auth.json";
+import validationEN from "@/locales/en/validation.json";
+
+export const defaultNS = "common";
+export const supportedLanguages = ["pt-PT", "en"] as const;
+export type SupportedLanguage = (typeof supportedLanguages)[number];
+
+export const languageNames: Record<SupportedLanguage, string> = {
+  "pt-PT": "Português",
+  en: "English",
+};
+
+export const resources = {
+  "pt-PT": {
+    common: commonPT,
+    auth: authPT,
+    validation: validationPT,
+  },
+  en: {
+    common: commonEN,
+    auth: authEN,
+    validation: validationEN,
+  },
+} as const;
+
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    resources,
+    fallbackLng: "pt-PT",
+    defaultNS,
+    ns: ["common", "auth", "validation"],
+    
+    detection: {
+      // Order of detection: localStorage > browser language > default
+      order: ["localStorage", "navigator"],
+      lookupLocalStorage: "preferred-language",
+      caches: ["localStorage"],
+    },
+
+    interpolation: {
+      escapeValue: false, // React already escapes by default
+    },
+
+    react: {
+      useSuspense: false, // Disable suspense to avoid loading flicker
+    },
+  });
+
+export default i18n;

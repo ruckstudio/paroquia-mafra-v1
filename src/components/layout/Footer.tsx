@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { 
   Church, 
   MapPin, 
@@ -9,36 +10,40 @@ import {
   Instagram,
   ExternalLink 
 } from "lucide-react";
+import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
 
-const footerLinks = {
+// Footer links structure with translation keys
+const getFooterLinks = (t: (key: string) => string) => ({
   paroquia: [
-    { title: "História", href: "/paroquia/historia" },
-    { title: "Nossos Templos", href: "/paroquia/templos" },
-    { title: "Padre Pároco", href: "/paroquia/paroco" },
-    { title: "Real Irmandade", href: "/paroquia/irmandade" },
+    { title: t("navigation.history"), href: "/paroquia/historia" },
+    { title: t("navigation.temples"), href: "/paroquia/templos" },
+    { title: t("navigation.pastor"), href: "/paroquia/paroco" },
+    { title: t("navigation.brotherhood"), href: "/paroquia/irmandade" },
   ],
   liturgia: [
-    { title: "Horários de Missas", href: "/liturgia/horarios" },
-    { title: "Liturgia do Dia", href: "/liturgia/diaria" },
-    { title: "Arquivo de Homilias", href: "/homilias" },
-    { title: "Procissões", href: "/liturgia/procissoes" },
+    { title: t("navigation.massSchedules"), href: "/liturgia/horarios" },
+    { title: t("navigation.dailyLiturgy"), href: "/liturgia/diaria" },
+    { title: t("navigation.homilies"), href: "/homilias" },
+    { title: t("navigation.processions"), href: "/liturgia/procissoes" },
   ],
   sacramentos: [
-    { title: "Batismo", href: "/sacramentos/batismo" },
-    { title: "Casamento", href: "/sacramentos/casamento" },
-    { title: "Catequese", href: "/catequese" },
-    { title: "Outros Sacramentos", href: "/sacramentos/outros" },
+    { title: t("navigation.baptism"), href: "/sacramentos/batismo" },
+    { title: t("navigation.marriage"), href: "/sacramentos/casamento" },
+    { title: t("navigation.catechesis"), href: "/catequese" },
+    { title: t("navigation.otherSacraments"), href: "/sacramentos/outros" },
   ],
   comunidade: [
-    { title: "Eventos", href: "/comunidade/eventos" },
-    { title: "Grupos Paroquiais", href: "/comunidade/grupos" },
-    { title: "Centro Social", href: "/comunidade/centro-social" },
-    { title: "Galeria de Fotos", href: "/comunidade/galeria" },
+    { title: t("navigation.events"), href: "/comunidade/eventos" },
+    { title: t("navigation.groups"), href: "/comunidade/grupos" },
+    { title: t("navigation.socialCenter"), href: "/comunidade/centro-social" },
+    { title: t("navigation.communityGallery"), href: "/comunidade/galeria" },
   ],
-};
+});
 
 export function Footer() {
+  const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
+  const footerLinks = getFooterLinks(t);
 
   return (
     <footer className="bg-footer text-footer-foreground">
@@ -53,44 +58,43 @@ export function Footer() {
               </div>
               <div className="flex flex-col">
                 <span className="font-serif font-semibold text-xl text-footer-foreground">
-                  Paróquia de Mafra
+                  {t("brand.name")}
                 </span>
                 <span className="text-sm text-footer-foreground/70">
-                  Santo André • Diocese de Lisboa
+                  {t("brand.tagline")}
                 </span>
               </div>
             </Link>
             
             <p className="text-footer-foreground/80 mb-6 max-w-md">
-              Servindo a comunidade de Mafra há mais de 700 anos. 
-              Património Mundial da UNESCO desde 2019.
+              {t("footer.servingSince")} {t("footer.unescoHeritage")}
             </p>
 
             <div className="space-y-3 text-sm">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                 <div>
-                  <p>Terreiro D. João V</p>
-                  <p>2640-492 Mafra, Portugal</p>
+                  <p>{t("footer.address")}</p>
+                  <p>{t("footer.postalCode")}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-accent shrink-0" />
                 <a href="tel:+351261816170" className="hover:text-accent transition-colors">
-                  (+351) 261 816 170
+                  {t("footer.phone")}
                 </a>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-accent shrink-0" />
                 <a href="mailto:paroquia.mafra@patriarcado-lisboa.pt" className="hover:text-accent transition-colors">
-                  paroquia.mafra@patriarcado-lisboa.pt
+                  {t("footer.email")}
                 </a>
               </div>
               <div className="flex items-start gap-3">
                 <Clock className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                 <div>
-                  <p className="font-medium">Secretaria Paroquial</p>
-                  <p className="text-footer-foreground/70">Seg-Sex: 9h30-12h30, 14h30-18h</p>
+                  <p className="font-medium">{t("footer.officeHours")}</p>
+                  <p className="text-footer-foreground/70">{t("footer.officeSchedule")}</p>
                 </div>
               </div>
             </div>
@@ -102,7 +106,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center w-10 h-10 rounded-full bg-footer-foreground/10 hover:bg-accent hover:text-accent-foreground transition-colors"
-                aria-label="Facebook da Paróquia"
+                aria-label={t("footer.socialFacebook")}
               >
                 <Facebook className="w-5 h-5" />
               </a>
@@ -111,17 +115,18 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center w-10 h-10 rounded-full bg-footer-foreground/10 hover:bg-accent hover:text-accent-foreground transition-colors"
-                aria-label="Instagram da Paróquia"
+                aria-label={t("footer.socialInstagram")}
               >
                 <Instagram className="w-5 h-5" />
               </a>
+              <LanguageSwitcher variant="icon" className="text-footer-foreground hover:bg-footer-foreground/10" />
             </div>
           </div>
 
           {/* Links - A Paróquia */}
           <div>
             <h4 className="font-serif font-semibold text-lg mb-4 text-accent">
-              A Paróquia
+              {t("navigation.parish")}
             </h4>
             <ul className="space-y-2">
               {footerLinks.paroquia.map((link) => (
@@ -140,7 +145,7 @@ export function Footer() {
           {/* Links - Vida Litúrgica */}
           <div>
             <h4 className="font-serif font-semibold text-lg mb-4 text-accent">
-              Vida Litúrgica
+              {t("navigation.liturgy")}
             </h4>
             <ul className="space-y-2">
               {footerLinks.liturgia.map((link) => (
@@ -159,7 +164,7 @@ export function Footer() {
           {/* Links - Sacramentos & Comunidade */}
           <div>
             <h4 className="font-serif font-semibold text-lg mb-4 text-accent">
-              Sacramentos
+              {t("navigation.sacraments")}
             </h4>
             <ul className="space-y-2 mb-6">
               {footerLinks.sacramentos.map((link) => (
@@ -175,7 +180,7 @@ export function Footer() {
             </ul>
             
             <h4 className="font-serif font-semibold text-lg mb-4 text-accent">
-              Comunidade
+              {t("navigation.community")}
             </h4>
             <ul className="space-y-2">
               {footerLinks.comunidade.slice(0, 2).map((link) => (
@@ -198,13 +203,13 @@ export function Footer() {
         <div className="heritage-container py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-footer-foreground/60">
             <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
-              <p>© {currentYear} Paróquia de Santo André de Mafra</p>
+              <p>{t("footer.copyright", { year: currentYear })}</p>
               <span className="hidden md:inline">•</span>
-              <p>Diocese de Lisboa • Patriarcado</p>
+              <p>{t("footer.diocese")}</p>
             </div>
             <div className="flex items-center gap-4">
               <Link to="/privacidade" className="hover:text-accent transition-colors">
-                Privacidade
+                {t("footer.privacy")}
               </Link>
               <a
                 href="https://www.patriarcado-lisboa.pt"
@@ -212,7 +217,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 hover:text-accent transition-colors"
               >
-                Patriarcado de Lisboa
+                {t("footer.patriarchate")}
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
