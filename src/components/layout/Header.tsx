@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, Church, Cross } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,54 +13,56 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
+import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
 
-const navigationItems = [
+// Navigation structure with translation keys
+const getNavigationItems = (t: (key: string) => string) => [
   {
-    title: "A Paróquia",
+    title: t("navigation.parish"),
     href: "/paroquia",
     children: [
-      { title: "História", href: "/paroquia/historia", description: "Mais de 700 anos de fé" },
-      { title: "Padre Lourenço Lino", href: "/paroquia/paroco", description: "O nosso pároco" },
-      { title: "Nossos Templos", href: "/paroquia/templos", description: "8 templos da paróquia" },
-      { title: "Galeria de Imagens", href: "/paroquia/galeria", description: "Fotos dos nossos templos" },
-      { title: "Real Irmandade", href: "/paroquia/irmandade", description: "Santíssimo Sacramento" },
+      { title: t("navigation.history"), href: "/paroquia/historia", description: t("navigation.historyDesc") },
+      { title: t("navigation.pastor"), href: "/paroquia/paroco", description: t("navigation.pastorDesc") },
+      { title: t("navigation.temples"), href: "/paroquia/templos", description: t("navigation.templesDesc") },
+      { title: t("navigation.gallery"), href: "/paroquia/galeria", description: t("navigation.galleryDesc") },
+      { title: t("navigation.brotherhood"), href: "/paroquia/irmandade", description: t("navigation.brotherhoodDesc") },
     ],
   },
   {
-    title: "Vida Litúrgica",
+    title: t("navigation.liturgy"),
     href: "/liturgia",
     children: [
-      { title: "Horários de Missas", href: "/liturgia/horarios", description: "Celebrações eucarísticas" },
-      { title: "Liturgia do Dia", href: "/liturgia/diaria", description: "Leituras e evangelho" },
-      { title: "Procissões", href: "/liturgia/procissoes", description: "Tradições e festas" },
-      { title: "Arquivo de Homilias", href: "/homilias", description: "Ouvir e refletir" },
+      { title: t("navigation.massSchedules"), href: "/liturgia/horarios", description: t("navigation.massSchedulesDesc") },
+      { title: t("navigation.dailyLiturgy"), href: "/liturgia/diaria", description: t("navigation.dailyLiturgyDesc") },
+      { title: t("navigation.processions"), href: "/liturgia/procissoes", description: t("navigation.processionsDesc") },
+      { title: t("navigation.homilies"), href: "/homilias", description: t("navigation.homiliesDesc") },
     ],
   },
   {
-    title: "Sacramentos",
+    title: t("navigation.sacraments"),
     href: "/sacramentos",
     children: [
-      { title: "Batismo", href: "/sacramentos/batismo", description: "Porta da vida cristã" },
-      { title: "Casamento", href: "/sacramentos/casamento", description: "Sacramento do amor" },
-      { title: "Outros Sacramentos", href: "/sacramentos/outros", description: "Crisma, Confissão, Unção" },
+      { title: t("navigation.baptism"), href: "/sacramentos/batismo", description: t("navigation.baptismDesc") },
+      { title: t("navigation.marriage"), href: "/sacramentos/casamento", description: t("navigation.marriageDesc") },
+      { title: t("navigation.otherSacraments"), href: "/sacramentos/outros", description: t("navigation.otherSacramentsDesc") },
     ],
   },
   {
-    title: "Catequese",
+    title: t("navigation.catechesis"),
     href: "/catequese",
   },
   {
-    title: "Comunidade",
+    title: t("navigation.community"),
     href: "/comunidade",
     children: [
-      { title: "Eventos", href: "/comunidade/eventos", description: "Calendário paroquial" },
-      { title: "Grupos", href: "/comunidade/grupos", description: "Movimentos e pastorais" },
-      { title: "Centro Social", href: "/comunidade/centro-social", description: "Ação social paroquial" },
-      { title: "Galeria", href: "/comunidade/galeria", description: "Fotos e memórias" },
+      { title: t("navigation.events"), href: "/comunidade/eventos", description: t("navigation.eventsDesc") },
+      { title: t("navigation.groups"), href: "/comunidade/grupos", description: t("navigation.groupsDesc") },
+      { title: t("navigation.socialCenter"), href: "/comunidade/centro-social", description: t("navigation.socialCenterDesc") },
+      { title: t("navigation.communityGallery"), href: "/comunidade/galeria", description: t("navigation.communityGalleryDesc") },
     ],
   },
   {
-    title: "Contacto",
+    title: t("navigation.contact"),
     href: "/contacto",
   },
 ];
@@ -68,7 +71,9 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [expandedItem, setExpandedItem] = useState<string | null>(null);
   const location = useLocation();
+  const { t } = useTranslation();
 
+  const navigationItems = getNavigationItems(t);
   const isActive = (href: string) => location.pathname.startsWith(href);
 
   return (
@@ -83,10 +88,10 @@ export function Header() {
             </div>
             <div className="flex flex-col">
               <span className="font-serif font-bold text-lg md:text-xl text-foreground leading-tight tracking-tight">
-                Paróquia de Mafra
+                {t("brand.name")}
               </span>
               <span className="text-xs text-muted-foreground hidden sm:block font-medium">
-                Santo André • Diocese de Lisboa
+                {t("brand.tagline")}
               </span>
             </div>
           </Link>
@@ -149,12 +154,13 @@ export function Header() {
             </NavigationMenu>
           </div>
 
-          {/* CTA Button */}
-          <div className="hidden md:flex items-center gap-4">
+          {/* CTA Button + Language Switcher */}
+          <div className="hidden md:flex items-center gap-2">
+            <LanguageSwitcher variant="icon" />
             <Button asChild variant="default" className="bg-accent text-accent-foreground hover:bg-heritage-gold-dark shadow-gold hover:scale-[1.02] transition-all duration-200">
               <Link to="/liturgia/horarios">
                 <Cross className="w-4 h-4 mr-2" />
-                Horários de Missas
+                {t("navigation.massSchedules")}
               </Link>
             </Button>
           </div>
@@ -165,7 +171,7 @@ export function Header() {
             size="icon"
             className="lg:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-label={mobileMenuOpen ? t("accessibility.closeMenu") : t("accessibility.openMenu")}
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </Button>
@@ -235,11 +241,17 @@ export function Header() {
                 </div>
               ))}
               
+              {/* Mobile Language Switcher */}
+              <div className="flex items-center justify-between py-3 border-b border-header-border">
+                <span className="font-medium">{t("accessibility.toggleLanguage")}</span>
+                <LanguageSwitcher variant="full" />
+              </div>
+              
               <div className="pt-4">
                 <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-heritage-gold-dark">
                   <Link to="/liturgia/horarios" onClick={() => setMobileMenuOpen(false)}>
                     <Cross className="w-4 h-4 mr-2" />
-                    Horários de Missas
+                    {t("navigation.massSchedules")}
                   </Link>
                 </Button>
               </div>
