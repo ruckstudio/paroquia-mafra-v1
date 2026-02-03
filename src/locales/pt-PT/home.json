@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "unesco": "✦ Património Mundial da UNESCO ✦",
+    "title": "Paróquia de Santo André",
+    "location": "Mafra",
+    "subtitle": "Servindo a comunidade há mais de 700 anos",
+    "massSchedules": "Horários de Missas",
+    "contactOffice": "Contactar Secretaria"
+  },
+  "liturgy": {
+    "title": "Liturgia do Dia",
+    "liturgicalTime": "Tempo Litúrgico",
+    "firstReading": "1ª Leitura",
+    "psalm": "Salmo",
+    "gospel": "Evangelho",
+    "saintOfDay": "Santo do Dia",
+    "viewFullReadings": "Ver leituras completas"
+  },
+  "massSchedule": {
+    "title": "Horários de Missas",
+    "subtitle": "Celebrações eucarísticas na Basílica de Mafra e nos templos da paróquia",
+    "weekdays": "Dias de Semana",
+    "sunday": "Domingo",
+    "saturday": "Sábado",
+    "viewAll": "Ver todos os horários",
+    "noSchedules": "Consulte a secretaria para horários atualizados."
+  },
+  "notices": {
+    "title": "Avisos Paroquiais",
+    "subtitle": "Informações importantes da nossa comunidade",
+    "viewAll": "Ver todos",
+    "learnMore": "Saber mais",
+    "noNotices": "Não há avisos ativos de momento.",
+    "types": {
+      "urgente": "Urgente",
+      "importante": "Importante",
+      "informativo": "Informativo"
+    }
+  },
+  "events": {
+    "title": "Próximos Eventos",
+    "viewCalendar": "Ver calendário",
+    "noEvents": "Não há eventos agendados."
+  },
+  "homilies": {
+    "title": "Última Homilia",
+    "viewArchive": "Ver arquivo",
+    "pastor": "Padre Lourenço Lino",
+    "noHomilies": "Nenhuma homilia disponível."
+  },
+  "cta": {
+    "baptism": {
+      "title": "Pedir Batismo",
+      "description": "O primeiro sacramento. Agende o batismo do seu filho.",
+      "button": "Fazer pedido"
+    },
+    "marriage": {
+      "title": "Pedir Casamento",
+      "description": "Celebre o seu amor na nossa histórica Basílica.",
+      "button": "Fazer pedido"
+    },
+    "catechesis": {
+      "title": "Inscrever Catequese",
+      "description": "Formação cristã para crianças e jovens.",
+      "button": "Ver mais"
+    }
+  }
+}

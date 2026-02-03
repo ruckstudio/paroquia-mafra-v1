@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "unesco": "✦ UNESCO World Heritage ✦",
+    "title": "Parish of Saint Andrew",
+    "location": "Mafra",
+    "subtitle": "Serving the community for over 700 years",
+    "massSchedules": "Mass Schedules",
+    "contactOffice": "Contact Office"
+  },
+  "liturgy": {
+    "title": "Daily Liturgy",
+    "liturgicalTime": "Liturgical Season",
+    "firstReading": "1st Reading",
+    "psalm": "Psalm",
+    "gospel": "Gospel",
+    "saintOfDay": "Saint of the Day",
+    "viewFullReadings": "View full readings"
+  },
+  "massSchedule": {
+    "title": "Mass Schedules",
+    "subtitle": "Eucharistic celebrations at the Mafra Basilica and parish temples",
+    "weekdays": "Weekdays",
+    "sunday": "Sunday",
+    "saturday": "Saturday",
+    "viewAll": "View all schedules",
+    "noSchedules": "Please contact the office for updated schedules."
+  },
+  "notices": {
+    "title": "Parish Notices",
+    "subtitle": "Important information from our community",
+    "viewAll": "View all",
+    "learnMore": "Learn more",
+    "noNotices": "No active notices at the moment.",
+    "types": {
+      "urgente": "Urgent",
+      "importante": "Important",
+      "informativo": "Informational"
+    }
+  },
+  "events": {
+    "title": "Upcoming Events",
+    "viewCalendar": "View calendar",
+    "noEvents": "No scheduled events."
+  },
+  "homilies": {
+    "title": "Latest Homily",
+    "viewArchive": "View archive",
+    "pastor": "Father Lourenço Lino",
+    "noHomilies": "No homilies available."
+  },
+  "cta": {
+    "baptism": {
+      "title": "Request Baptism",
+      "description": "The first sacrament. Schedule your child's baptism.",
+      "button": "Make request"
+    },
+    "marriage": {
+      "title": "Request Marriage",
+      "description": "Celebrate your love in our historic Basilica.",
+      "button": "Make request"
+    },
+    "catechesis": {
+      "title": "Enroll in Catechesis",
+      "description": "Christian formation for children and youth.",
+      "button": "Learn more"
+    }
+  }
+}
