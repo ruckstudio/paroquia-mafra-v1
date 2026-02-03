@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { 
   Clock, 
   BookOpen, 
@@ -10,12 +11,10 @@ import {
   ArrowRight,
   MapPin,
   Bell,
-  AlertCircle
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   usePublicAvisos,
   usePublicEventos,
@@ -32,7 +31,6 @@ import {
   AvisosSkeleton,
   EventosSkeleton,
   HomiliaSkeleton,
-  LiturgiaSkeleton,
 } from "@/components/home/HomeSkeletons";
 
 // Static mock data for liturgia do dia (would come from external API in future)
@@ -62,15 +60,10 @@ const staggerContainer = {
   },
 };
 
-// Helper to get display day for horarios
-function getDisplayDay(diaSemana: number, tipo: string): string {
-  if (tipo === "ferial") return "Dias de Semana";
-  if (diaSemana === 0) return "Domingo";
-  if (diaSemana === 6) return "Sábado";
-  return diasSemana[diaSemana];
-}
-
+// Helper to get display day for horarios - moved inside component for i18n
 const Index = () => {
+  const { t } = useTranslation("home");
+  
   // Fetch dynamic data
   const { data: avisos, isLoading: avisosLoading } = usePublicAvisos(3);
   const { data: eventos, isLoading: eventosLoading } = usePublicEventos(3);
@@ -80,8 +73,13 @@ const Index = () => {
   // Process horarios for display - get main ones (destacados)
   const horariosDestaque = horarios?.slice(0, 4) || [];
 
-  return (
-    <>
+  // Helper to get display day for horarios
+  const getDisplayDay = (diaSemana: number, tipo: string): string => {
+    if (tipo === "ferial") return t("massSchedule.weekdays");
+    if (diaSemana === 0) return t("massSchedule.sunday");
+    if (diaSemana === 6) return t("massSchedule.saturday");
+    return diasSemana[diaSemana];
+  };
       {/* Hero Section - Impactante */}
       <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
         {/* Background image with overlay */}
@@ -192,7 +190,7 @@ const Index = () => {
                   <div className="flex items-center gap-3">
                     <BookOpen className="w-6 h-6 text-accent" />
                     <div>
-                      <CardTitle className="font-serif text-xl">Liturgia do Dia</CardTitle>
+                      <CardTitle className="font-serif text-xl">{t("liturgy.title")}</CardTitle>
                       <p className="text-sm text-muted-foreground">{mockLiturgiaHoje.data}</p>
                     </div>
                   </div>
@@ -207,19 +205,19 @@ const Index = () => {
               <CardContent className="p-6">
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground mb-1">1ª Leitura</p>
+                    <p className="text-sm font-medium text-muted-foreground mb-1">{t("liturgy.firstReading")}</p>
                     <p className="font-serif text-lg">{mockLiturgiaHoje.primeiraLeitura}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground mb-1">Salmo</p>
+                    <p className="text-sm font-medium text-muted-foreground mb-1">{t("liturgy.psalm")}</p>
                     <p className="font-serif text-lg">{mockLiturgiaHoje.salmo}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground mb-1">Evangelho</p>
+                    <p className="text-sm font-medium text-muted-foreground mb-1">{t("liturgy.gospel")}</p>
                     <p className="font-serif text-lg">{mockLiturgiaHoje.evangelho}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-muted-foreground mb-1">Santo do Dia</p>
+                    <p className="text-sm font-medium text-muted-foreground mb-1">{t("liturgy.saintOfDay")}</p>
                     <p className="font-serif text-lg">{mockLiturgiaHoje.santo}</p>
                   </div>
                 </div>
@@ -229,7 +227,7 @@ const Index = () => {
                   </p>
                   <Button asChild variant="ghost" size="sm" className="text-accent hover:text-accent">
                     <Link to="/liturgia/diaria">
-                      Ver leituras completas
+                      {t("liturgy.viewFullReadings")}
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Link>
                   </Button>
@@ -251,10 +249,10 @@ const Index = () => {
           >
             <motion.div variants={fadeInUp} className="text-center mb-10">
               <h2 className="font-serif text-3xl md:text-4xl font-semibold mb-3">
-                Horários de Missas
+                {t("massSchedule.title")}
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Celebrações eucarísticas na Basílica de Mafra e nos templos da paróquia
+                {t("massSchedule.subtitle")}
               </p>
             </motion.div>
 
@@ -288,14 +286,14 @@ const Index = () => {
               </div>
             ) : (
               <div className="text-center py-8">
-                <p className="text-muted-foreground">Consulte a secretaria para horários atualizados.</p>
+                <p className="text-muted-foreground">{t("massSchedule.noSchedules")}</p>
               </div>
             )}
 
             <div className="text-center">
               <Button asChild variant="outline" size="lg" className="hover:border-accent hover:text-accent transition-colors">
                 <Link to="/liturgia/horarios">
-                  Ver todos os horários
+                  {t("massSchedule.viewAll")}
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
@@ -316,15 +314,15 @@ const Index = () => {
             <motion.div variants={fadeInUp} className="flex items-center justify-between mb-10 flex-wrap gap-4">
               <div>
                 <h2 className="font-serif text-3xl md:text-4xl font-semibold mb-2">
-                  Avisos Paroquiais
+                  {t("notices.title")}
                 </h2>
                 <p className="text-muted-foreground">
-                  Informações importantes da nossa comunidade
+                  {t("notices.subtitle")}
                 </p>
               </div>
               <Button asChild variant="ghost" className="text-accent hover:text-accent">
                 <Link to="/avisos">
-                  Ver todos
+                  {t("notices.viewAll")}
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </Button>
@@ -353,7 +351,7 @@ const Index = () => {
                               aviso.tipo === 'urgente' ? 'destructive' : 
                               aviso.tipo === 'importante' ? 'default' : 'secondary'
                             } className="mb-2">
-                              {aviso.tipo}
+                              {t(`notices.types.${aviso.tipo}`)}
                             </Badge>
                             <h3 className="font-serif font-semibold text-lg">
                               {aviso.titulo}
@@ -366,7 +364,7 @@ const Index = () => {
                         {aviso.link_url && (
                           <Button asChild variant="link" size="sm" className="px-0 mt-2 text-accent">
                             <a href={aviso.link_url} target="_blank" rel="noopener noreferrer">
-                              Saber mais <ArrowRight className="w-3 h-3 ml-1" />
+                              {t("notices.learnMore")} <ArrowRight className="w-3 h-3 ml-1" />
                             </a>
                           </Button>
                         )}
@@ -377,7 +375,7 @@ const Index = () => {
               </div>
             ) : (
               <div className="text-center py-8">
-                <p className="text-muted-foreground">Não há avisos ativos de momento.</p>
+                <p className="text-muted-foreground">{t("notices.noNotices")}</p>
               </div>
             )}
           </motion.div>
@@ -398,11 +396,11 @@ const Index = () => {
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                   <Calendar className="w-6 h-6 text-accent" />
-                  <h2 className="font-serif text-2xl font-semibold">Próximos Eventos</h2>
+                  <h2 className="font-serif text-2xl font-semibold">{t("events.title")}</h2>
                 </div>
                 <Button asChild variant="ghost" size="sm" className="text-accent">
                   <Link to="/comunidade/eventos">
-                    Ver calendário
+                    {t("events.viewCalendar")}
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </Button>
@@ -443,7 +441,7 @@ const Index = () => {
                 <Card className="border-dashed">
                   <CardContent className="p-8 text-center">
                     <Calendar className="w-12 h-12 mx-auto text-muted-foreground/50 mb-3" />
-                    <p className="text-muted-foreground">Não há eventos agendados.</p>
+                    <p className="text-muted-foreground">{t("events.noEvents")}</p>
                   </CardContent>
                 </Card>
               )}
@@ -459,11 +457,11 @@ const Index = () => {
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                   <Headphones className="w-6 h-6 text-accent" />
-                  <h2 className="font-serif text-2xl font-semibold">Última Homilia</h2>
+                  <h2 className="font-serif text-2xl font-semibold">{t("homilies.title")}</h2>
                 </div>
                 <Button asChild variant="ghost" size="sm" className="text-accent">
                   <Link to="/homilias">
-                    Ver arquivo
+                    {t("homilies.viewArchive")}
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </Button>
@@ -489,7 +487,7 @@ const Index = () => {
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
                       <div>
-                        <p className="font-medium">Padre Lourenço Lino</p>
+                        <p className="font-medium">{t("homilies.pastor")}</p>
                         <p className="text-sm text-muted-foreground">{formatDatePt(ultimaHomilia.data)}</p>
                       </div>
                       <p className="text-sm text-muted-foreground">{formatDuration(ultimaHomilia.duracao)}</p>
@@ -522,7 +520,7 @@ const Index = () => {
                 <Card className="border-dashed">
                   <CardContent className="p-8 text-center">
                     <Headphones className="w-12 h-12 mx-auto text-muted-foreground/50 mb-3" />
-                    <p className="text-muted-foreground">Nenhuma homilia disponível.</p>
+                    <p className="text-muted-foreground">{t("homilies.noHomilies")}</p>
                   </CardContent>
                 </Card>
               )}
@@ -546,13 +544,13 @@ const Index = () => {
               <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-accent/20 flex items-center justify-center">
                 <Heart className="w-8 h-8 text-accent" />
               </div>
-              <h3 className="font-serif text-xl font-semibold mb-2">Pedir Batismo</h3>
+              <h3 className="font-serif text-xl font-semibold mb-2">{t("cta.baptism.title")}</h3>
               <p className="text-primary-foreground/80 mb-4 text-sm">
-                O primeiro sacramento. Agende o batismo do seu filho.
+                {t("cta.baptism.description")}
               </p>
               <Button asChild variant="secondary" size="sm">
                 <Link to="/sacramentos/batismo">
-                  Fazer pedido
+                  {t("cta.baptism.button")}
                 </Link>
               </Button>
             </motion.div>
@@ -564,13 +562,13 @@ const Index = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
               </div>
-              <h3 className="font-serif text-xl font-semibold mb-2">Pedir Casamento</h3>
+              <h3 className="font-serif text-xl font-semibold mb-2">{t("cta.marriage.title")}</h3>
               <p className="text-primary-foreground/80 mb-4 text-sm">
-                Celebre o seu amor na nossa histórica Basílica.
+                {t("cta.marriage.description")}
               </p>
               <Button asChild variant="secondary" size="sm">
                 <Link to="/sacramentos/casamento">
-                  Fazer pedido
+                  {t("cta.marriage.button")}
                 </Link>
               </Button>
             </motion.div>
@@ -580,13 +578,13 @@ const Index = () => {
               <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-accent/20 flex items-center justify-center">
                 <BookOpen className="w-8 h-8 text-accent" />
               </div>
-              <h3 className="font-serif text-xl font-semibold mb-2">Inscrever Catequese</h3>
+              <h3 className="font-serif text-xl font-semibold mb-2">{t("cta.catechesis.title")}</h3>
               <p className="text-primary-foreground/80 mb-4 text-sm">
-                Formação cristã para crianças e jovens.
+                {t("cta.catechesis.description")}
               </p>
               <Button asChild variant="secondary" size="sm">
                 <Link to="/catequese">
-                  Ver mais
+                  {t("cta.catechesis.button")}
                 </Link>
               </Button>
             </motion.div>

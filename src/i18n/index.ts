@@ -6,10 +6,12 @@ import LanguageDetector from "i18next-browser-languagedetector";
 import commonPT from "@/locales/pt-PT/common.json";
 import authPT from "@/locales/pt-PT/auth.json";
 import validationPT from "@/locales/pt-PT/validation.json";
+import homePT from "@/locales/pt-PT/home.json";
 
 import commonEN from "@/locales/en/common.json";
 import authEN from "@/locales/en/auth.json";
 import validationEN from "@/locales/en/validation.json";
+import homeEN from "@/locales/en/home.json";
 
 export const defaultNS = "common";
 export const supportedLanguages = ["pt-PT", "en"] as const;
@@ -25,11 +27,13 @@ export const resources = {
     common: commonPT,
     auth: authPT,
     validation: validationPT,
+    home: homePT,
   },
   en: {
     common: commonEN,
     auth: authEN,
     validation: validationEN,
+    home: homeEN,
   },
 } as const;
 
@@ -40,7 +44,7 @@ i18n
     resources,
     fallbackLng: "pt-PT",
     defaultNS,
-    ns: ["common", "auth", "validation"],
+    ns: ["common", "auth", "validation", "home"],
     
     detection: {
       // Order of detection: localStorage > browser language > default
