@@ -4,6 +4,9 @@
     "tagline": "Santo André • Diocese de Lisboa",
     "fullName": "Paróquia de Santo André de Mafra"
   },
+  "login": {
+    "parishName": "Paróquia de Mafra"
+  },
   "navigation": {
     "parish": "A Paróquia",
     "history": "História",

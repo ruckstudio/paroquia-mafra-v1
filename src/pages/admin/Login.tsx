@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,6 +26,7 @@ import {
 } from "@/components/ui/dialog";
 
 export default function Login() {
+  const { t } = useTranslation("auth");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -52,13 +54,15 @@ export default function Login() {
 
     if (error) {
       setIsLoading(false);
-      // Translate common errors to Portuguese
+      // Translate common errors
       if (error.message.includes("Invalid login credentials")) {
-        setError("Email ou palavra-passe incorretos.");
+        setError(t("errors.invalidCredentials"));
       } else if (error.message.includes("Email not confirmed")) {
-        setError("Por favor, confirme o seu email antes de entrar.");
+        setError(t("errors.emailNotConfirmed"));
+      } else if (error.message.includes("Too many requests")) {
+        setError(t("errors.tooManyRequests"));
       } else {
-        setError(error.message);
+        setError(t("errors.unknownError"));
       }
       return;
     }
@@ -77,7 +81,7 @@ export default function Login() {
     setResetLoading(false);
 
     if (error) {
-      setResetError("Não foi possível enviar o email. Tente novamente.");
+      setResetError(t("resetPassword.errorMessage"));
       return;
     }
 
@@ -93,19 +97,19 @@ export default function Login() {
             <Church className="h-8 w-8 text-primary-foreground" />
           </div>
           <h1 className="mt-4 font-serif text-2xl font-semibold text-foreground">
-            Paróquia de Mafra
+            {t("login.parishName", { ns: "common" })}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Painel Administrativo
+            {t("login.adminPanel")}
           </p>
         </div>
 
         {/* Login Card */}
         <Card className="border-border/50 shadow-heritage">
           <CardHeader className="space-y-1 text-center">
-            <CardTitle className="font-serif text-xl">Entrar</CardTitle>
+            <CardTitle className="font-serif text-xl">{t("login.title")}</CardTitle>
             <CardDescription>
-              Introduza as suas credenciais para aceder
+              {t("login.subtitle")}
             </CardDescription>
           </CardHeader>
 
@@ -119,13 +123,13 @@ export default function Login() {
               )}
 
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">{t("login.emailLabel")}</Label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="email"
                     type="email"
-                    placeholder="seu@email.com"
+                    placeholder={t("login.emailPlaceholder")}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="pl-10"
@@ -136,13 +140,13 @@ export default function Login() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password">Palavra-passe</Label>
+                <Label htmlFor="password">{t("login.passwordLabel")}</Label>
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="password"
                     type="password"
-                    placeholder="••••••••"
+                    placeholder={t("login.passwordPlaceholder")}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="pl-10"
@@ -162,10 +166,10 @@ export default function Login() {
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    A entrar...
+                    {t("login.submitting")}
                   </>
                 ) : (
-                  "Entrar"
+                  t("login.submitButton")
                 )}
               </Button>
 
@@ -176,14 +180,14 @@ export default function Login() {
                     variant="link"
                     className="text-sm text-muted-foreground"
                   >
-                    Esqueceu a palavra-passe?
+                    {t("login.forgotPassword")}
                   </Button>
                 </DialogTrigger>
                 <DialogContent>
                   <DialogHeader>
-                    <DialogTitle>Recuperar palavra-passe</DialogTitle>
+                    <DialogTitle>{t("resetPassword.title")}</DialogTitle>
                     <DialogDescription>
-                      Introduza o seu email e enviaremos instruções para redefinir a palavra-passe.
+                      {t("resetPassword.subtitle")}
                     </DialogDescription>
                   </DialogHeader>
 
@@ -200,17 +204,17 @@ export default function Login() {
                         <Alert className="border-green-200 bg-green-50 text-green-800">
                           <CheckCircle2 className="h-4 w-4 text-green-600" />
                           <AlertDescription>
-                            Email enviado! Verifique a sua caixa de entrada.
+                            {t("resetPassword.successMessage")}
                           </AlertDescription>
                         </Alert>
                       )}
 
                       <div className="space-y-2">
-                        <Label htmlFor="reset-email">Email</Label>
+                        <Label htmlFor="reset-email">{t("login.emailLabel")}</Label>
                         <Input
                           id="reset-email"
                           type="email"
-                          placeholder="seu@email.com"
+                          placeholder={t("login.emailPlaceholder")}
                           value={resetEmail}
                           onChange={(e) => setResetEmail(e.target.value)}
                           required
@@ -224,16 +228,16 @@ export default function Login() {
                         variant="outline"
                         onClick={() => setResetDialogOpen(false)}
                       >
-                        Cancelar
+                        {t("buttons.cancel", { ns: "common" })}
                       </Button>
                       <Button type="submit" disabled={resetLoading || resetSuccess}>
                         {resetLoading ? (
                           <>
                             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            A enviar...
+                            {t("resetPassword.submitting")}
                           </>
                         ) : (
-                          "Enviar email"
+                          t("resetPassword.submitButton")
                         )}
                       </Button>
                     </DialogFooter>
@@ -247,7 +251,7 @@ export default function Login() {
         {/* Back to site link */}
         <p className="mt-6 text-center text-sm text-muted-foreground">
           <Link to="/" className="hover:text-foreground hover:underline">
-            ← Voltar ao site
+            ← {t("resetPassword.backToLogin")}
           </Link>
         </p>
       </div>
