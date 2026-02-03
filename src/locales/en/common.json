@@ -4,6 +4,9 @@
     "tagline": "Saint Andrew • Diocese of Lisbon",
     "fullName": "Parish of Saint Andrew of Mafra"
   },
+  "login": {
+    "parishName": "Mafra Parish"
+  },
   "navigation": {
     "parish": "The Parish",
     "history": "History",
