@@ -1,0 +1,144 @@
+{
+  "baptism": {
+    "title": "Pedido de Batismo",
+    "subtitle": "Preencha o formulário para solicitar o sacramento do Batismo",
+    "successSubtitle": "Sacramento da iniciação cristã",
+    "breadcrumbs": {
+      "sacraments": "Sacramentos",
+      "baptism": "Batismo"
+    },
+    "success": {
+      "title": "Pedido Enviado com Sucesso!",
+      "message": "O seu pedido de batismo foi recebido. A secretaria paroquial entrará em contacto consigo brevemente para agendar a preparação e a cerimónia.",
+      "orderNumber": "O seu número de pedido é: {{number}}"
+    },
+    "sections": {
+      "child": {
+        "title": "Dados da Criança",
+        "description": "Informações sobre a criança a ser batizada"
+      },
+      "parents": {
+        "title": "Dados dos Pais"
+      },
+      "godparents": {
+        "title": "Dados dos Padrinhos",
+        "description": "Os padrinhos devem ser católicos praticantes e ter recebido os sacramentos de Batismo, Eucaristia e Confirmação"
+      },
+      "contact": {
+        "title": "Dados de Contacto"
+      },
+      "preferences": {
+        "title": "Preferências"
+      }
+    },
+    "fields": {
+      "childName": "Nome Completo",
+      "childNamePlaceholder": "Nome completo da criança",
+      "birthDate": "Data de Nascimento",
+      "fatherName": "Nome do Pai",
+      "fatherNamePlaceholder": "Nome completo do pai",
+      "motherName": "Nome da Mãe",
+      "motherNamePlaceholder": "Nome completo da mãe",
+      "godfatherName": "Nome do Padrinho",
+      "godfatherNamePlaceholder": "Nome completo do padrinho",
+      "godmotherName": "Nome da Madrinha",
+      "godmotherNamePlaceholder": "Nome completo da madrinha",
+      "email": "Email",
+      "emailPlaceholder": "seu@email.com",
+      "phone": "Telefone",
+      "phonePlaceholder": "912 345 678",
+      "address": "Morada",
+      "addressPlaceholder": "Rua, número, código postal, localidade",
+      "preferredDate": "Data Pretendida (opcional)",
+      "preferredDatePlaceholder": "Selecionar data preferida",
+      "preferredDateDescription": "Indique uma data preferida. A confirmação depende da disponibilidade.",
+      "observations": "Observações (opcional)",
+      "observationsPlaceholder": "Informações adicionais ou pedidos especiais...",
+      "selectDate": "Selecionar data"
+    },
+    "buttons": {
+      "submit": "Enviar Pedido de Batismo",
+      "submitting": "A enviar...",
+      "backHome": "Voltar à Página Inicial",
+      "newRequest": "Fazer Novo Pedido"
+    },
+    "toast": {
+      "success": "Pedido enviado com sucesso!",
+      "error": "Erro ao enviar pedido",
+      "errorDescription": "Tente novamente mais tarde."
+    },
+    "note": "Após submeter o pedido, será contactado pela secretaria paroquial para agendar a reunião de preparação"
+  },
+  "marriage": {
+    "title": "Pedido de Casamento",
+    "subtitle": "Preencha o formulário para solicitar o sacramento do Matrimónio",
+    "successSubtitle": "Sacramento do Matrimónio",
+    "breadcrumbs": {
+      "sacraments": "Sacramentos",
+      "marriage": "Casamento"
+    },
+    "success": {
+      "title": "Pedido Enviado com Sucesso!",
+      "message": "O vosso pedido de casamento foi recebido. A secretaria paroquial entrará em contacto convosco para agendar uma reunião de preparação matrimonial.",
+      "note": "A preparação para o matrimónio deve iniciar-se com pelo menos 6 meses de antecedência.",
+      "orderNumber": "O vosso número de pedido é: {{number}}"
+    },
+    "sections": {
+      "groom": {
+        "title": "Dados do Noivo"
+      },
+      "bride": {
+        "title": "Dados da Noiva"
+      },
+      "contact": {
+        "title": "Dados de Contacto"
+      },
+      "ceremony": {
+        "title": "Dados da Cerimónia"
+      }
+    },
+    "fields": {
+      "groomName": "Nome Completo",
+      "groomNamePlaceholder": "Nome completo do noivo",
+      "brideName": "Nome Completo",
+      "brideNamePlaceholder": "Nome completo da noiva",
+      "birthDate": "Data de Nascimento",
+      "phone": "Telefone",
+      "phonePlaceholder": "912 345 678",
+      "groomBaptized": "O noivo é batizado na Igreja Católica",
+      "brideBaptized": "A noiva é batizada na Igreja Católica",
+      "email": "Email de Contacto",
+      "emailPlaceholder": "email@exemplo.com",
+      "emailDescription": "Email principal para comunicações sobre o vosso casamento",
+      "address": "Morada",
+      "addressPlaceholder": "Rua, número, código postal, localidade",
+      "weddingDate": "Data Pretendida para o Casamento",
+      "weddingDatePlaceholder": "Selecionar data",
+      "weddingDateDescription": "O pedido deve ser feito com pelo menos 6 meses de antecedência",
+      "observations": "Observações (opcional)",
+      "observationsPlaceholder": "Informações adicionais, pedidos especiais ou questões...",
+      "selectDate": "Selecionar data"
+    },
+    "buttons": {
+      "submit": "Enviar Pedido de Casamento",
+      "submitting": "A enviar...",
+      "backHome": "Voltar à Página Inicial",
+      "newRequest": "Fazer Novo Pedido"
+    },
+    "toast": {
+      "success": "Pedido enviado com sucesso!",
+      "error": "Erro ao enviar pedido",
+      "errorDescription": "Tente novamente mais tarde."
+    },
+    "note": "A preparação matrimonial inclui encontros de formação. Serão contactados para agendar."
+  },
+  "validation": {
+    "nameMin": "Nome deve ter pelo menos 2 caracteres",
+    "dateRequired": "Selecione a data de nascimento",
+    "civilStatusRequired": "Selecione o estado civil",
+    "emailInvalid": "Email inválido",
+    "phoneInvalid": "Telefone inválido",
+    "addressMin": "Morada deve ter pelo menos 5 caracteres",
+    "weddingDateRequired": "Selecione a data pretendida"
+  }
+}

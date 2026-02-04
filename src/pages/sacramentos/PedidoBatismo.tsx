@@ -4,7 +4,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { format } from "date-fns";
-import { pt } from "date-fns/locale";
+import { pt, enUS } from "date-fns/locale";
+import { useTranslation } from "react-i18next";
 import {
   CalendarIcon,
   User,
@@ -39,33 +40,31 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import SimplePageHero from "@/components/SimplePageHero";
 
-const formSchema = z.object({
-  // Dados da Criança
-  nome_crianca: z.string().min(2, "Nome deve ter pelo menos 2 caracteres").max(100),
-  data_nascimento_crianca: z.date({ required_error: "Selecione a data de nascimento" }),
-  // Dados dos Pais
-  nome_pai: z.string().min(2, "Nome deve ter pelo menos 2 caracteres").max(100),
-  nome_mae: z.string().min(2, "Nome deve ter pelo menos 2 caracteres").max(100),
-  // Dados dos Padrinhos
-  nome_padrinho: z.string().min(2, "Nome deve ter pelo menos 2 caracteres").max(100),
-  nome_madrinha: z.string().min(2, "Nome deve ter pelo menos 2 caracteres").max(100),
-  // Contacto
-  email: z.string().email("Email inválido").max(255),
-  telefone: z.string().min(9, "Telefone inválido").max(20),
-  morada: z.string().min(5, "Morada deve ter pelo menos 5 caracteres").max(200),
-  // Data pretendida
-  data_pretendida: z.date().optional(),
-  // Observações
-  observacoes: z.string().max(500).optional(),
-});
-
-type FormData = z.infer<typeof formSchema>;
-
 export default function PedidoBatismo() {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { t, i18n } = useTranslation("sacraments");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [orderNumber, setOrderNumber] = useState("");
+
+  const dateLocale = i18n.language.startsWith("pt") ? pt : enUS;
+
+  const formSchema = z.object({
+    nome_crianca: z.string().min(2, t("validation.nameMin")).max(100),
+    data_nascimento_crianca: z.date({ required_error: t("validation.dateRequired") }),
+    nome_pai: z.string().min(2, t("validation.nameMin")).max(100),
+    nome_mae: z.string().min(2, t("validation.nameMin")).max(100),
+    nome_padrinho: z.string().min(2, t("validation.nameMin")).max(100),
+    nome_madrinha: z.string().min(2, t("validation.nameMin")).max(100),
+    email: z.string().email(t("validation.emailInvalid")).max(255),
+    telefone: z.string().min(9, t("validation.phoneInvalid")).max(20),
+    morada: z.string().min(5, t("validation.addressMin")).max(200),
+    data_pretendida: z.date().optional(),
+    observacoes: z.string().max(500).optional(),
+  });
+
+  type FormData = z.infer<typeof formSchema>;
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -85,7 +84,6 @@ export default function PedidoBatismo() {
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     try {
-      // Generate order number
       const numeroPedido = `BAT-${Date.now().toString(36).toUpperCase()}`;
 
       const { error } = await supabase.from("pedidos_sacramentos").insert({
@@ -108,15 +106,16 @@ export default function PedidoBatismo() {
 
       if (error) throw error;
 
+      setOrderNumber(numeroPedido);
       setIsSuccess(true);
       toast({
-        title: "Pedido enviado com sucesso!",
-        description: `O seu número de pedido é: ${numeroPedido}`,
+        title: t("baptism.toast.success"),
+        description: t("baptism.success.orderNumber", { number: numeroPedido }),
       });
     } catch (error: any) {
       toast({
-        title: "Erro ao enviar pedido",
-        description: error.message || "Tente novamente mais tarde.",
+        title: t("baptism.toast.error"),
+        description: error.message || t("baptism.toast.errorDescription"),
         variant: "destructive",
       });
     } finally {
@@ -128,11 +127,11 @@ export default function PedidoBatismo() {
     return (
       <>
         <SimplePageHero
-          title="Pedido de Batismo"
-          subtitle="Sacramento da iniciação cristã"
+          title={t("baptism.title")}
+          subtitle={t("baptism.successSubtitle")}
           breadcrumbs={[
-            { label: "Sacramentos", href: "/sacramentos" },
-            { label: "Batismo" },
+            { label: t("baptism.breadcrumbs.sacraments"), href: "/sacramentos" },
+            { label: t("baptism.breadcrumbs.baptism") },
           ]}
         />
         <div className="container mx-auto max-w-2xl px-4 py-12">
@@ -140,18 +139,17 @@ export default function PedidoBatismo() {
             <CardContent className="pt-8 pb-8">
               <CheckCircle className="mx-auto h-16 w-16 text-primary" />
               <h2 className="mt-6 font-serif text-2xl font-semibold">
-                Pedido Enviado com Sucesso!
+                {t("baptism.success.title")}
               </h2>
               <p className="mt-4 text-muted-foreground">
-                O seu pedido de batismo foi recebido. A secretaria paroquial entrará em
-                contacto consigo brevemente para agendar a preparação e a cerimónia.
+                {t("baptism.success.message")}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
                 <Button variant="outline" onClick={() => navigate("/")}>
-                  Voltar à Página Inicial
+                  {t("baptism.buttons.backHome")}
                 </Button>
                 <Button onClick={() => setIsSuccess(false)}>
-                  Fazer Novo Pedido
+                  {t("baptism.buttons.newRequest")}
                 </Button>
               </div>
             </CardContent>
@@ -164,11 +162,11 @@ export default function PedidoBatismo() {
   return (
     <>
       <SimplePageHero
-        title="Pedido de Batismo"
-        subtitle="Preencha o formulário para solicitar o sacramento do Batismo"
+        title={t("baptism.title")}
+        subtitle={t("baptism.subtitle")}
         breadcrumbs={[
-          { label: "Sacramentos", href: "/sacramentos" },
-          { label: "Batismo" },
+          { label: t("baptism.breadcrumbs.sacraments"), href: "/sacramentos" },
+          { label: t("baptism.breadcrumbs.baptism") },
         ]}
       />
 
@@ -180,10 +178,10 @@ export default function PedidoBatismo() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Baby className="h-5 w-5 text-primary" />
-                  Dados da Criança
+                  {t("baptism.sections.child.title")}
                 </CardTitle>
                 <CardDescription>
-                  Informações sobre a criança a ser batizada
+                  {t("baptism.sections.child.description")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-6 sm:grid-cols-2">
@@ -192,9 +190,9 @@ export default function PedidoBatismo() {
                   name="nome_crianca"
                   render={({ field }) => (
                     <FormItem className="sm:col-span-2">
-                      <FormLabel>Nome Completo *</FormLabel>
+                      <FormLabel>{t("baptism.fields.childName")} *</FormLabel>
                       <FormControl>
-                        <Input placeholder="Nome completo da criança" {...field} />
+                        <Input placeholder={t("baptism.fields.childNamePlaceholder")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -206,7 +204,7 @@ export default function PedidoBatismo() {
                   name="data_nascimento_crianca"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Data de Nascimento *</FormLabel>
+                      <FormLabel>{t("baptism.fields.birthDate")} *</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -219,8 +217,8 @@ export default function PedidoBatismo() {
                             >
                               <CalendarIcon className="mr-2 h-4 w-4" />
                               {field.value
-                                ? format(field.value, "PPP", { locale: pt })
-                                : "Selecionar data"}
+                                ? format(field.value, "PPP", { locale: dateLocale })
+                                : t("baptism.fields.selectDate")}
                             </Button>
                           </FormControl>
                         </PopoverTrigger>
@@ -231,7 +229,7 @@ export default function PedidoBatismo() {
                             onSelect={field.onChange}
                             disabled={(date) => date > new Date()}
                             initialFocus
-                            locale={pt}
+                            locale={dateLocale}
                           />
                         </PopoverContent>
                       </Popover>
@@ -247,7 +245,7 @@ export default function PedidoBatismo() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <User className="h-5 w-5 text-primary" />
-                  Dados dos Pais
+                  {t("baptism.sections.parents.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="grid gap-6 sm:grid-cols-2">
@@ -256,9 +254,9 @@ export default function PedidoBatismo() {
                   name="nome_pai"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nome do Pai *</FormLabel>
+                      <FormLabel>{t("baptism.fields.fatherName")} *</FormLabel>
                       <FormControl>
-                        <Input placeholder="Nome completo do pai" {...field} />
+                        <Input placeholder={t("baptism.fields.fatherNamePlaceholder")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -270,9 +268,9 @@ export default function PedidoBatismo() {
                   name="nome_mae"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nome da Mãe *</FormLabel>
+                      <FormLabel>{t("baptism.fields.motherName")} *</FormLabel>
                       <FormControl>
-                        <Input placeholder="Nome completo da mãe" {...field} />
+                        <Input placeholder={t("baptism.fields.motherNamePlaceholder")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -286,11 +284,10 @@ export default function PedidoBatismo() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Users className="h-5 w-5 text-primary" />
-                  Dados dos Padrinhos
+                  {t("baptism.sections.godparents.title")}
                 </CardTitle>
                 <CardDescription>
-                  Os padrinhos devem ser católicos praticantes e ter recebido os
-                  sacramentos de Batismo, Eucaristia e Confirmação
+                  {t("baptism.sections.godparents.description")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-6 sm:grid-cols-2">
@@ -299,9 +296,9 @@ export default function PedidoBatismo() {
                   name="nome_padrinho"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nome do Padrinho *</FormLabel>
+                      <FormLabel>{t("baptism.fields.godfatherName")} *</FormLabel>
                       <FormControl>
-                        <Input placeholder="Nome completo do padrinho" {...field} />
+                        <Input placeholder={t("baptism.fields.godfatherNamePlaceholder")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -313,9 +310,9 @@ export default function PedidoBatismo() {
                   name="nome_madrinha"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nome da Madrinha *</FormLabel>
+                      <FormLabel>{t("baptism.fields.godmotherName")} *</FormLabel>
                       <FormControl>
-                        <Input placeholder="Nome completo da madrinha" {...field} />
+                        <Input placeholder={t("baptism.fields.godmotherNamePlaceholder")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -329,7 +326,7 @@ export default function PedidoBatismo() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Mail className="h-5 w-5 text-primary" />
-                  Dados de Contacto
+                  {t("baptism.sections.contact.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="grid gap-6 sm:grid-cols-2">
@@ -338,13 +335,13 @@ export default function PedidoBatismo() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email *</FormLabel>
+                      <FormLabel>{t("baptism.fields.email")} *</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                           <Input
                             type="email"
-                            placeholder="seu@email.com"
+                            placeholder={t("baptism.fields.emailPlaceholder")}
                             className="pl-9"
                             {...field}
                           />
@@ -360,13 +357,13 @@ export default function PedidoBatismo() {
                   name="telefone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Telefone *</FormLabel>
+                      <FormLabel>{t("baptism.fields.phone")} *</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                           <Input
                             type="tel"
-                            placeholder="912 345 678"
+                            placeholder={t("baptism.fields.phonePlaceholder")}
                             className="pl-9"
                             {...field}
                           />
@@ -382,12 +379,12 @@ export default function PedidoBatismo() {
                   name="morada"
                   render={({ field }) => (
                     <FormItem className="sm:col-span-2">
-                      <FormLabel>Morada *</FormLabel>
+                      <FormLabel>{t("baptism.fields.address")} *</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <MapPin className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                           <Textarea
-                            placeholder="Rua, número, código postal, localidade"
+                            placeholder={t("baptism.fields.addressPlaceholder")}
                             className="min-h-[80px] pl-9"
                             {...field}
                           />
@@ -405,7 +402,7 @@ export default function PedidoBatismo() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <CalendarIcon className="h-5 w-5 text-primary" />
-                  Preferências
+                  {t("baptism.sections.preferences.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="grid gap-6">
@@ -414,7 +411,7 @@ export default function PedidoBatismo() {
                   name="data_pretendida"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Data Pretendida (opcional)</FormLabel>
+                      <FormLabel>{t("baptism.fields.preferredDate")}</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -427,8 +424,8 @@ export default function PedidoBatismo() {
                             >
                               <CalendarIcon className="mr-2 h-4 w-4" />
                               {field.value
-                                ? format(field.value, "PPP", { locale: pt })
-                                : "Selecionar data preferida"}
+                                ? format(field.value, "PPP", { locale: dateLocale })
+                                : t("baptism.fields.preferredDatePlaceholder")}
                             </Button>
                           </FormControl>
                         </PopoverTrigger>
@@ -439,12 +436,12 @@ export default function PedidoBatismo() {
                             onSelect={field.onChange}
                             disabled={(date) => date < new Date()}
                             initialFocus
-                            locale={pt}
+                            locale={dateLocale}
                           />
                         </PopoverContent>
                       </Popover>
                       <FormDescription>
-                        Indique uma data preferida. A confirmação depende da disponibilidade.
+                        {t("baptism.fields.preferredDateDescription")}
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -456,10 +453,10 @@ export default function PedidoBatismo() {
                   name="observacoes"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Observações (opcional)</FormLabel>
+                      <FormLabel>{t("baptism.fields.observations")}</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Informações adicionais ou pedidos especiais..."
+                          placeholder={t("baptism.fields.observationsPlaceholder")}
                           className="min-h-[100px]"
                           {...field}
                         />
@@ -474,10 +471,10 @@ export default function PedidoBatismo() {
             {/* Submit */}
             <div className="flex justify-end gap-3">
               <Button type="button" variant="outline" onClick={() => navigate(-1)}>
-                Cancelar
+                {t("common:buttons.cancel", { defaultValue: "Cancelar" })}
               </Button>
               <Button type="submit" disabled={isSubmitting} size="lg">
-                {isSubmitting ? "A enviar..." : "Enviar Pedido"}
+                {isSubmitting ? t("baptism.buttons.submitting") : t("baptism.buttons.submit")}
               </Button>
             </div>
           </form>
