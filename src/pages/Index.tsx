@@ -80,6 +80,9 @@ const Index = () => {
     if (diaSemana === 6) return t("massSchedule.saturday");
     return diasSemana[diaSemana];
   };
+
+  return (
+    <>
       {/* Hero Section - Impactante */}
       <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
         {/* Background image with overlay */}

@@ -7,11 +7,15 @@ import commonPT from "@/locales/pt-PT/common.json";
 import authPT from "@/locales/pt-PT/auth.json";
 import validationPT from "@/locales/pt-PT/validation.json";
 import homePT from "@/locales/pt-PT/home.json";
+import sacramentsPT from "@/locales/pt-PT/sacraments.json";
+import adminPT from "@/locales/pt-PT/admin.json";
 
 import commonEN from "@/locales/en/common.json";
 import authEN from "@/locales/en/auth.json";
 import validationEN from "@/locales/en/validation.json";
 import homeEN from "@/locales/en/home.json";
+import sacramentsEN from "@/locales/en/sacraments.json";
+import adminEN from "@/locales/en/admin.json";
 
 export const defaultNS = "common";
 export const supportedLanguages = ["pt-PT", "en"] as const;
@@ -28,12 +32,16 @@ export const resources = {
     auth: authPT,
     validation: validationPT,
     home: homePT,
+    sacraments: sacramentsPT,
+    admin: adminPT,
   },
   en: {
     common: commonEN,
     auth: authEN,
     validation: validationEN,
     home: homeEN,
+    sacraments: sacramentsEN,
+    admin: adminEN,
   },
 } as const;
 
@@ -44,7 +52,7 @@ i18n
     resources,
     fallbackLng: "pt-PT",
     defaultNS,
-    ns: ["common", "auth", "validation", "home"],
+    ns: ["common", "auth", "validation", "home", "sacraments", "admin"],
     
     detection: {
       // Order of detection: localStorage > browser language > default

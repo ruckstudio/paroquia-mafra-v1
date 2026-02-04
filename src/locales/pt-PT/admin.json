@@ -1,0 +1,190 @@
+{
+  "dashboard": {
+    "welcome": "Bem-vindo",
+    "summary": "Aqui está um resumo da atividade paroquial.",
+    "stats": {
+      "pendingRequests": "Pedidos Pendentes",
+      "homiliesThisMonth": "Homilias este Mês",
+      "activeNotices": "Avisos Ativos",
+      "upcomingEvents": "Próximos Eventos"
+    },
+    "quickActions": {
+      "title": "Ações Rápidas",
+      "newHomily": "Nova Homilia",
+      "newNotice": "Novo Aviso",
+      "newEvent": "Novo Evento"
+    },
+    "alerts": {
+      "requiresAttention": "Requer Atenção",
+      "expiringNotices": "Avisos a Expirar",
+      "noUrgentRequests": "Nenhum pedido a aguardar resposta há mais de 48h. 🎉",
+      "noExpiringNotices": "Nenhum aviso a expirar nas próximas 24h."
+    },
+    "time": {
+      "ago": "Há {{value}} {{unit}}",
+      "in": "Em {{value}} {{unit}}",
+      "day": "dia",
+      "days": "dias",
+      "hour": "hora",
+      "hours": "horas",
+      "lessThanHour": "Em menos de 1 hora"
+    },
+    "analytics": {
+      "comingSoon": "Analytics em Breve",
+      "description": "Estatísticas de visitantes e interações estarão disponíveis aqui."
+    }
+  },
+  "types": {
+    "batismo": "Batismo",
+    "casamento": "Casamento",
+    "catequese": "Catequese",
+    "voluntariado": "Voluntariado"
+  },
+  "homilias": {
+    "title": "Homilias",
+    "subtitle": "Gestão de homilias e gravações de áudio",
+    "new": "Nova Homilia",
+    "edit": "Editar Homilia",
+    "list": {
+      "empty": "Ainda não existem homilias.",
+      "emptyDescription": "Comece por adicionar a primeira homilia.",
+      "searchPlaceholder": "Pesquisar homilias...",
+      "filters": {
+        "all": "Todas",
+        "published": "Publicadas",
+        "draft": "Rascunho"
+      }
+    },
+    "form": {
+      "title": "Título",
+      "titlePlaceholder": "Título da homilia",
+      "date": "Data",
+      "gospelRef": "Referência do Evangelho",
+      "gospelRefPlaceholder": "Ex: Mt 5, 1-12",
+      "gospelText": "Texto do Evangelho (opcional)",
+      "gospelTextPlaceholder": "Texto completo do evangelho...",
+      "liturgicalSeason": "Tempo Litúrgico",
+      "tags": "Tags",
+      "tagsPlaceholder": "Separadas por vírgula",
+      "transcription": "Transcrição (opcional)",
+      "transcriptionPlaceholder": "Transcrição completa da homilia..."
+    },
+    "actions": {
+      "publish": "Publicar",
+      "saveDraft": "Guardar Rascunho",
+      "delete": "Eliminar",
+      "play": "Reproduzir",
+      "download": "Descarregar"
+    },
+    "status": {
+      "published": "Publicada",
+      "draft": "Rascunho"
+    },
+    "upload": {
+      "title": "Carregar Ficheiro de Áudio",
+      "step1": "Carregar áudio",
+      "step2": "Preencher metadados",
+      "dragDrop": "Arraste e solte o ficheiro de áudio aqui",
+      "or": "ou",
+      "browse": "Selecionar ficheiro",
+      "formats": "Formatos suportados: MP3, M4A, WAV (máx. 100MB)"
+    }
+  },
+  "avisos": {
+    "title": "Avisos",
+    "subtitle": "Gestão de avisos paroquiais",
+    "new": "Novo Aviso",
+    "edit": "Editar Aviso",
+    "list": {
+      "empty": "Ainda não existem avisos.",
+      "emptyDescription": "Comece por criar o primeiro aviso.",
+      "searchPlaceholder": "Pesquisar avisos..."
+    },
+    "form": {
+      "title": "Título",
+      "titlePlaceholder": "Título do aviso",
+      "content": "Conteúdo",
+      "contentPlaceholder": "Conteúdo do aviso...",
+      "type": "Tipo",
+      "linkUrl": "Link (opcional)",
+      "linkUrlPlaceholder": "https://...",
+      "expirationDate": "Data de Expiração",
+      "active": "Ativo"
+    },
+    "types": {
+      "urgente": "Urgente",
+      "importante": "Importante",
+      "informativo": "Informativo"
+    },
+    "status": {
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "expired": "Expirado"
+    },
+    "actions": {
+      "create": "Criar Aviso",
+      "save": "Guardar Alterações",
+      "delete": "Eliminar",
+      "activate": "Ativar",
+      "deactivate": "Desativar"
+    }
+  },
+  "pedidos": {
+    "title": "Pedidos de Sacramentos",
+    "subtitle": "Gestão de pedidos de batismo, casamento e outros",
+    "list": {
+      "empty": "Não existem pedidos.",
+      "emptyDescription": "Os pedidos submetidos pelo site aparecerão aqui.",
+      "searchPlaceholder": "Pesquisar pedidos..."
+    },
+    "filters": {
+      "all": "Todos",
+      "pending": "Pendentes",
+      "inProgress": "Em Análise",
+      "approved": "Aprovados",
+      "completed": "Concluídos"
+    },
+    "status": {
+      "pendente": "Pendente",
+      "em_analise": "Em Análise",
+      "aprovado": "Aprovado",
+      "concluido": "Concluído",
+      "cancelado": "Cancelado"
+    },
+    "detail": {
+      "title": "Detalhes do Pedido",
+      "requestNumber": "Número do Pedido",
+      "type": "Tipo",
+      "status": "Estado",
+      "createdAt": "Data de Submissão",
+      "preferredDate": "Data Pretendida",
+      "scheduledDate": "Data Agendada",
+      "internalNotes": "Notas Internas",
+      "internalNotesPlaceholder": "Adicionar notas internas...",
+      "submittedData": "Dados Submetidos"
+    },
+    "actions": {
+      "updateStatus": "Atualizar Estado",
+      "scheduleDate": "Agendar Data",
+      "saveNotes": "Guardar Notas",
+      "back": "Voltar à Lista"
+    }
+  },
+  "common": {
+    "loading": "A carregar...",
+    "saving": "A guardar...",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "view": "Ver",
+    "back": "Voltar",
+    "search": "Pesquisar",
+    "filter": "Filtrar",
+    "noResults": "Sem resultados",
+    "actions": "Ações",
+    "confirmDelete": "Tem a certeza que deseja eliminar?",
+    "deleteWarning": "Esta ação não pode ser desfeita.",
+    "required": "Obrigatório"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "baptism": {
+    "title": "Baptism Request",
+    "subtitle": "Fill out the form to request the sacrament of Baptism",
+    "successSubtitle": "Sacrament of Christian initiation",
+    "breadcrumbs": {
+      "sacraments": "Sacraments",
+      "baptism": "Baptism"
+    },
+    "success": {
+      "title": "Request Submitted Successfully!",
+      "message": "Your baptism request has been received. The parish office will contact you shortly to schedule preparation and the ceremony.",
+      "orderNumber": "Your order number is: {{number}}"
+    },
+    "sections": {
+      "child": {
+        "title": "Child's Information",
+        "description": "Information about the child to be baptized"
+      },
+      "parents": {
+        "title": "Parents' Information"
+      },
+      "godparents": {
+        "title": "Godparents' Information",
+        "description": "Godparents must be practicing Catholics who have received the sacraments of Baptism, Eucharist, and Confirmation"
+      },
+      "contact": {
+        "title": "Contact Information"
+      },
+      "preferences": {
+        "title": "Preferences"
+      }
+    },
+    "fields": {
+      "childName": "Full Name",
+      "childNamePlaceholder": "Child's full name",
+      "birthDate": "Date of Birth",
+      "fatherName": "Father's Name",
+      "fatherNamePlaceholder": "Father's full name",
+      "motherName": "Mother's Name",
+      "motherNamePlaceholder": "Mother's full name",
+      "godfatherName": "Godfather's Name",
+      "godfatherNamePlaceholder": "Godfather's full name",
+      "godmotherName": "Godmother's Name",
+      "godmotherNamePlaceholder": "Godmother's full name",
+      "email": "Email",
+      "emailPlaceholder": "your@email.com",
+      "phone": "Phone",
+      "phonePlaceholder": "912 345 678",
+      "address": "Address",
+      "addressPlaceholder": "Street, number, postal code, city",
+      "preferredDate": "Preferred Date (optional)",
+      "preferredDatePlaceholder": "Select preferred date",
+      "preferredDateDescription": "Indicate a preferred date. Confirmation depends on availability.",
+      "observations": "Observations (optional)",
+      "observationsPlaceholder": "Additional information or special requests...",
+      "selectDate": "Select date"
+    },
+    "buttons": {
+      "submit": "Submit Baptism Request",
+      "submitting": "Submitting...",
+      "backHome": "Return to Homepage",
+      "newRequest": "Make New Request"
+    },
+    "toast": {
+      "success": "Request submitted successfully!",
+      "error": "Error submitting request",
+      "errorDescription": "Please try again later."
+    },
+    "note": "After submitting the request, you will be contacted by the parish office to schedule the preparation meeting"
+  },
+  "marriage": {
+    "title": "Marriage Request",
+    "subtitle": "Fill out the form to request the sacrament of Matrimony",
+    "successSubtitle": "Sacrament of Matrimony",
+    "breadcrumbs": {
+      "sacraments": "Sacraments",
+      "marriage": "Marriage"
+    },
+    "success": {
+      "title": "Request Submitted Successfully!",
+      "message": "Your marriage request has been received. The parish office will contact you to schedule a marriage preparation meeting.",
+      "note": "Marriage preparation should begin at least 6 months in advance.",
+      "orderNumber": "Your order number is: {{number}}"
+    },
+    "sections": {
+      "groom": {
+        "title": "Groom's Information"
+      },
+      "bride": {
+        "title": "Bride's Information"
+      },
+      "contact": {
+        "title": "Contact Information"
+      },
+      "ceremony": {
+        "title": "Ceremony Information"
+      }
+    },
+    "fields": {
+      "groomName": "Full Name",
+      "groomNamePlaceholder": "Groom's full name",
+      "brideName": "Full Name",
+      "brideNamePlaceholder": "Bride's full name",
+      "birthDate": "Date of Birth",
+      "phone": "Phone",
+      "phonePlaceholder": "912 345 678",
+      "groomBaptized": "The groom is baptized in the Catholic Church",
+      "brideBaptized": "The bride is baptized in the Catholic Church",
+      "email": "Contact Email",
+      "emailPlaceholder": "email@example.com",
+      "emailDescription": "Primary email for communications about your wedding",
+      "address": "Address",
+      "addressPlaceholder": "Street, number, postal code, city",
+      "weddingDate": "Preferred Wedding Date",
+      "weddingDatePlaceholder": "Select date",
+      "weddingDateDescription": "Request must be made at least 6 months in advance",
+      "observations": "Observations (optional)",
+      "observationsPlaceholder": "Additional information, special requests, or questions...",
+      "selectDate": "Select date"
+    },
+    "buttons": {
+      "submit": "Submit Marriage Request",
+      "submitting": "Submitting...",
+      "backHome": "Return to Homepage",
+      "newRequest": "Make New Request"
+    },
+    "toast": {
+      "success": "Request submitted successfully!",
+      "error": "Error submitting request",
+      "errorDescription": "Please try again later."
+    },
+    "note": "Marriage preparation includes formation meetings. You will be contacted to schedule."
+  },
+  "validation": {
+    "nameMin": "Name must have at least 2 characters",
+    "dateRequired": "Select date of birth",
+    "civilStatusRequired": "Select civil status",
+    "emailInvalid": "Invalid email",
+    "phoneInvalid": "Invalid phone number",
+    "addressMin": "Address must have at least 5 characters",
+    "weddingDateRequired": "Select preferred date"
+  }
+}

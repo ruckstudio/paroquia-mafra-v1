@@ -4,7 +4,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { format } from "date-fns";
-import { pt } from "date-fns/locale";
+import { pt, enUS } from "date-fns/locale";
+import { useTranslation } from "react-i18next";
 import {
   CalendarIcon,
   User,
@@ -39,35 +40,34 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import SimplePageHero from "@/components/SimplePageHero";
 
-const formSchema = z.object({
-  // Dados do Noivo
-  nome_noivo: z.string().min(2, "Nome deve ter pelo menos 2 caracteres").max(100),
-  data_nascimento_noivo: z.date({ required_error: "Selecione a data de nascimento" }),
-  estado_civil_noivo: z.string().min(1, "Selecione o estado civil"),
-  batizado_noivo: z.boolean(),
-  // Dados da Noiva
-  nome_noiva: z.string().min(2, "Nome deve ter pelo menos 2 caracteres").max(100),
-  data_nascimento_noiva: z.date({ required_error: "Selecione a data de nascimento" }),
-  estado_civil_noiva: z.string().min(1, "Selecione o estado civil"),
-  batizada_noiva: z.boolean(),
-  // Contacto
-  email: z.string().email("Email inválido").max(255),
-  telefone_noivo: z.string().min(9, "Telefone inválido").max(20),
-  telefone_noiva: z.string().min(9, "Telefone inválido").max(20),
-  morada: z.string().min(5, "Morada deve ter pelo menos 5 caracteres").max(200),
-  // Data pretendida
-  data_pretendida: z.date({ required_error: "Selecione a data pretendida" }),
-  // Observações
-  observacoes: z.string().max(500).optional(),
-});
-
-type FormData = z.infer<typeof formSchema>;
-
 export default function PedidoCasamento() {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { t, i18n } = useTranslation("sacraments");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [orderNumber, setOrderNumber] = useState("");
+
+  const dateLocale = i18n.language.startsWith("pt") ? pt : enUS;
+
+  const formSchema = z.object({
+    nome_noivo: z.string().min(2, t("validation.nameMin")).max(100),
+    data_nascimento_noivo: z.date({ required_error: t("validation.dateRequired") }),
+    estado_civil_noivo: z.string().min(1, t("validation.civilStatusRequired")),
+    batizado_noivo: z.boolean(),
+    nome_noiva: z.string().min(2, t("validation.nameMin")).max(100),
+    data_nascimento_noiva: z.date({ required_error: t("validation.dateRequired") }),
+    estado_civil_noiva: z.string().min(1, t("validation.civilStatusRequired")),
+    batizada_noiva: z.boolean(),
+    email: z.string().email(t("validation.emailInvalid")).max(255),
+    telefone_noivo: z.string().min(9, t("validation.phoneInvalid")).max(20),
+    telefone_noiva: z.string().min(9, t("validation.phoneInvalid")).max(20),
+    morada: z.string().min(5, t("validation.addressMin")).max(200),
+    data_pretendida: z.date({ required_error: t("validation.weddingDateRequired") }),
+    observacoes: z.string().max(500).optional(),
+  });
+
+  type FormData = z.infer<typeof formSchema>;
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -89,7 +89,6 @@ export default function PedidoCasamento() {
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     try {
-      // Generate order number
       const numeroPedido = `CAS-${Date.now().toString(36).toUpperCase()}`;
 
       const { error } = await supabase.from("pedidos_sacramentos").insert({
@@ -97,19 +96,16 @@ export default function PedidoCasamento() {
         numero_pedido: numeroPedido,
         data_pretendida: data.data_pretendida.toISOString().split("T")[0],
         dados: {
-          // Noivo
           nome_noivo: data.nome_noivo,
           data_nascimento_noivo: data.data_nascimento_noivo.toISOString().split("T")[0],
           estado_civil_noivo: data.estado_civil_noivo,
           batizado_noivo: data.batizado_noivo,
           telefone_noivo: data.telefone_noivo,
-          // Noiva
           nome_noiva: data.nome_noiva,
           data_nascimento_noiva: data.data_nascimento_noiva.toISOString().split("T")[0],
           estado_civil_noiva: data.estado_civil_noiva,
           batizada_noiva: data.batizada_noiva,
           telefone_noiva: data.telefone_noiva,
-          // Comum
           email: data.email,
           morada: data.morada,
           data_casamento_pretendida: data.data_pretendida.toISOString().split("T")[0],
@@ -119,15 +115,16 @@ export default function PedidoCasamento() {
 
       if (error) throw error;
 
+      setOrderNumber(numeroPedido);
       setIsSuccess(true);
       toast({
-        title: "Pedido enviado com sucesso!",
-        description: `O seu número de pedido é: ${numeroPedido}`,
+        title: t("marriage.toast.success"),
+        description: t("marriage.success.orderNumber", { number: numeroPedido }),
       });
     } catch (error: any) {
       toast({
-        title: "Erro ao enviar pedido",
-        description: error.message || "Tente novamente mais tarde.",
+        title: t("marriage.toast.error"),
+        description: error.message || t("marriage.toast.errorDescription"),
         variant: "destructive",
       });
     } finally {
@@ -139,11 +136,11 @@ export default function PedidoCasamento() {
     return (
       <>
         <SimplePageHero
-          title="Pedido de Casamento"
-          subtitle="Sacramento do Matrimónio"
+          title={t("marriage.title")}
+          subtitle={t("marriage.successSubtitle")}
           breadcrumbs={[
-            { label: "Sacramentos", href: "/sacramentos" },
-            { label: "Casamento" },
+            { label: t("marriage.breadcrumbs.sacraments"), href: "/sacramentos" },
+            { label: t("marriage.breadcrumbs.marriage") },
           ]}
         />
         <div className="container mx-auto max-w-2xl px-4 py-12">
@@ -151,22 +148,20 @@ export default function PedidoCasamento() {
             <CardContent className="pt-8 pb-8">
               <CheckCircle className="mx-auto h-16 w-16 text-primary" />
               <h2 className="mt-6 font-serif text-2xl font-semibold">
-                Pedido Enviado com Sucesso!
+                {t("marriage.success.title")}
               </h2>
               <p className="mt-4 text-muted-foreground">
-                O vosso pedido de casamento foi recebido. A secretaria paroquial entrará em
-                contacto convosco para agendar uma reunião de preparação matrimonial.
+                {t("marriage.success.message")}
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                A preparação para o matrimónio deve iniciar-se com pelo menos 6 meses de
-                antecedência.
+                {t("marriage.success.note")}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
                 <Button variant="outline" onClick={() => navigate("/")}>
-                  Voltar à Página Inicial
+                  {t("marriage.buttons.backHome")}
                 </Button>
                 <Button onClick={() => setIsSuccess(false)}>
-                  Fazer Novo Pedido
+                  {t("marriage.buttons.newRequest")}
                 </Button>
               </div>
             </CardContent>
@@ -179,11 +174,11 @@ export default function PedidoCasamento() {
   return (
     <>
       <SimplePageHero
-        title="Pedido de Casamento"
-        subtitle="Preencha o formulário para solicitar o sacramento do Matrimónio"
+        title={t("marriage.title")}
+        subtitle={t("marriage.subtitle")}
         breadcrumbs={[
-          { label: "Sacramentos", href: "/sacramentos" },
-          { label: "Casamento" },
+          { label: t("marriage.breadcrumbs.sacraments"), href: "/sacramentos" },
+          { label: t("marriage.breadcrumbs.marriage") },
         ]}
       />
 
@@ -195,7 +190,7 @@ export default function PedidoCasamento() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <User className="h-5 w-5 text-primary" />
-                  Dados do Noivo
+                  {t("marriage.sections.groom.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="grid gap-6 sm:grid-cols-2">
@@ -204,9 +199,9 @@ export default function PedidoCasamento() {
                   name="nome_noivo"
                   render={({ field }) => (
                     <FormItem className="sm:col-span-2">
-                      <FormLabel>Nome Completo *</FormLabel>
+                      <FormLabel>{t("marriage.fields.groomName")} *</FormLabel>
                       <FormControl>
-                        <Input placeholder="Nome completo do noivo" {...field} />
+                        <Input placeholder={t("marriage.fields.groomNamePlaceholder")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -218,7 +213,7 @@ export default function PedidoCasamento() {
                   name="data_nascimento_noivo"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Data de Nascimento *</FormLabel>
+                      <FormLabel>{t("marriage.fields.birthDate")} *</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -231,8 +226,8 @@ export default function PedidoCasamento() {
                             >
                               <CalendarIcon className="mr-2 h-4 w-4" />
                               {field.value
-                                ? format(field.value, "PPP", { locale: pt })
-                                : "Selecionar data"}
+                                ? format(field.value, "PPP", { locale: dateLocale })
+                                : t("marriage.fields.selectDate")}
                             </Button>
                           </FormControl>
                         </PopoverTrigger>
@@ -243,7 +238,7 @@ export default function PedidoCasamento() {
                             onSelect={field.onChange}
                             disabled={(date) => date > new Date()}
                             initialFocus
-                            locale={pt}
+                            locale={dateLocale}
                             captionLayout="dropdown-buttons"
                             fromYear={1940}
                             toYear={new Date().getFullYear() - 16}
@@ -260,13 +255,13 @@ export default function PedidoCasamento() {
                   name="telefone_noivo"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Telefone *</FormLabel>
+                      <FormLabel>{t("marriage.fields.phone")} *</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                           <Input
                             type="tel"
-                            placeholder="912 345 678"
+                            placeholder={t("marriage.fields.phonePlaceholder")}
                             className="pl-9"
                             {...field}
                           />
@@ -290,7 +285,7 @@ export default function PedidoCasamento() {
                       </FormControl>
                       <div className="flex-1">
                         <FormLabel className="cursor-pointer">
-                          O noivo é batizado na Igreja Católica
+                          {t("marriage.fields.groomBaptized")}
                         </FormLabel>
                       </div>
                     </FormItem>
@@ -304,7 +299,7 @@ export default function PedidoCasamento() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <User className="h-5 w-5 text-primary" />
-                  Dados da Noiva
+                  {t("marriage.sections.bride.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="grid gap-6 sm:grid-cols-2">
@@ -313,9 +308,9 @@ export default function PedidoCasamento() {
                   name="nome_noiva"
                   render={({ field }) => (
                     <FormItem className="sm:col-span-2">
-                      <FormLabel>Nome Completo *</FormLabel>
+                      <FormLabel>{t("marriage.fields.brideName")} *</FormLabel>
                       <FormControl>
-                        <Input placeholder="Nome completo da noiva" {...field} />
+                        <Input placeholder={t("marriage.fields.brideNamePlaceholder")} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -327,7 +322,7 @@ export default function PedidoCasamento() {
                   name="data_nascimento_noiva"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Data de Nascimento *</FormLabel>
+                      <FormLabel>{t("marriage.fields.birthDate")} *</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -340,8 +335,8 @@ export default function PedidoCasamento() {
                             >
                               <CalendarIcon className="mr-2 h-4 w-4" />
                               {field.value
-                                ? format(field.value, "PPP", { locale: pt })
-                                : "Selecionar data"}
+                                ? format(field.value, "PPP", { locale: dateLocale })
+                                : t("marriage.fields.selectDate")}
                             </Button>
                           </FormControl>
                         </PopoverTrigger>
@@ -352,7 +347,7 @@ export default function PedidoCasamento() {
                             onSelect={field.onChange}
                             disabled={(date) => date > new Date()}
                             initialFocus
-                            locale={pt}
+                            locale={dateLocale}
                             captionLayout="dropdown-buttons"
                             fromYear={1940}
                             toYear={new Date().getFullYear() - 16}
@@ -369,13 +364,13 @@ export default function PedidoCasamento() {
                   name="telefone_noiva"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Telefone *</FormLabel>
+                      <FormLabel>{t("marriage.fields.phone")} *</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                           <Input
                             type="tel"
-                            placeholder="912 345 678"
+                            placeholder={t("marriage.fields.phonePlaceholder")}
                             className="pl-9"
                             {...field}
                           />
@@ -399,7 +394,7 @@ export default function PedidoCasamento() {
                       </FormControl>
                       <div className="flex-1">
                         <FormLabel className="cursor-pointer">
-                          A noiva é batizada na Igreja Católica
+                          {t("marriage.fields.brideBaptized")}
                         </FormLabel>
                       </div>
                     </FormItem>
@@ -413,7 +408,7 @@ export default function PedidoCasamento() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Mail className="h-5 w-5 text-primary" />
-                  Dados de Contacto
+                  {t("marriage.sections.contact.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="grid gap-6">
@@ -422,20 +417,20 @@ export default function PedidoCasamento() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email de Contacto *</FormLabel>
+                      <FormLabel>{t("marriage.fields.email")} *</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                           <Input
                             type="email"
-                            placeholder="email@exemplo.com"
+                            placeholder={t("marriage.fields.emailPlaceholder")}
                             className="pl-9"
                             {...field}
                           />
                         </div>
                       </FormControl>
                       <FormDescription>
-                        Email principal para comunicações sobre o vosso casamento
+                        {t("marriage.fields.emailDescription")}
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
@@ -447,12 +442,12 @@ export default function PedidoCasamento() {
                   name="morada"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Morada *</FormLabel>
+                      <FormLabel>{t("marriage.fields.address")} *</FormLabel>
                       <FormControl>
                         <div className="relative">
                           <MapPin className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                           <Textarea
-                            placeholder="Rua, número, código postal, localidade"
+                            placeholder={t("marriage.fields.addressPlaceholder")}
                             className="min-h-[80px] pl-9"
                             {...field}
                           />
@@ -470,11 +465,10 @@ export default function PedidoCasamento() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Heart className="h-5 w-5 text-primary" />
-                  Sobre a Cerimónia
+                  {t("marriage.sections.ceremony.title")}
                 </CardTitle>
                 <CardDescription>
-                  A preparação matrimonial deve iniciar-se com pelo menos 6 meses de
-                  antecedência
+                  {t("marriage.fields.weddingDateDescription")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-6">
@@ -483,7 +477,7 @@ export default function PedidoCasamento() {
                   name="data_pretendida"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Data Pretendida para o Casamento *</FormLabel>
+                      <FormLabel>{t("marriage.fields.weddingDate")} *</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -496,8 +490,8 @@ export default function PedidoCasamento() {
                             >
                               <CalendarIcon className="mr-2 h-4 w-4" />
                               {field.value
-                                ? format(field.value, "PPP", { locale: pt })
-                                : "Selecionar data"}
+                                ? format(field.value, "PPP", { locale: dateLocale })
+                                : t("marriage.fields.weddingDatePlaceholder")}
                             </Button>
                           </FormControl>
                         </PopoverTrigger>
@@ -512,13 +506,10 @@ export default function PedidoCasamento() {
                               return date < sixMonthsFromNow;
                             }}
                             initialFocus
-                            locale={pt}
+                            locale={dateLocale}
                           />
                         </PopoverContent>
                       </Popover>
-                      <FormDescription>
-                        A confirmação depende da disponibilidade da igreja.
-                      </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -529,10 +520,10 @@ export default function PedidoCasamento() {
                   name="observacoes"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Observações (opcional)</FormLabel>
+                      <FormLabel>{t("marriage.fields.observations")}</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Informações adicionais, preferências de horário, ou pedidos especiais..."
+                          placeholder={t("marriage.fields.observationsPlaceholder")}
                           className="min-h-[100px]"
                           {...field}
                         />
@@ -547,10 +538,10 @@ export default function PedidoCasamento() {
             {/* Submit */}
             <div className="flex justify-end gap-3">
               <Button type="button" variant="outline" onClick={() => navigate(-1)}>
-                Cancelar
+                {t("common:buttons.cancel", { defaultValue: "Cancelar" })}
               </Button>
               <Button type="submit" disabled={isSubmitting} size="lg">
-                {isSubmitting ? "A enviar..." : "Enviar Pedido"}
+                {isSubmitting ? t("marriage.buttons.submitting") : t("marriage.buttons.submit")}
               </Button>
             </div>
           </form>
