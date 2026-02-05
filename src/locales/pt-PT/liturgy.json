@@ -1,0 +1,99 @@
+{
+  "schedules": {
+    "hero": {
+      "title": "Horários das Celebrações",
+      "description": "Junte-se a nós em qualquer das nossas celebrações. Será sempre bem-vindo, seja paroquiano há anos ou esteja apenas de passagem.",
+      "badge": "Celebrações Litúrgicas"
+    },
+    "notice": {
+      "title": "Aviso Importante",
+      "defaultMessage": "Devido às obras de restauro, algumas missas programadas para a Basílica podem sofrer alterações. Confirme sempre através do telefone da secretaria."
+    },
+    "tabs": {
+      "sunday": "Domingo",
+      "saturday": "Sábado",
+      "weekdays": "Dias de Semana",
+      "confessions": "Confissões",
+      "adoration": "Adoração"
+    },
+    "table": {
+      "time": "Horário",
+      "location": "Local",
+      "observation": "Observação",
+      "day": "Dia",
+      "weekOfMonth": "Semana do Mês",
+      "chapel": "Capela"
+    },
+    "masses": {
+      "sunday": {
+        "title": "Missas Dominicais"
+      },
+      "saturday": {
+        "title": "Missas de Sábado",
+        "note": "A missa vespertina de sábado (18h) satisfaz a obrigação dominical."
+      },
+      "weekday": {
+        "title": "Missas Feriais",
+        "note": "Não há missa ferial às segundas-feiras. Em dias santos de guarda, consulte os avisos para horários especiais."
+      },
+      "observations": {
+        "conventualMass": "Missa Conventual",
+        "vesperMass": "Missa Vespertina",
+        "weeklyRotative": "Rotativo semanal",
+        "mondayToFriday": "Segunda a Sexta"
+      }
+    },
+    "confessions": {
+      "title": "Sacramento da Reconciliação",
+      "note": "As confissões podem ser agendadas fora destes horários através da secretaria paroquial.",
+      "days": {
+        "saturdays": "Sábados",
+        "weekdays": "Dias de Semana"
+      }
+    },
+    "adoration": {
+      "title": "Adoração Eucarística",
+      "observations": {
+        "thursdays": "Quintas-feiras",
+        "monthlyAdoration": "Adoração Mensal",
+        "firstFriday": "1º Sexta"
+      }
+    },
+    "rotativeSystem": {
+      "title": "Sistema Rotativo das Capelas",
+      "description": "As missas dominicais nas capelas rurais funcionam em regime rotativo, alternando semanalmente entre as diferentes comunidades.",
+      "weeks": {
+        "first": "1ª Semana",
+        "second": "2ª Semana",
+        "third": "3ª Semana",
+        "fourth": "4ª Semana",
+        "fifth": "5ª Semana"
+      },
+      "timeNote": "Horário: 09:00 • Confirme sempre com a secretaria"
+    },
+    "calendar": {
+      "title": "Adicionar ao Calendário",
+      "description": "Nunca perca uma celebração. Adicione os horários das missas ao seu calendário pessoal.",
+      "googleCalendar": "Adicionar ao Google Calendar",
+      "appleCalendar": "Adicionar ao Apple Calendar",
+      "download": "Descarregar ficheiro .ics"
+    },
+    "locations": {
+      "basilica": "Basílica de Mafra",
+      "santoAndre": "Igreja de Santo André",
+      "chapelsRotative": "Capelas (rotativo)"
+    },
+    "cta": {
+      "title": "Encontre o Seu Caminho Até Nós",
+      "description": "Veja a localização dos nossos templos e planeie a sua visita.",
+      "temples": "Ver Nossos Templos",
+      "contact": "Contactar Secretaria"
+    },
+    "downloadSection": {
+      "title": "Descarregar Horários",
+      "description": "Obtenha uma cópia dos horários para consulta offline.",
+      "downloadPdf": "Descarregar PDF",
+      "viewOnline": "Ver Online"
+    }
+  }
+}

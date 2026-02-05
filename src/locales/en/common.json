@@ -99,5 +99,11 @@
     "noResults": "No results",
     "success": "Success!",
     "error": "Error"
+  },
+  "contact": {
+    "questions": "Questions about schedules?",
+    "officeAvailable": "The parish office is available to answer any questions.",
+    "phone": "Phone",
+    "hours": "Mon-Fri: 9:30am-12:30pm, 2:30pm-6pm"
   }
 }

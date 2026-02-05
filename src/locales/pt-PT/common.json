@@ -99,5 +99,11 @@
     "noResults": "Sem resultados",
     "success": "Sucesso!",
     "error": "Erro"
+  },
+  "contact": {
+    "questions": "Dúvidas sobre horários?",
+    "officeAvailable": "A secretaria paroquial está disponível para esclarecer qualquer dúvida.",
+    "phone": "Tel",
+    "hours": "Seg-Sex: 9h30-12h30, 14h30-18h"
   }
 }

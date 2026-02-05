@@ -1,0 +1,99 @@
+{
+  "schedules": {
+    "hero": {
+      "title": "Celebration Schedules",
+      "description": "Join us at any of our celebrations. You are always welcome, whether you've been a parishioner for years or are just passing through.",
+      "badge": "Liturgical Celebrations"
+    },
+    "notice": {
+      "title": "Important Notice",
+      "defaultMessage": "Due to restoration works, some Masses scheduled for the Basilica may be subject to changes. Please always confirm by calling the office."
+    },
+    "tabs": {
+      "sunday": "Sunday",
+      "saturday": "Saturday",
+      "weekdays": "Weekdays",
+      "confessions": "Confessions",
+      "adoration": "Adoration"
+    },
+    "table": {
+      "time": "Time",
+      "location": "Location",
+      "observation": "Notes",
+      "day": "Day",
+      "weekOfMonth": "Week of Month",
+      "chapel": "Chapel"
+    },
+    "masses": {
+      "sunday": {
+        "title": "Sunday Masses"
+      },
+      "saturday": {
+        "title": "Saturday Masses",
+        "note": "The Saturday evening Mass (6pm) fulfils the Sunday obligation."
+      },
+      "weekday": {
+        "title": "Weekday Masses",
+        "note": "There is no weekday Mass on Mondays. On holy days of obligation, check notices for special schedules."
+      },
+      "observations": {
+        "conventualMass": "Conventual Mass",
+        "vesperMass": "Vesper Mass",
+        "weeklyRotative": "Weekly rotating",
+        "mondayToFriday": "Monday to Friday"
+      }
+    },
+    "confessions": {
+      "title": "Sacrament of Reconciliation",
+      "note": "Confessions can be scheduled outside these hours through the parish office.",
+      "days": {
+        "saturdays": "Saturdays",
+        "weekdays": "Weekdays"
+      }
+    },
+    "adoration": {
+      "title": "Eucharistic Adoration",
+      "observations": {
+        "thursdays": "Thursdays",
+        "monthlyAdoration": "Monthly Adoration",
+        "firstFriday": "1st Friday"
+      }
+    },
+    "rotativeSystem": {
+      "title": "Chapel Rotating System",
+      "description": "Sunday Masses in rural chapels operate on a rotating basis, alternating weekly between the different communities.",
+      "weeks": {
+        "first": "1st Week",
+        "second": "2nd Week",
+        "third": "3rd Week",
+        "fourth": "4th Week",
+        "fifth": "5th Week"
+      },
+      "timeNote": "Time: 09:00 • Always confirm with the office"
+    },
+    "calendar": {
+      "title": "Add to Calendar",
+      "description": "Never miss a celebration. Add Mass schedules to your personal calendar.",
+      "googleCalendar": "Add to Google Calendar",
+      "appleCalendar": "Add to Apple Calendar",
+      "download": "Download .ics file"
+    },
+    "locations": {
+      "basilica": "Basilica of Mafra",
+      "santoAndre": "Church of Santo André",
+      "chapelsRotative": "Chapels (rotating)"
+    },
+    "cta": {
+      "title": "Find Your Way to Us",
+      "description": "View the location of our temples and plan your visit.",
+      "temples": "View Our Temples",
+      "contact": "Contact Office"
+    },
+    "downloadSection": {
+      "title": "Download Schedules",
+      "description": "Get a copy of the schedules for offline viewing.",
+      "downloadPdf": "Download PDF",
+      "viewOnline": "View Online"
+    }
+  }
+}

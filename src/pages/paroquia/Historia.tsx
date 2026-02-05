@@ -4,70 +4,21 @@ import { BookOpen, Church, Landmark, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import PageHero from "@/components/PageHero";
+import { useTranslation } from "react-i18next";
 
-const timelineEvents = [
-  {
-    ano: "1278",
-    titulo: "Origens Medievais",
-    descricao: "Primeira referência documentada à Igreja de Santo André de Mafra, numa época em que a povoação era ainda pequena mas já possuía comunidade cristã organizada."
-  },
-  {
-    ano: "1344",
-    titulo: "Estabelecimento Paroquial",
-    descricao: "A paróquia é formalmente constituída, estabelecendo-se como centro espiritual da região. A Igreja de Santo André torna-se a matriz da comunidade."
-  },
-  {
-    ano: "1519",
-    titulo: "Reconstrução Manuelina",
-    descricao: "A Igreja de Santo André é reconstruída no estilo manuelino, recebendo o notável portal que ainda hoje podemos admirar."
-  },
-  {
-    ano: "1717",
-    titulo: "Início das Obras do Palácio",
-    descricao: "D. João V ordena a construção do grandioso Palácio-Convento de Mafra, que incluirá a imponente Basílica Real."
-  },
-  {
-    ano: "1730",
-    titulo: "Consagração da Basílica",
-    descricao: "A Basílica de Mafra é solenemente consagrada em cerimónia presidida pelo Patriarca de Lisboa, tornando-se um dos maiores templos de Portugal."
-  },
-  {
-    ano: "1834",
-    titulo: "Extinção das Ordens Religiosas",
-    descricao: "Com a extinção das ordens religiosas, os frades arrábidos abandonam o convento e a Basílica passa a estar sob administração da paróquia."
-  },
-  {
-    ano: "1910",
-    titulo: "Classificação Monumental",
-    descricao: "A Igreja de Santo André é classificada como Monumento Nacional, reconhecendo o seu valor histórico e artístico."
-  },
-  {
-    ano: "2019",
-    titulo: "Património Mundial UNESCO",
-    descricao: "O conjunto do Palácio Nacional e Basílica de Mafra é inscrito na lista do Património Mundial da UNESCO, como 'Real Edifício de Mafra'."
-  },
-  {
-    ano: "Hoje",
-    titulo: "Comunidade Viva",
-    descricao: "Com mais de 26 mil seguidores nas redes sociais e uma comunidade ativa, a Paróquia de Mafra continua a sua missão de evangelização e serviço há mais de 700 anos."
-  },
-];
-
-const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5 },
-};
+const timelineYears = ["1278", "1344", "1519", "1717", "1730", "1834", "1910", "2019", "today"] as const;
 
 const Historia = () => {
+  const { t } = useTranslation("parish");
+
   return (
     <>
       {/* Hero */}
       <PageHero
         icon={BookOpen}
-        title="Nossa História"
-        description="Mais de 700 anos de fé, tradição e serviço à comunidade de Mafra"
-        badge="Desde 1278"
+        title={t("history.hero.title")}
+        description={t("history.hero.description")}
+        badge={t("history.hero.badge")}
         backgroundImage="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?q=80&w=2070&auto=format&fit=crop"
       />
 
@@ -81,16 +32,10 @@ const Historia = () => {
             className="max-w-3xl mx-auto text-center"
           >
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              A Paróquia de Santo André de Mafra é uma comunidade católica viva, 
-              enraizada numa história de fé que remonta ao século XIII. Dos antigos 
-              muros da Igreja de Santo André à majestosa Basílica do Palácio Nacional, 
-              somos herdeiros de uma tradição espiritual que atravessa gerações.
+              {t("history.intro.paragraph1")}
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Hoje, esta herança expressa-se numa comunidade dinâmica que celebra 
-              a fé nos nossos 8 templos, serve os mais necessitados através do 
-              Centro Social Paroquial, e forma as novas gerações na catequese. 
-              Somos chamados a ser sinal do amor de Deus para Mafra e para o mundo.
+              {t("history.intro.paragraph2")}
             </p>
           </motion.div>
         </div>
@@ -105,7 +50,7 @@ const Historia = () => {
             viewport={{ once: true }}
             className="font-serif text-3xl font-semibold mb-12 text-center"
           >
-            Marcos da Nossa História
+            {t("history.timeline.title")}
           </motion.h2>
 
           <div className="relative">
@@ -113,9 +58,9 @@ const Historia = () => {
             <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-border -translate-x-1/2 hidden md:block" />
 
             <div className="space-y-8 md:space-y-12">
-              {timelineEvents.map((event, index) => (
+              {timelineYears.map((year, index) => (
                 <motion.div
-                  key={event.ano}
+                  key={year}
                   initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
@@ -130,14 +75,14 @@ const Historia = () => {
                       <CardContent className="p-6">
                         <div className="flex items-start gap-4">
                           <div className="flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 text-accent font-serif font-bold text-lg shrink-0">
-                            {event.ano}
+                            {year === "today" ? t("history.timeline.events.today.title").split(" ")[0] : year}
                           </div>
                           <div>
                             <h3 className="font-serif font-semibold text-xl mb-2">
-                              {event.titulo}
+                              {t(`history.timeline.events.${year}.title`)}
                             </h3>
                             <p className="text-muted-foreground text-sm">
-                              {event.descricao}
+                              {t(`history.timeline.events.${year}.description`)}
                             </p>
                           </div>
                         </div>
@@ -168,27 +113,25 @@ const Historia = () => {
                 <div className="aspect-video relative">
                   <img
                     src="https://images.unsplash.com/photo-1548625149-fc4a29cf7092?w=800"
-                    alt="Igreja de Santo André"
+                    alt={t("history.highlights.santoAndre.title")}
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <div className="absolute bottom-4 left-4">
-                    <span className="text-white/80 text-sm">Monumento Nacional</span>
+                    <span className="text-white/80 text-sm">{t("history.highlights.santoAndre.badge")}</span>
                     <h3 className="text-white font-serif text-2xl font-semibold">
-                      Igreja de Santo André
+                      {t("history.highlights.santoAndre.title")}
                     </h3>
                   </div>
                 </div>
                 <CardContent className="p-6">
                   <p className="text-muted-foreground mb-4">
-                    A Igreja Matriz de Santo André, classificada como Monumento Nacional, 
-                    é o coração espiritual da paróquia desde o século XIII. O seu portal 
-                    manuelino e retábulo barroco testemunham séculos de devoção.
+                    {t("history.highlights.santoAndre.description")}
                   </p>
                   <Button asChild variant="outline">
                     <Link to="/paroquia/templos">
-                      Conhecer nossos templos
+                      {t("history.highlights.santoAndre.button")}
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Link>
                   </Button>
@@ -207,27 +150,25 @@ const Historia = () => {
                 <div className="aspect-video relative">
                   <img
                     src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800"
-                    alt="Basílica de Mafra"
+                    alt={t("history.highlights.basilica.title")}
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <div className="absolute bottom-4 left-4">
-                    <span className="text-white/80 text-sm">Património Mundial UNESCO</span>
+                    <span className="text-white/80 text-sm">{t("history.highlights.basilica.badge")}</span>
                     <h3 className="text-white font-serif text-2xl font-semibold">
-                      Basílica de Mafra
+                      {t("history.highlights.basilica.title")}
                     </h3>
                   </div>
                 </div>
                 <CardContent className="p-6">
                   <p className="text-muted-foreground mb-4">
-                    A monumental Basílica do Palácio Nacional de Mafra, classificada 
-                    Património Mundial da UNESCO em 2019, é um dos expoentes máximos 
-                    do barroco português e local de celebração eucarística.
+                    {t("history.highlights.basilica.description")}
                   </p>
                   <Button asChild variant="outline">
                     <Link to="/paroquia/templos">
-                      Visitar a Basílica
+                      {t("history.highlights.basilica.button")}
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Link>
                   </Button>
@@ -248,22 +189,21 @@ const Historia = () => {
           >
             <Landmark className="w-12 h-12 mx-auto mb-4 text-accent" />
             <h2 className="font-serif text-3xl font-semibold mb-4">
-              Faça Parte Desta História
+              {t("history.cta.title")}
             </h2>
             <p className="text-primary-foreground/80 max-w-xl mx-auto mb-6">
-              Junte-se à nossa comunidade e continue a escrever os próximos 
-              capítulos desta história de fé.
+              {t("history.cta.description")}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild variant="secondary" size="lg">
                 <Link to="/liturgia/horarios">
                   <Church className="w-5 h-5 mr-2" />
-                  Participar numa Missa
+                  {t("history.cta.massButton")}
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="border-primary-foreground/30 hover:bg-primary-foreground/10">
                 <Link to="/comunidade/grupos">
-                  Conhecer os Grupos
+                  {t("history.cta.groupsButton")}
                 </Link>
               </Button>
             </div>

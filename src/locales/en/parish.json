@@ -1,0 +1,279 @@
+{
+  "history": {
+    "hero": {
+      "title": "Our History",
+      "description": "Over 700 years of faith, tradition and service to the Mafra community",
+      "badge": "Since 1278"
+    },
+    "intro": {
+      "paragraph1": "The Parish of Santo André de Mafra is a living Catholic community, rooted in a history of faith dating back to the 13th century. From the ancient walls of the Church of Santo André to the majestic Basilica of the National Palace, we are heirs to a spiritual tradition that spans generations.",
+      "paragraph2": "Today, this heritage is expressed in a dynamic community that celebrates faith in our 8 temples, serves those in need through the Parish Social Centre, and forms new generations in catechesis. We are called to be a sign of God's love for Mafra and for the world."
+    },
+    "timeline": {
+      "title": "Milestones in Our History",
+      "events": {
+        "1278": {
+          "title": "Medieval Origins",
+          "description": "First documented reference to the Church of Santo André de Mafra, at a time when the settlement was still small but already had an organised Christian community."
+        },
+        "1344": {
+          "title": "Parish Establishment",
+          "description": "The parish is formally constituted, establishing itself as the spiritual centre of the region. The Church of Santo André becomes the community's mother church."
+        },
+        "1519": {
+          "title": "Manueline Reconstruction",
+          "description": "The Church of Santo André is rebuilt in the Manueline style, receiving the remarkable portal that we can still admire today."
+        },
+        "1717": {
+          "title": "Beginning of Palace Works",
+          "description": "D. João V orders the construction of the grand Palace-Convent of Mafra, which will include the imposing Royal Basilica."
+        },
+        "1730": {
+          "title": "Basilica Consecration",
+          "description": "The Basilica of Mafra is solemnly consecrated in a ceremony presided over by the Patriarch of Lisbon, becoming one of the largest temples in Portugal."
+        },
+        "1834": {
+          "title": "Dissolution of Religious Orders",
+          "description": "With the dissolution of religious orders, the Arrábida friars leave the convent and the Basilica comes under parish administration."
+        },
+        "1910": {
+          "title": "Monumental Classification",
+          "description": "The Church of Santo André is classified as a National Monument, recognising its historical and artistic value."
+        },
+        "2019": {
+          "title": "UNESCO World Heritage",
+          "description": "The National Palace and Basilica of Mafra complex is inscribed on the UNESCO World Heritage List as 'Royal Building of Mafra'."
+        },
+        "today": {
+          "title": "Living Community",
+          "description": "With over 26,000 followers on social media and an active community, the Parish of Mafra continues its mission of evangelisation and service for over 700 years."
+        }
+      }
+    },
+    "highlights": {
+      "santoAndre": {
+        "badge": "National Monument",
+        "title": "Church of Santo André",
+        "description": "The Mother Church of Santo André, classified as a National Monument, has been the spiritual heart of the parish since the 13th century. Its Manueline portal and Baroque altarpiece witness centuries of devotion.",
+        "button": "Discover our temples"
+      },
+      "basilica": {
+        "badge": "UNESCO World Heritage",
+        "title": "Basilica of Mafra",
+        "description": "The monumental Basilica of the National Palace of Mafra, classified as UNESCO World Heritage in 2019, is one of the finest examples of Portuguese Baroque and a place of Eucharistic celebration.",
+        "button": "Visit the Basilica"
+      }
+    },
+    "cta": {
+      "title": "Be Part of This History",
+      "description": "Join our community and continue writing the next chapters of this history of faith.",
+      "massButton": "Attend a Mass",
+      "groupsButton": "Discover Groups"
+    }
+  },
+  "priest": {
+    "hero": {
+      "title": "Our Parish Priest",
+      "description": "Father Lourenço Lino, serving the Mafra community",
+      "badge": "Community Pastor"
+    },
+    "profile": {
+      "name": "Father Lourenço Lino",
+      "role": "Parish Priest of Mafra",
+      "bio": {
+        "paragraph1": "Father Lourenço Lino exercises his pastoral ministry in the Parish of Santo André de Mafra, serving the community with dedication and apostolic zeal.",
+        "paragraph2": "With solid theological formation and a pastoral heart sensitive to the needs of God's people, Father Lourenço dedicates himself especially to the Eucharistic celebration, the administration of sacraments and the spiritual accompaniment of the faithful.",
+        "paragraph3": "His Sunday homilies, available in the portal archive, reflect a deep reflection on the Word of God and its application to daily life."
+      },
+      "parishRole": "Parish Priest of Santo André de Mafra Parish",
+      "diocese": "Diocese of Lisbon • Patriarchate"
+    },
+    "quote": {
+      "text": "Our parish is a family. Here, each person is welcomed as a brother or sister, each celebration is an encounter with Christ, and each service rendered to others is an expression of God's love. Welcome to this community of faith that has walked together for over seven centuries."
+    },
+    "ministry": {
+      "title": "Pastoral Ministry",
+      "items": {
+        "eucharist": {
+          "title": "Eucharistic Celebration",
+          "description": "Presiding at Sunday and weekday Masses, making present the sacrifice of Christ."
+        },
+        "sacraments": {
+          "title": "Sacraments",
+          "description": "Baptisms, weddings, confessions and anointing of the sick, accompanying the faithful in important moments."
+        },
+        "preaching": {
+          "title": "Preaching",
+          "description": "Homilies that illuminate the Word of God and apply it to the concrete life of the community."
+        },
+        "spiritual": {
+          "title": "Spiritual Accompaniment",
+          "description": "Available for spiritual guidance and pastoral counselling."
+        },
+        "communication": {
+          "title": "Communication",
+          "description": "Present on social media and now on this portal, bringing the Gospel message to all."
+        },
+        "availability": {
+          "title": "Availability",
+          "description": "At the service of the community, especially in times of need and pastoral urgency."
+        }
+      }
+    },
+    "cta": {
+      "homilies": {
+        "title": "Listen to the Homilies",
+        "description": "Couldn't attend Mass? Listen to Father Lourenço's reflections in our homily archive.",
+        "button": "Homily Archive"
+      },
+      "contact": {
+        "title": "Need to Talk?",
+        "description": "For pastoral matters, sacrament scheduling or spiritual guidance, contact the parish office.",
+        "button": "Contact Office"
+      }
+    }
+  },
+  "temples": {
+    "hero": {
+      "title": "Our Temples",
+      "description": "The Parish of Santo André de Mafra has 8 temples, including the majestic Basilica of the National Palace (UNESCO World Heritage) and the historic Mother Church of Santo André.",
+      "badge": "8 Places of Worship"
+    },
+    "mainTemples": "Main Temples",
+    "badges": {
+      "unesco": "UNESCO",
+      "nationalMonument": "National Monument"
+    },
+    "massSchedules": "Mass Schedules",
+    "days": {
+      "sunday": "Sunday",
+      "saturday": "Saturday",
+      "weekdays": "Weekdays"
+    },
+    "observations": {
+      "conventualMass": "Conventual Mass",
+      "vesperMass": "Vesper Mass",
+      "alternate": "Alternate",
+      "rotative": "Rotating"
+    },
+    "buttons": {
+      "viewOnMap": "View on Map",
+      "allSchedules": "All Schedules"
+    },
+    "chapels": {
+      "title": "Parish Chapels",
+      "description": "The rural chapels serve the village communities on a rotating basis, keeping alive the tradition of faith in areas further from the centre."
+    },
+    "notice": {
+      "text": "Chapels operate on a rotating schedule. Check the weekly calendar or contact the office to confirm the next celebration."
+    },
+    "cta": {
+      "title": "Visit Us",
+      "description": "Whether for a Eucharistic celebration, to discover our heritage, or simply for a moment of prayer, you are always welcome.",
+      "schedules": "View Full Schedules",
+      "contact": "Contact"
+    },
+    "types": {
+      "basilica": "Basilica",
+      "mainChurch": "Mother Church",
+      "chapel": "Chapel"
+    },
+    "templesData": {
+      "basilica": {
+        "name": "Basilica of Mafra",
+        "description": "The Basilica of the National Palace of Mafra is one of the most important monuments of Portuguese Baroque. Classified as UNESCO World Heritage since 2019, it has 6 historic organs and a carillon of 98 bells."
+      },
+      "santoAndre": {
+        "name": "Church of Santo André",
+        "description": "The Church of Santo André, classified as a National Monument, is the parish's mother church. Of medieval origin (13th century), it has a remarkable Manueline portal and a beautiful Baroque main altarpiece."
+      },
+      "achada": {
+        "name": "Chapel of Achada",
+        "description": "Small rural chapel dedicated to Our Lady, serving the Achada community. A place of Marian devotion with a secular tradition."
+      },
+      "barreira": {
+        "name": "Chapel of Barreira",
+        "description": "Chapel serving the Barreira community, with regular Eucharistic celebrations and traditional festivals."
+      },
+      "murgueira": {
+        "name": "Chapel of Murgueira",
+        "description": "Chapel located in Murgueira, with celebrations on a rotating basis with other parish chapels."
+      },
+      "barreiralva": {
+        "name": "Chapel of Barreiralva",
+        "description": "Rural chapel serving the Barreiralva community, part of the rotating celebration system."
+      },
+      "murtais": {
+        "name": "Chapel of Murtais",
+        "description": "Chapel located in Murtais, with Masses on a rotating Sunday schedule."
+      },
+      "zambujal": {
+        "name": "Chapel of Zambujal",
+        "description": "Rural chapel of Zambujal, part of the network of chapels with rotating celebrations."
+      }
+    }
+  },
+  "gallery": {
+    "hero": {
+      "title": "Image Gallery",
+      "description": "Explore the beauty of our temples and special moments of parish life",
+      "badge": "Photo Gallery"
+    },
+    "categories": {
+      "all": "All",
+      "basilica": "Basilica",
+      "mainChurch": "Mother Church",
+      "chapels": "Chapels",
+      "celebrations": "Celebrations"
+    },
+    "noImages": "No images found in this category.",
+    "showing": "Showing",
+    "images": "images",
+    "inCategory": "in category",
+    "imageData": {
+      "basilica1": {
+        "title": "Main Facade of the Basilica",
+        "description": "Frontal view of the majestic Baroque facade of the Basilica of Mafra"
+      },
+      "basilica2": {
+        "title": "Interior of the Basilica",
+        "description": "The splendid Baroque interior with its marbles and gilded carvings"
+      },
+      "basilica3": {
+        "title": "Historic Organs",
+        "description": "One of the six historic 18th century organs"
+      },
+      "santoAndre1": {
+        "title": "Church of Santo André",
+        "description": "The medieval mother church with its characteristic Manueline portal"
+      },
+      "santoAndre2": {
+        "title": "Manueline Portal",
+        "description": "Detail of the remarkable 16th century Manueline portal"
+      },
+      "capela1": {
+        "title": "Chapel of Achada",
+        "description": "Rural chapel dedicated to Our Lady"
+      },
+      "capela2": {
+        "title": "Chapel of Murgueira",
+        "description": "Church of the Murgueira community"
+      },
+      "evento1": {
+        "title": "Eucharistic Celebration",
+        "description": "Solemn Mass in the Basilica"
+      },
+      "evento2": {
+        "title": "Procession",
+        "description": "Traditional procession through the streets of Mafra"
+      }
+    },
+    "locations": {
+      "basilica": "Basilica of Mafra",
+      "mainChurch": "Mother Church",
+      "ruralChapels": "Rural Chapels",
+      "santoAndre": "Church of Santo André",
+      "mafra": "Mafra"
+    }
+  }
+}
