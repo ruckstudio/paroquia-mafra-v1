@@ -12,101 +12,103 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import PageHero from "@/components/PageHero";
+import { useTranslation } from "react-i18next";
 
 interface GalleryImage {
   id: string;
   src: string;
-  title: string;
-  location: string;
-  category: string;
-  description?: string;
+  titleKey: string;
+  locationKey: string;
+  categoryKey: string;
+  descriptionKey?: string;
 }
 
-const galleryImages: GalleryImage[] = [
+const galleryImagesData: GalleryImage[] = [
   {
     id: "basilica-1",
     src: "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=1200",
-    title: "Fachada Principal da Basílica",
-    location: "Basílica de Mafra",
-    category: "Basílica",
-    description: "Vista frontal da majestosa fachada barroca da Basílica de Mafra"
+    titleKey: "basilica1",
+    locationKey: "basilica",
+    categoryKey: "basilica",
+    descriptionKey: "basilica1"
   },
   {
     id: "basilica-2",
     src: "https://images.unsplash.com/photo-1548625149-fc4a29cf7092?w=1200",
-    title: "Interior da Basílica",
-    location: "Basílica de Mafra",
-    category: "Basílica",
-    description: "O esplendoroso interior barroco com os seus mármores e talha dourada"
+    titleKey: "basilica2",
+    locationKey: "basilica",
+    categoryKey: "basilica",
+    descriptionKey: "basilica2"
   },
   {
     id: "basilica-3",
     src: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1200",
-    title: "Órgãos Históricos",
-    location: "Basílica de Mafra",
-    category: "Basílica",
-    description: "Um dos seis órgãos históricos do século XVIII"
+    titleKey: "basilica3",
+    locationKey: "basilica",
+    categoryKey: "basilica",
+    descriptionKey: "basilica3"
   },
   {
     id: "santo-andre-1",
     src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200",
-    title: "Igreja de Santo André",
-    location: "Igreja Matriz",
-    category: "Igreja Matriz",
-    description: "A igreja matriz medieval com o seu característico portal manuelino"
+    titleKey: "santoAndre1",
+    locationKey: "mainChurch",
+    categoryKey: "mainChurch",
+    descriptionKey: "santoAndre1"
   },
   {
     id: "santo-andre-2",
     src: "https://images.unsplash.com/photo-1544928147-79a2dbc1f389?w=1200",
-    title: "Portal Manuelino",
-    location: "Igreja de Santo André",
-    category: "Igreja Matriz",
-    description: "Detalhe do notável portal de estilo manuelino do século XVI"
+    titleKey: "santoAndre2",
+    locationKey: "santoAndre",
+    categoryKey: "mainChurch",
+    descriptionKey: "santoAndre2"
   },
   {
     id: "capela-1",
     src: "https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1200",
-    title: "Capela da Achada",
-    location: "Capelas Rurais",
-    category: "Capelas",
-    description: "Capela rural dedicada a Nossa Senhora"
+    titleKey: "capela1",
+    locationKey: "ruralChapels",
+    categoryKey: "chapels",
+    descriptionKey: "capela1"
   },
   {
     id: "capela-2",
     src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200",
-    title: "Capela da Murgueira",
-    location: "Capelas Rurais",
-    category: "Capelas",
-    description: "Igreja da comunidade da Murgueira"
+    titleKey: "capela2",
+    locationKey: "ruralChapels",
+    categoryKey: "chapels",
+    descriptionKey: "capela2"
   },
   {
     id: "evento-1",
     src: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1200",
-    title: "Celebração Eucarística",
-    location: "Basílica de Mafra",
-    category: "Celebrações",
-    description: "Missa solene na Basílica"
+    titleKey: "evento1",
+    locationKey: "basilica",
+    categoryKey: "celebrations",
+    descriptionKey: "evento1"
   },
   {
     id: "evento-2",
     src: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200",
-    title: "Procissão",
-    location: "Mafra",
-    category: "Celebrações",
-    description: "Procissão tradicional pelas ruas de Mafra"
+    titleKey: "evento2",
+    locationKey: "mafra",
+    categoryKey: "celebrations",
+    descriptionKey: "evento2"
   },
 ];
 
-const categories = ["Todas", "Basílica", "Igreja Matriz", "Capelas", "Celebrações"];
+const categoryKeys = ["all", "basilica", "mainChurch", "chapels", "celebrations"] as const;
 
 const Galeria = () => {
-  const [selectedCategory, setSelectedCategory] = useState("Todas");
+  const { t } = useTranslation("parish");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  const filteredImages = selectedCategory === "Todas" 
-    ? galleryImages 
-    : galleryImages.filter(img => img.category === selectedCategory);
+  const filteredImages = selectedCategory === "all" 
+    ? galleryImagesData 
+    : galleryImagesData.filter(img => img.categoryKey === selectedCategory);
 
   const openLightbox = (index: number) => {
     setCurrentImageIndex(index);
@@ -162,9 +164,9 @@ const Galeria = () => {
       {/* Hero */}
       <PageHero
         icon={Images}
-        title="Galeria de Imagens"
-        description="Explore a beleza dos nossos templos e momentos especiais da vida paroquial"
-        badge="Galeria Fotográfica"
+        title={t("gallery.hero.title")}
+        description={t("gallery.hero.description")}
+        badge={t("gallery.hero.badge")}
         backgroundImage="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?q=80&w=2070&auto=format&fit=crop"
       />
 
@@ -176,19 +178,19 @@ const Galeria = () => {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-wrap justify-center gap-2"
           >
-            {categories.map((category) => (
+            {categoryKeys.map((categoryKey) => (
               <Button
-                key={category}
-                variant={selectedCategory === category ? "default" : "outline"}
+                key={categoryKey}
+                variant={selectedCategory === categoryKey ? "default" : "outline"}
                 size="sm"
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => setSelectedCategory(categoryKey)}
                 className={
-                  selectedCategory === category 
+                  selectedCategory === categoryKey 
                     ? "bg-accent text-accent-foreground hover:bg-accent/90" 
                     : "hover:border-accent hover:text-accent"
                 }
               >
-                {category}
+                {t(`gallery.categories.${categoryKey}`)}
               </Button>
             ))}
           </motion.div>
@@ -216,7 +218,7 @@ const Galeria = () => {
                 >
                   <img
                     src={image.src}
-                    alt={image.title}
+                    alt={t(`gallery.imageData.${image.titleKey}.title`)}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
@@ -227,14 +229,14 @@ const Galeria = () => {
                   {/* Content */}
                   <div className="absolute inset-0 flex flex-col justify-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <Badge className="self-start mb-2 bg-accent/90 text-accent-foreground">
-                      {image.category}
+                      {t(`gallery.categories.${image.categoryKey}`)}
                     </Badge>
                     <h3 className="font-serif text-lg font-semibold text-white mb-1">
-                      {image.title}
+                      {t(`gallery.imageData.${image.titleKey}.title`)}
                     </h3>
                     <div className="flex items-center gap-1.5 text-white/80 text-sm">
                       <MapPin className="w-3.5 h-3.5" />
-                      {image.location}
+                      {t(`gallery.locations.${image.locationKey}`)}
                     </div>
                   </div>
                   
@@ -251,7 +253,7 @@ const Galeria = () => {
             <div className="text-center py-16">
               <Camera className="w-16 h-16 mx-auto text-muted-foreground/50 mb-4" />
               <p className="text-muted-foreground">
-                Nenhuma imagem encontrada nesta categoria.
+                {t("gallery.noImages")}
               </p>
             </div>
           )}
@@ -262,9 +264,9 @@ const Galeria = () => {
       <section className="py-8 bg-secondary/30 border-t border-border">
         <div className="heritage-container text-center">
           <p className="text-muted-foreground">
-            A mostrar <span className="font-semibold text-foreground">{filteredImages.length}</span> imagens
-            {selectedCategory !== "Todas" && (
-              <> na categoria <span className="font-semibold text-foreground">{selectedCategory}</span></>
+            {t("gallery.showing")} <span className="font-semibold text-foreground">{filteredImages.length}</span> {t("gallery.images")}
+            {selectedCategory !== "all" && (
+              <> {t("gallery.inCategory")} <span className="font-semibold text-foreground">{t(`gallery.categories.${selectedCategory}`)}</span></>
             )}
           </p>
         </div>
@@ -322,22 +324,22 @@ const Galeria = () => {
             >
               <img
                 src={currentImage.src}
-                alt={currentImage.title}
+                alt={t(`gallery.imageData.${currentImage.titleKey}.title`)}
                 className="max-w-full max-h-[70vh] object-contain rounded-lg shadow-2xl"
               />
               
               {/* Image Info */}
               <div className="absolute -bottom-20 left-0 right-0 text-center">
                 <h3 className="font-serif text-xl font-semibold text-white mb-1">
-                  {currentImage.title}
+                  {t(`gallery.imageData.${currentImage.titleKey}.title`)}
                 </h3>
                 <div className="flex items-center justify-center gap-2 text-white/70 text-sm">
                   <MapPin className="w-4 h-4" />
-                  {currentImage.location}
+                  {t(`gallery.locations.${currentImage.locationKey}`)}
                 </div>
-                {currentImage.description && (
+                {currentImage.descriptionKey && (
                   <p className="text-white/60 text-sm mt-2 max-w-md mx-auto">
-                    {currentImage.description}
+                    {t(`gallery.imageData.${currentImage.descriptionKey}.description`)}
                   </p>
                 )}
               </div>
@@ -367,7 +369,7 @@ const Galeria = () => {
                 >
                   <img
                     src={img.src}
-                    alt={img.title}
+                    alt={t(`gallery.imageData.${img.titleKey}.title`)}
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />

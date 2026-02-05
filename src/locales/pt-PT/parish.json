@@ -1,0 +1,279 @@
+{
+  "history": {
+    "hero": {
+      "title": "Nossa História",
+      "description": "Mais de 700 anos de fé, tradição e serviço à comunidade de Mafra",
+      "badge": "Desde 1278"
+    },
+    "intro": {
+      "paragraph1": "A Paróquia de Santo André de Mafra é uma comunidade católica viva, enraizada numa história de fé que remonta ao século XIII. Dos antigos muros da Igreja de Santo André à majestosa Basílica do Palácio Nacional, somos herdeiros de uma tradição espiritual que atravessa gerações.",
+      "paragraph2": "Hoje, esta herança expressa-se numa comunidade dinâmica que celebra a fé nos nossos 8 templos, serve os mais necessitados através do Centro Social Paroquial, e forma as novas gerações na catequese. Somos chamados a ser sinal do amor de Deus para Mafra e para o mundo."
+    },
+    "timeline": {
+      "title": "Marcos da Nossa História",
+      "events": {
+        "1278": {
+          "title": "Origens Medievais",
+          "description": "Primeira referência documentada à Igreja de Santo André de Mafra, numa época em que a povoação era ainda pequena mas já possuía comunidade cristã organizada."
+        },
+        "1344": {
+          "title": "Estabelecimento Paroquial",
+          "description": "A paróquia é formalmente constituída, estabelecendo-se como centro espiritual da região. A Igreja de Santo André torna-se a matriz da comunidade."
+        },
+        "1519": {
+          "title": "Reconstrução Manuelina",
+          "description": "A Igreja de Santo André é reconstruída no estilo manuelino, recebendo o notável portal que ainda hoje podemos admirar."
+        },
+        "1717": {
+          "title": "Início das Obras do Palácio",
+          "description": "D. João V ordena a construção do grandioso Palácio-Convento de Mafra, que incluirá a imponente Basílica Real."
+        },
+        "1730": {
+          "title": "Consagração da Basílica",
+          "description": "A Basílica de Mafra é solenemente consagrada em cerimónia presidida pelo Patriarca de Lisboa, tornando-se um dos maiores templos de Portugal."
+        },
+        "1834": {
+          "title": "Extinção das Ordens Religiosas",
+          "description": "Com a extinção das ordens religiosas, os frades arrábidos abandonam o convento e a Basílica passa a estar sob administração da paróquia."
+        },
+        "1910": {
+          "title": "Classificação Monumental",
+          "description": "A Igreja de Santo André é classificada como Monumento Nacional, reconhecendo o seu valor histórico e artístico."
+        },
+        "2019": {
+          "title": "Património Mundial UNESCO",
+          "description": "O conjunto do Palácio Nacional e Basílica de Mafra é inscrito na lista do Património Mundial da UNESCO, como 'Real Edifício de Mafra'."
+        },
+        "today": {
+          "title": "Comunidade Viva",
+          "description": "Com mais de 26 mil seguidores nas redes sociais e uma comunidade ativa, a Paróquia de Mafra continua a sua missão de evangelização e serviço há mais de 700 anos."
+        }
+      }
+    },
+    "highlights": {
+      "santoAndre": {
+        "badge": "Monumento Nacional",
+        "title": "Igreja de Santo André",
+        "description": "A Igreja Matriz de Santo André, classificada como Monumento Nacional, é o coração espiritual da paróquia desde o século XIII. O seu portal manuelino e retábulo barroco testemunham séculos de devoção.",
+        "button": "Conhecer nossos templos"
+      },
+      "basilica": {
+        "badge": "Património Mundial UNESCO",
+        "title": "Basílica de Mafra",
+        "description": "A monumental Basílica do Palácio Nacional de Mafra, classificada Património Mundial da UNESCO em 2019, é um dos expoentes máximos do barroco português e local de celebração eucarística.",
+        "button": "Visitar a Basílica"
+      }
+    },
+    "cta": {
+      "title": "Faça Parte Desta História",
+      "description": "Junte-se à nossa comunidade e continue a escrever os próximos capítulos desta história de fé.",
+      "massButton": "Participar numa Missa",
+      "groupsButton": "Conhecer os Grupos"
+    }
+  },
+  "priest": {
+    "hero": {
+      "title": "O Nosso Pároco",
+      "description": "Padre Lourenço Lino, ao serviço da comunidade de Mafra",
+      "badge": "Pastor da Comunidade"
+    },
+    "profile": {
+      "name": "Padre Lourenço Lino",
+      "role": "Pároco de Mafra",
+      "bio": {
+        "paragraph1": "O Padre Lourenço Lino exerce o seu ministério pastoral na Paróquia de Santo André de Mafra, servindo a comunidade com dedicação e zelo apostólico.",
+        "paragraph2": "Com formação teológica sólida e um coração pastoral sensível às necessidades do povo de Deus, o Padre Lourenço dedica-se especialmente à celebração eucarística, à administração dos sacramentos e ao acompanhamento espiritual dos fiéis.",
+        "paragraph3": "As suas homilias dominicais, disponíveis no arquivo do portal, refletem uma reflexão profunda sobre a Palavra de Deus e a sua aplicação à vida quotidiana."
+      },
+      "parishRole": "Pároco da Paróquia de Santo André de Mafra",
+      "diocese": "Diocese de Lisboa • Patriarcado"
+    },
+    "quote": {
+      "text": "A nossa paróquia é uma família. Aqui, cada pessoa é acolhida como um irmão, cada celebração é um encontro com Cristo, e cada serviço prestado ao próximo é uma expressão do amor de Deus. Sejam bem-vindos a esta comunidade de fé que caminha junta há mais de sete séculos."
+    },
+    "ministry": {
+      "title": "O Ministério Pastoral",
+      "items": {
+        "eucharist": {
+          "title": "Celebração Eucarística",
+          "description": "Presidindo às missas dominicais e feriais, tornando presente o sacrifício de Cristo."
+        },
+        "sacraments": {
+          "title": "Sacramentos",
+          "description": "Batismos, casamentos, confissões e unção dos enfermos, acompanhando os fiéis nos momentos importantes."
+        },
+        "preaching": {
+          "title": "Pregação",
+          "description": "Homilias que iluminam a Palavra de Deus e a aplicam à vida concreta da comunidade."
+        },
+        "spiritual": {
+          "title": "Acompanhamento Espiritual",
+          "description": "Disponível para orientação espiritual e aconselhamento pastoral."
+        },
+        "communication": {
+          "title": "Comunicação",
+          "description": "Presente nas redes sociais e agora neste portal, levando a mensagem do Evangelho a todos."
+        },
+        "availability": {
+          "title": "Disponibilidade",
+          "description": "Ao serviço da comunidade, especialmente nos momentos de necessidade e urgência pastoral."
+        }
+      }
+    },
+    "cta": {
+      "homilies": {
+        "title": "Ouça as Homilias",
+        "description": "Não pôde estar presente na missa? Ouça as reflexões do Padre Lourenço no nosso arquivo de homilias.",
+        "button": "Arquivo de Homilias"
+      },
+      "contact": {
+        "title": "Precisa de Falar?",
+        "description": "Para assuntos pastorais, agendamento de sacramentos ou orientação espiritual, contacte a secretaria paroquial.",
+        "button": "Contactar Secretaria"
+      }
+    }
+  },
+  "temples": {
+    "hero": {
+      "title": "Nossos Templos",
+      "description": "A Paróquia de Santo André de Mafra possui 8 templos, incluindo a majestosa Basílica do Palácio Nacional (Património Mundial UNESCO) e a histórica Igreja Matriz de Santo André.",
+      "badge": "8 Locais de Culto"
+    },
+    "mainTemples": "Templos Principais",
+    "badges": {
+      "unesco": "UNESCO",
+      "nationalMonument": "Monumento Nacional"
+    },
+    "massSchedules": "Horários de Missa",
+    "days": {
+      "sunday": "Domingo",
+      "saturday": "Sábado",
+      "weekdays": "Dias de Semana"
+    },
+    "observations": {
+      "conventualMass": "Missa Conventual",
+      "vesperMass": "Missa Vespertina",
+      "alternate": "Alternado",
+      "rotative": "Rotativo"
+    },
+    "buttons": {
+      "viewOnMap": "Ver no Mapa",
+      "allSchedules": "Todos os Horários"
+    },
+    "chapels": {
+      "title": "Capelas da Paróquia",
+      "description": "As capelas rurais servem as comunidades das aldeias em regime rotativo, mantendo viva a tradição de fé nas zonas mais afastadas do centro."
+    },
+    "notice": {
+      "text": "As capelas funcionam em regime rotativo. Consulte o calendário semanal ou contacte a secretaria para confirmar a próxima celebração."
+    },
+    "cta": {
+      "title": "Visite-nos",
+      "description": "Seja para uma celebração eucarística, para conhecer o nosso património, ou simplesmente para um momento de oração, será sempre bem-vindo.",
+      "schedules": "Ver Horários Completos",
+      "contact": "Contactar"
+    },
+    "types": {
+      "basilica": "Basílica",
+      "mainChurch": "Igreja Matriz",
+      "chapel": "Capela"
+    },
+    "templesData": {
+      "basilica": {
+        "name": "Basílica de Mafra",
+        "description": "A Basílica do Palácio Nacional de Mafra é um dos mais importantes monumentos do barroco português. Classificada como Património Mundial da UNESCO desde 2019, possui 6 órgãos históricos e um carrilhão de 98 sinos."
+      },
+      "santoAndre": {
+        "name": "Igreja de Santo André",
+        "description": "A Igreja de Santo André, classificada como Monumento Nacional, é a igreja matriz da paróquia. De origem medieval (séc. XIII), possui um notável portal manuelino e um belo retábulo-mor barroco."
+      },
+      "achada": {
+        "name": "Capela da Achada",
+        "description": "Pequena capela rural dedicada a Nossa Senhora, servindo a comunidade da Achada. Local de devoção mariana com tradição secular."
+      },
+      "barreira": {
+        "name": "Capela da Barreira",
+        "description": "Capela que serve a comunidade da Barreira, com celebrações eucarísticas regulares e festas tradicionais."
+      },
+      "murgueira": {
+        "name": "Capela da Murgueira",
+        "description": "Capela situada na localidade da Murgueira, com celebrações em regime rotativo com outras capelas da paróquia."
+      },
+      "barreiralva": {
+        "name": "Capela de Barreiralva",
+        "description": "Capela rural que serve a comunidade de Barreiralva, integrando o sistema rotativo de celebrações."
+      },
+      "murtais": {
+        "name": "Capela dos Murtais",
+        "description": "Capela situada nos Murtais, com missas em sistema rotativo aos domingos."
+      },
+      "zambujal": {
+        "name": "Capela do Zambujal",
+        "description": "Capela rural do Zambujal, parte integrante da rede de capelas com celebrações rotativas."
+      }
+    }
+  },
+  "gallery": {
+    "hero": {
+      "title": "Galeria de Imagens",
+      "description": "Explore a beleza dos nossos templos e momentos especiais da vida paroquial",
+      "badge": "Galeria Fotográfica"
+    },
+    "categories": {
+      "all": "Todas",
+      "basilica": "Basílica",
+      "mainChurch": "Igreja Matriz",
+      "chapels": "Capelas",
+      "celebrations": "Celebrações"
+    },
+    "noImages": "Nenhuma imagem encontrada nesta categoria.",
+    "showing": "A mostrar",
+    "images": "imagens",
+    "inCategory": "na categoria",
+    "imageData": {
+      "basilica1": {
+        "title": "Fachada Principal da Basílica",
+        "description": "Vista frontal da majestosa fachada barroca da Basílica de Mafra"
+      },
+      "basilica2": {
+        "title": "Interior da Basílica",
+        "description": "O esplendoroso interior barroco com os seus mármores e talha dourada"
+      },
+      "basilica3": {
+        "title": "Órgãos Históricos",
+        "description": "Um dos seis órgãos históricos do século XVIII"
+      },
+      "santoAndre1": {
+        "title": "Igreja de Santo André",
+        "description": "A igreja matriz medieval com o seu característico portal manuelino"
+      },
+      "santoAndre2": {
+        "title": "Portal Manuelino",
+        "description": "Detalhe do notável portal de estilo manuelino do século XVI"
+      },
+      "capela1": {
+        "title": "Capela da Achada",
+        "description": "Capela rural dedicada a Nossa Senhora"
+      },
+      "capela2": {
+        "title": "Capela da Murgueira",
+        "description": "Igreja da comunidade da Murgueira"
+      },
+      "evento1": {
+        "title": "Celebração Eucarística",
+        "description": "Missa solene na Basílica"
+      },
+      "evento2": {
+        "title": "Procissão",
+        "description": "Procissão tradicional pelas ruas de Mafra"
+      }
+    },
+    "locations": {
+      "basilica": "Basílica de Mafra",
+      "mainChurch": "Igreja Matriz",
+      "ruralChapels": "Capelas Rurais",
+      "santoAndre": "Igreja de Santo André",
+      "mafra": "Mafra"
+    }
+  }
+}
