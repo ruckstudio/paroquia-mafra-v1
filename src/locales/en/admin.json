@@ -42,43 +42,76 @@
   },
   "homilias": {
     "title": "Homilies",
-    "subtitle": "Management of homilies and audio recordings",
+    "subtitle": "Manage parish homilies",
     "new": "New Homily",
     "edit": "Edit Homily",
+    "createFirst": "Create first homily",
     "list": {
-      "empty": "No homilies yet.",
+      "empty": "No homilies found",
       "emptyDescription": "Start by adding the first homily.",
-      "searchPlaceholder": "Search homilies...",
+      "searchPlaceholder": "Search by title or gospel...",
       "filters": {
         "all": "All",
         "published": "Published",
-        "draft": "Draft"
+        "draft": "Draft",
+        "allSeasons": "All seasons"
       }
     },
     "form": {
       "title": "Title",
       "titlePlaceholder": "Homily title",
-      "date": "Date",
+      "titleDescription": "The title is auto-generated but can be edited",
+      "date": "Celebration Date",
+      "selectDate": "Select date",
       "gospelRef": "Gospel Reference",
-      "gospelRefPlaceholder": "E.g.: Mt 5:1-12",
-      "gospelText": "Gospel Text (optional)",
-      "gospelTextPlaceholder": "Full gospel text...",
+      "gospelRefPlaceholder": "E.g.: Mt 11:2-11",
+      "gospelRefDescription": "Format: Book abbreviation, chapter and verses",
+      "gospelText": "Gospel Text",
+      "gospelTextPlaceholder": "Paste the gospel text here (optional)",
       "liturgicalSeason": "Liturgical Season",
+      "selectSeason": "Select liturgical season",
       "tags": "Tags",
-      "tagsPlaceholder": "Separated by comma",
-      "transcription": "Transcription (optional)",
-      "transcriptionPlaceholder": "Full homily transcription..."
+      "tagsPlaceholder": "E.g.: hope, conversion, advent",
+      "tagsDescription": "Separate tags with commas",
+      "transcription": "Transcription",
+      "transcriptionPlaceholder": "Homily transcription (optional)"
+    },
+    "seasons": {
+      "advento": "Advent",
+      "natal": "Christmas",
+      "quaresma": "Lent",
+      "pascoa": "Easter",
+      "tempo_comum": "Ordinary Time"
     },
     "actions": {
       "publish": "Publish",
+      "unpublish": "Unpublish",
       "saveDraft": "Save Draft",
       "delete": "Delete",
       "play": "Play",
+      "hidePlayer": "Hide player",
       "download": "Download"
     },
     "status": {
       "published": "Published",
       "draft": "Draft"
+    },
+    "stats": {
+      "plays": "plays",
+      "downloads": "downloads"
+    },
+    "table": {
+      "date": "Date",
+      "title": "Title",
+      "gospel": "Gospel",
+      "season": "Liturgical Season",
+      "stats": "Statistics",
+      "status": "Status",
+      "created": "Created"
+    },
+    "deleteDialog": {
+      "title": "Delete homily?",
+      "description": "This action cannot be undone. The audio file will also be permanently deleted."
     },
     "upload": {
       "title": "Upload Audio File",
@@ -92,39 +125,64 @@
   },
   "avisos": {
     "title": "Notices",
-    "subtitle": "Parish notices management",
+    "subtitle": "Manage parish notices and announcements",
     "new": "New Notice",
     "edit": "Edit Notice",
     "list": {
-      "empty": "No notices yet.",
+      "empty": "No notices found",
       "emptyDescription": "Start by creating the first notice.",
-      "searchPlaceholder": "Search notices..."
+      "searchPlaceholder": "Search by title or content..."
     },
     "form": {
       "title": "Title",
-      "titlePlaceholder": "Notice title",
+      "titlePlaceholder": "E.g.: Catechesis registrations open",
+      "titleDescription": "A clear and concise title for the notice.",
       "content": "Content",
-      "contentPlaceholder": "Notice content...",
+      "contentPlaceholder": "Detailed description of the notice...",
+      "contentDescription": "Additional information about the notice. (optional)",
       "type": "Type",
+      "typeDescription": "Defines the visual priority of the notice.",
       "linkUrl": "Link (optional)",
       "linkUrlPlaceholder": "https://...",
+      "linkDescription": "Link for more information.",
       "expirationDate": "Expiration Date",
-      "active": "Active"
+      "noExpiration": "No expiration date",
+      "removeDate": "Remove date",
+      "expirationDescription": "The notice will be automatically hidden after this date.",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "activeDescription": "The notice is visible on the website",
+      "inactiveDescription": "The notice is hidden"
     },
     "types": {
       "urgente": "Urgent",
       "importante": "Important",
       "informativo": "Informative"
     },
-    "status": {
+    "filters": {
+      "all": "All",
       "active": "Active",
-      "inactive": "Inactive",
+      "inactive": "Inactive"
+    },
+    "table": {
+      "title": "Title",
+      "type": "Type",
+      "dates": "Dates",
+      "active": "Active",
+      "created": "Created",
+      "expires": "Expires",
       "expired": "Expired"
+    },
+    "deleteDialog": {
+      "title": "Delete notice?",
+      "description": "This action cannot be undone. The notice will be permanently deleted."
     },
     "actions": {
       "create": "Create Notice",
       "save": "Save Changes",
       "delete": "Delete",
+      "edit": "Edit",
       "activate": "Activate",
       "deactivate": "Deactivate"
     }

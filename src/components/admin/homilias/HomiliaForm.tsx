@@ -1,8 +1,9 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { format, addDays, nextSunday, getDay } from "date-fns";
-import { pt } from "date-fns/locale";
+import { format, nextSunday, getDay } from "date-fns";
+import { pt, enUS } from "date-fns/locale";
+import { useTranslation } from "react-i18next";
 import { CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,19 +33,13 @@ import {
 import { cn } from "@/lib/utils";
 import { Homilia } from "@/hooks/useHomilias";
 
-const TEMPOS_LITURGICOS = [
-  { value: "advento", label: "Advento" },
-  { value: "natal", label: "Natal" },
-  { value: "quaresma", label: "Quaresma" },
-  { value: "pascoa", label: "Páscoa" },
-  { value: "tempo_comum", label: "Tempo Comum" },
-];
+const TEMPOS_LITURGICOS_KEYS = ["advento", "natal", "quaresma", "pascoa", "tempo_comum"] as const;
 
 const formSchema = z.object({
-  data: z.date({ required_error: "Selecione a data da celebração" }),
-  evangelho_referencia: z.string().min(1, "Insira a referência do Evangelho"),
-  titulo: z.string().min(1, "Insira o título da homilia"),
-  tempo_liturgico: z.string().min(1, "Selecione o tempo litúrgico"),
+  data: z.date({ required_error: "validation:required" }),
+  evangelho_referencia: z.string().min(1, "validation:required"),
+  titulo: z.string().min(1, "validation:required"),
+  tempo_liturgico: z.string().min(1, "validation:required"),
   evangelho_texto: z.string().optional(),
   tags: z.string().optional(),
   transcricao: z.string().optional(),
@@ -62,38 +57,26 @@ interface HomiliaFormProps {
 function getDefaultDate(): Date {
   const today = new Date();
   const dayOfWeek = getDay(today);
-  // If it's Sunday, return today; otherwise, return next Sunday
   return dayOfWeek === 0 ? today : nextSunday(today);
 }
 
 function detectTempoLiturgico(date: Date): string {
-  const month = date.getMonth() + 1; // 1-12
+  const month = date.getMonth() + 1;
   const day = date.getDate();
 
-  // Simplified detection - in production, would use a liturgical calendar API
-  // Advent: approximately 4 Sundays before Christmas (late Nov - Dec 24)
   if ((month === 11 && day >= 27) || (month === 12 && day <= 24)) {
     return "advento";
   }
-  // Christmas: Dec 25 - first Sunday after Jan 6
   if ((month === 12 && day >= 25) || (month === 1 && day <= 12)) {
     return "natal";
   }
-  // Lent: roughly Feb-Mar (40 days before Easter, varies)
   if (month === 2 && day >= 14) return "quaresma";
   if (month === 3 && day <= 31) return "quaresma";
-  // Easter: roughly Apr-May
   if (month === 4 || (month === 5 && day <= 31)) {
     return "pascoa";
   }
 
   return "tempo_comum";
-}
-
-function generateTitle(date: Date, tempoLiturgico: string): string {
-  const tempoLabel = TEMPOS_LITURGICOS.find(t => t.value === tempoLiturgico)?.label || "";
-  const formattedDate = format(date, "d 'de' MMMM", { locale: pt });
-  return `Homilia - ${tempoLabel} - ${formattedDate}`;
 }
 
 export function HomiliaForm({
@@ -102,6 +85,15 @@ export function HomiliaForm({
   defaultValues,
   audioUrl,
 }: HomiliaFormProps) {
+  const { t, i18n } = useTranslation("admin");
+  const dateLocale = i18n.language === "pt-PT" ? pt : enUS;
+
+  const generateTitle = (date: Date, tempoLiturgico: string): string => {
+    const tempoLabel = t(`homilias.seasons.${tempoLiturgico}`, tempoLiturgico);
+    const formattedDate = format(date, "d 'de' MMMM", { locale: dateLocale });
+    return `Homilia - ${tempoLabel} - ${formattedDate}`;
+  };
+
   const defaultDate = defaultValues?.data
     ? new Date(defaultValues.data)
     : getDefaultDate();
@@ -119,14 +111,10 @@ export function HomiliaForm({
     },
   });
 
-  const watchDate = form.watch("data");
-
-  // Auto-update tempo liturgico and title when date changes
   const handleDateChange = (date: Date | undefined) => {
     if (!date) return;
     const tempo = detectTempoLiturgico(date);
     form.setValue("tempo_liturgico", tempo);
-    // Only auto-update title if it hasn't been manually edited
     const currentTitle = form.getValues("titulo");
     if (currentTitle.startsWith("Homilia -")) {
       form.setValue("titulo", generateTitle(date, tempo));
@@ -151,7 +139,7 @@ export function HomiliaForm({
             name="data"
             render={({ field }) => (
               <FormItem className="flex flex-col">
-                <FormLabel>Data da Celebração *</FormLabel>
+                <FormLabel>{t("homilias.form.date")} *</FormLabel>
                 <Popover>
                   <PopoverTrigger asChild>
                     <FormControl>
@@ -163,9 +151,9 @@ export function HomiliaForm({
                         )}
                       >
                         {field.value ? (
-                          format(field.value, "PPP", { locale: pt })
+                          format(field.value, "PPP", { locale: dateLocale })
                         ) : (
-                          <span>Selecione a data</span>
+                          <span>{t("homilias.form.selectDate")}</span>
                         )}
                         <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                       </Button>
@@ -179,7 +167,7 @@ export function HomiliaForm({
                         field.onChange(date);
                         handleDateChange(date);
                       }}
-                      locale={pt}
+                      locale={dateLocale}
                       initialFocus
                     />
                   </PopoverContent>
@@ -195,20 +183,20 @@ export function HomiliaForm({
             name="tempo_liturgico"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Tempo Litúrgico *</FormLabel>
+                <FormLabel>{t("homilias.form.liturgicalSeason")} *</FormLabel>
                 <Select
                   onValueChange={field.onChange}
                   defaultValue={field.value}
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Selecione o tempo litúrgico" />
+                      <SelectValue placeholder={t("homilias.form.selectSeason")} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {TEMPOS_LITURGICOS.map((tempo) => (
-                      <SelectItem key={tempo.value} value={tempo.value}>
-                        {tempo.label}
+                    {TEMPOS_LITURGICOS_KEYS.map((tempo) => (
+                      <SelectItem key={tempo} value={tempo}>
+                        {t(`homilias.seasons.${tempo}`)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -225,12 +213,12 @@ export function HomiliaForm({
           name="evangelho_referencia"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Referência do Evangelho *</FormLabel>
+              <FormLabel>{t("homilias.form.gospelRef")} *</FormLabel>
               <FormControl>
-                <Input placeholder="Ex: Mt 11,2-11" {...field} />
+                <Input placeholder={t("homilias.form.gospelRefPlaceholder")} {...field} />
               </FormControl>
               <FormDescription>
-                Formato: Abreviatura do livro, capítulo e versículos
+                {t("homilias.form.gospelRefDescription")}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -243,12 +231,12 @@ export function HomiliaForm({
           name="titulo"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Título *</FormLabel>
+              <FormLabel>{t("homilias.form.title")} *</FormLabel>
               <FormControl>
-                <Input placeholder="Título da homilia" {...field} />
+                <Input placeholder={t("homilias.form.titlePlaceholder")} {...field} />
               </FormControl>
               <FormDescription>
-                O título é gerado automaticamente, mas pode ser editado
+                {t("homilias.form.titleDescription")}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -261,10 +249,10 @@ export function HomiliaForm({
           name="evangelho_texto"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Texto do Evangelho</FormLabel>
+              <FormLabel>{t("homilias.form.gospelText")}</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Cole aqui o texto do Evangelho (opcional)"
+                  placeholder={t("homilias.form.gospelTextPlaceholder")}
                   className="min-h-[100px]"
                   {...field}
                 />
@@ -280,15 +268,15 @@ export function HomiliaForm({
           name="tags"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Tags</FormLabel>
+              <FormLabel>{t("homilias.form.tags")}</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="Ex: esperança, conversão, advento"
+                  placeholder={t("homilias.form.tagsPlaceholder")}
                   {...field}
                 />
               </FormControl>
               <FormDescription>
-                Separe as tags por vírgulas
+                {t("homilias.form.tagsDescription")}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -301,10 +289,10 @@ export function HomiliaForm({
           name="transcricao"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Transcrição</FormLabel>
+              <FormLabel>{t("homilias.form.transcription")}</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Transcrição da homilia (opcional)"
+                  placeholder={t("homilias.form.transcriptionPlaceholder")}
                   className="min-h-[200px]"
                   {...field}
                 />
@@ -322,14 +310,14 @@ export function HomiliaForm({
             onClick={handleSubmitDraft}
             disabled={isSubmitting || !audioUrl}
           >
-            Guardar Rascunho
+            {t("homilias.actions.saveDraft")}
           </Button>
           <Button
             type="button"
             onClick={handleSubmitPublish}
             disabled={isSubmitting || !audioUrl}
           >
-            {isSubmitting ? "A guardar..." : "Publicar"}
+            {isSubmitting ? t("common.saving") : t("homilias.actions.publish")}
           </Button>
         </div>
       </form>

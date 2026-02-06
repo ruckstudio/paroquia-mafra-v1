@@ -42,43 +42,76 @@
   },
   "homilias": {
     "title": "Homilias",
-    "subtitle": "Gestão de homilias e gravações de áudio",
+    "subtitle": "Gerir as homilias da paróquia",
     "new": "Nova Homilia",
     "edit": "Editar Homilia",
+    "createFirst": "Criar primeira homilia",
     "list": {
-      "empty": "Ainda não existem homilias.",
+      "empty": "Nenhuma homilia encontrada",
       "emptyDescription": "Comece por adicionar a primeira homilia.",
-      "searchPlaceholder": "Pesquisar homilias...",
+      "searchPlaceholder": "Pesquisar por título ou evangelho...",
       "filters": {
         "all": "Todas",
         "published": "Publicadas",
-        "draft": "Rascunho"
+        "draft": "Rascunho",
+        "allSeasons": "Todos os tempos"
       }
     },
     "form": {
       "title": "Título",
       "titlePlaceholder": "Título da homilia",
-      "date": "Data",
+      "titleDescription": "O título é gerado automaticamente, mas pode ser editado",
+      "date": "Data da Celebração",
+      "selectDate": "Selecione a data",
       "gospelRef": "Referência do Evangelho",
-      "gospelRefPlaceholder": "Ex: Mt 5, 1-12",
-      "gospelText": "Texto do Evangelho (opcional)",
-      "gospelTextPlaceholder": "Texto completo do evangelho...",
+      "gospelRefPlaceholder": "Ex: Mt 11,2-11",
+      "gospelRefDescription": "Formato: Abreviatura do livro, capítulo e versículos",
+      "gospelText": "Texto do Evangelho",
+      "gospelTextPlaceholder": "Cole aqui o texto do Evangelho (opcional)",
       "liturgicalSeason": "Tempo Litúrgico",
+      "selectSeason": "Selecione o tempo litúrgico",
       "tags": "Tags",
-      "tagsPlaceholder": "Separadas por vírgula",
-      "transcription": "Transcrição (opcional)",
-      "transcriptionPlaceholder": "Transcrição completa da homilia..."
+      "tagsPlaceholder": "Ex: esperança, conversão, advento",
+      "tagsDescription": "Separe as tags por vírgulas",
+      "transcription": "Transcrição",
+      "transcriptionPlaceholder": "Transcrição da homilia (opcional)"
+    },
+    "seasons": {
+      "advento": "Advento",
+      "natal": "Natal",
+      "quaresma": "Quaresma",
+      "pascoa": "Páscoa",
+      "tempo_comum": "Tempo Comum"
     },
     "actions": {
       "publish": "Publicar",
+      "unpublish": "Despublicar",
       "saveDraft": "Guardar Rascunho",
       "delete": "Eliminar",
-      "play": "Reproduzir",
+      "play": "Ouvir",
+      "hidePlayer": "Ocultar player",
       "download": "Descarregar"
     },
     "status": {
-      "published": "Publicada",
+      "published": "Publicado",
       "draft": "Rascunho"
+    },
+    "stats": {
+      "plays": "reproduções",
+      "downloads": "downloads"
+    },
+    "table": {
+      "date": "Data",
+      "title": "Título",
+      "gospel": "Evangelho",
+      "season": "Tempo Litúrgico",
+      "stats": "Estatísticas",
+      "status": "Estado",
+      "created": "Criado"
+    },
+    "deleteDialog": {
+      "title": "Eliminar homilia?",
+      "description": "Esta ação é irreversível. O ficheiro de áudio também será eliminado permanentemente."
     },
     "upload": {
       "title": "Carregar Ficheiro de Áudio",
@@ -92,39 +125,64 @@
   },
   "avisos": {
     "title": "Avisos",
-    "subtitle": "Gestão de avisos paroquiais",
+    "subtitle": "Gerir avisos e anúncios da paróquia",
     "new": "Novo Aviso",
     "edit": "Editar Aviso",
     "list": {
-      "empty": "Ainda não existem avisos.",
+      "empty": "Nenhum aviso encontrado",
       "emptyDescription": "Comece por criar o primeiro aviso.",
-      "searchPlaceholder": "Pesquisar avisos..."
+      "searchPlaceholder": "Pesquisar por título ou conteúdo..."
     },
     "form": {
       "title": "Título",
-      "titlePlaceholder": "Título do aviso",
+      "titlePlaceholder": "Ex: Inscrições abertas para Catequese",
+      "titleDescription": "Um título claro e conciso para o aviso.",
       "content": "Conteúdo",
-      "contentPlaceholder": "Conteúdo do aviso...",
+      "contentPlaceholder": "Descrição detalhada do aviso...",
+      "contentDescription": "Informações adicionais sobre o aviso. (opcional)",
       "type": "Tipo",
+      "typeDescription": "Define a prioridade visual do aviso.",
       "linkUrl": "Link (opcional)",
       "linkUrlPlaceholder": "https://...",
+      "linkDescription": "Link para mais informações.",
       "expirationDate": "Data de Expiração",
-      "active": "Ativo"
+      "noExpiration": "Sem data de expiração",
+      "removeDate": "Remover data",
+      "expirationDescription": "O aviso será ocultado automaticamente após esta data.",
+      "status": "Estado",
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "activeDescription": "O aviso está visível no site",
+      "inactiveDescription": "O aviso está oculto"
     },
     "types": {
       "urgente": "Urgente",
       "importante": "Importante",
       "informativo": "Informativo"
     },
-    "status": {
+    "filters": {
+      "all": "Todos",
+      "active": "Ativos",
+      "inactive": "Inativos"
+    },
+    "table": {
+      "title": "Título",
+      "type": "Tipo",
+      "dates": "Datas",
       "active": "Ativo",
-      "inactive": "Inativo",
+      "created": "Criado",
+      "expires": "Expira",
       "expired": "Expirado"
+    },
+    "deleteDialog": {
+      "title": "Eliminar aviso?",
+      "description": "Esta ação é irreversível. O aviso será permanentemente eliminado."
     },
     "actions": {
       "create": "Criar Aviso",
       "save": "Guardar Alterações",
       "delete": "Eliminar",
+      "edit": "Editar",
       "activate": "Ativar",
       "deactivate": "Desativar"
     }

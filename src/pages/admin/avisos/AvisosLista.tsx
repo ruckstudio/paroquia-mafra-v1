@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { format } from "date-fns";
-import { pt } from "date-fns/locale";
+import { pt, enUS } from "date-fns/locale";
+import { useTranslation } from "react-i18next";
 import {
   Search,
   Filter,
@@ -56,13 +57,15 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   useAvisos,
   TipoAviso,
-  TIPO_LABELS,
   TIPO_COLORS,
 } from "@/hooks/useAvisos";
 
 const TIPOS: TipoAviso[] = ["urgente", "importante", "informativo"];
 
 export default function AvisosLista() {
+  const { t, i18n } = useTranslation("admin");
+  const dateLocale = i18n.language === "pt-PT" ? pt : enUS;
+
   const [activeTab, setActiveTab] = useState<TipoAviso | "todos">("todos");
   const [ativoFilter, setAtivoFilter] = useState<"todos" | "ativos" | "inativos">("todos");
   const [search, setSearch] = useState("");
@@ -98,15 +101,17 @@ export default function AvisosLista() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-2xl font-semibold text-foreground">Avisos</h1>
+          <h1 className="font-serif text-2xl font-semibold text-foreground">
+            {t("avisos.title")}
+          </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Gerir avisos e anúncios da paróquia
+            {t("avisos.subtitle")}
           </p>
         </div>
         <Button asChild>
           <Link to="/admin/avisos/novo">
             <Plus className="mr-2 h-4 w-4" />
-            Novo Aviso
+            {t("avisos.new")}
           </Link>
         </Button>
       </div>
@@ -114,10 +119,10 @@ export default function AvisosLista() {
       {/* Tabs by Type */}
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as TipoAviso | "todos")}>
         <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="todos">Todos</TabsTrigger>
+          <TabsTrigger value="todos">{t("avisos.filters.all")}</TabsTrigger>
           {TIPOS.map((tipo) => (
             <TabsTrigger key={tipo} value={tipo} className="gap-2">
-              {TIPO_LABELS[tipo]}
+              {t(`avisos.types.${tipo}`)}
               {countsByType[tipo] > 0 && (
                 <Badge variant="secondary" className="ml-1 h-5 min-w-[20px] px-1">
                   {countsByType[tipo]}
@@ -133,7 +138,7 @@ export default function AvisosLista() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Pesquisar por título ou conteúdo..."
+                placeholder={t("avisos.list.searchPlaceholder")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-9"
@@ -148,15 +153,15 @@ export default function AvisosLista() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="todos">Todos</SelectItem>
+                <SelectItem value="todos">{t("avisos.filters.all")}</SelectItem>
                 <SelectItem value="ativos">
                   <span className="flex items-center gap-2">
-                    <Eye className="h-4 w-4" /> Ativos
+                    <Eye className="h-4 w-4" /> {t("avisos.filters.active")}
                   </span>
                 </SelectItem>
                 <SelectItem value="inativos">
                   <span className="flex items-center gap-2">
-                    <EyeOff className="h-4 w-4" /> Inativos
+                    <EyeOff className="h-4 w-4" /> {t("avisos.filters.inactive")}
                   </span>
                 </SelectItem>
               </SelectContent>
@@ -168,12 +173,14 @@ export default function AvisosLista() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Título</TableHead>
+                  <TableHead>{t("avisos.table.title")}</TableHead>
                   {activeTab === "todos" && (
-                    <TableHead className="hidden md:table-cell w-[120px]">Tipo</TableHead>
+                    <TableHead className="hidden md:table-cell w-[120px]">
+                      {t("avisos.table.type")}
+                    </TableHead>
                   )}
-                  <TableHead className="hidden lg:table-cell">Datas</TableHead>
-                  <TableHead className="w-[100px]">Ativo</TableHead>
+                  <TableHead className="hidden lg:table-cell">{t("avisos.table.dates")}</TableHead>
+                  <TableHead className="w-[100px]">{t("avisos.table.active")}</TableHead>
                   <TableHead className="w-[60px]"></TableHead>
                 </TableRow>
               </TableHeader>
@@ -208,7 +215,7 @@ export default function AvisosLista() {
                     >
                       <div className="flex flex-col items-center gap-2 text-muted-foreground">
                         <Bell className="h-8 w-8" />
-                        <p>Nenhum aviso encontrado</p>
+                        <p>{t("avisos.list.empty")}</p>
                       </div>
                     </TableCell>
                   </TableRow>
@@ -237,7 +244,7 @@ export default function AvisosLista() {
                         {activeTab === "todos" && (
                           <TableCell className="hidden md:table-cell">
                             <Badge className={`${tipoColor.bg} ${tipoColor.text} border-0`}>
-                              {TIPO_LABELS[aviso.tipo as TipoAviso]}
+                              {t(`avisos.types.${aviso.tipo}`)}
                             </Badge>
                           </TableCell>
                         )}
@@ -245,7 +252,7 @@ export default function AvisosLista() {
                           <div className="flex flex-col gap-1 text-sm text-muted-foreground">
                             <span className="flex items-center gap-1">
                               <Calendar className="h-3 w-3" />
-                              Criado: {format(new Date(aviso.created_at!), "dd/MM/yy")}
+                              {t("avisos.table.created")}: {format(new Date(aviso.created_at!), "dd/MM/yy", { locale: dateLocale })}
                             </span>
                             {aviso.data_expiracao && (
                               <span
@@ -253,8 +260,8 @@ export default function AvisosLista() {
                                   expired ? "text-destructive" : ""
                                 }`}
                               >
-                                {expired ? "Expirado" : "Expira"}:{" "}
-                                {format(new Date(aviso.data_expiracao), "dd/MM/yy")}
+                                {expired ? t("avisos.table.expired") : t("avisos.table.expires")}:{" "}
+                                {format(new Date(aviso.data_expiracao), "dd/MM/yy", { locale: dateLocale })}
                               </span>
                             )}
                           </div>
@@ -279,7 +286,7 @@ export default function AvisosLista() {
                               <DropdownMenuItem asChild>
                                 <Link to={`/admin/avisos/${aviso.id}`}>
                                   <Pencil className="mr-2 h-4 w-4" />
-                                  Editar
+                                  {t("avisos.actions.edit")}
                                 </Link>
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
@@ -288,7 +295,7 @@ export default function AvisosLista() {
                                 onClick={() => setDeleteId(aviso.id)}
                               >
                                 <Trash2 className="mr-2 h-4 w-4" />
-                                Eliminar
+                                {t("avisos.actions.delete")}
                               </DropdownMenuItem>
                             </DropdownMenuContent>
                           </DropdownMenu>
@@ -307,19 +314,19 @@ export default function AvisosLista() {
       <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Eliminar aviso?</AlertDialogTitle>
+            <AlertDialogTitle>{t("avisos.deleteDialog.title")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação é irreversível. O aviso será permanentemente eliminado.
+              {t("avisos.deleteDialog.description")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               disabled={isDeleting}
             >
-              {isDeleting ? "A eliminar..." : "Eliminar"}
+              {isDeleting ? t("common.loading") : t("avisos.actions.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
