@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAviso, useAvisos } from "@/hooks/useAvisos";
 import { AvisoForm, AvisoFormData } from "@/components/admin/avisos/AvisoForm";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
 export default function AvisoEditar() {
+  const { t } = useTranslation("admin");
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { data: aviso, isLoading, error } = useAviso(id);
@@ -53,12 +55,12 @@ export default function AvisoEditar() {
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <AlertTriangle className="h-12 w-12 text-destructive" />
-        <h2 className="mt-4 text-xl font-semibold">Aviso não encontrado</h2>
+        <h2 className="mt-4 text-xl font-semibold">{t("avisos.list.empty")}</h2>
         <p className="mt-2 text-muted-foreground">
-          O aviso que procura não existe ou foi eliminado.
+          {t("avisos.list.emptyDescription")}
         </p>
         <Button asChild className="mt-6">
-          <Link to="/admin/avisos">Voltar à lista</Link>
+          <Link to="/admin/avisos">{t("common.back")}</Link>
         </Button>
       </div>
     );
@@ -68,9 +70,11 @@ export default function AvisoEditar() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="font-serif text-2xl font-semibold text-foreground">Editar Aviso</h1>
+        <h1 className="font-serif text-2xl font-semibold text-foreground">
+          {t("avisos.edit")}
+        </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Modificar o aviso "{aviso.titulo}"
+          {aviso.titulo}
         </p>
       </div>
 

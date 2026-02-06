@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { format } from "date-fns";
-import { pt } from "date-fns/locale";
+import { pt, enUS } from "date-fns/locale";
+import { useTranslation } from "react-i18next";
 import {
   Plus,
   Search,
@@ -53,21 +54,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AudioPlayer } from "@/components/admin/homilias/AudioPlayer";
 import { useHomilias, Homilia } from "@/hooks/useHomilias";
 
-const TEMPOS_LITURGICOS = [
-  { value: "todos", label: "Todos os tempos" },
-  { value: "advento", label: "Advento" },
-  { value: "natal", label: "Natal" },
-  { value: "quaresma", label: "Quaresma" },
-  { value: "pascoa", label: "Páscoa" },
-  { value: "tempo_comum", label: "Tempo Comum" },
-];
-
-function getTempoLabel(value: string | null): string {
-  if (!value) return "-";
-  return TEMPOS_LITURGICOS.find((t) => t.value === value)?.label || value;
-}
+const TEMPOS_LITURGICOS_KEYS = ["advento", "natal", "quaresma", "pascoa", "tempo_comum"] as const;
 
 export default function HomiliasLista() {
+  const { t, i18n } = useTranslation("admin");
+  const dateLocale = i18n.language === "pt-PT" ? pt : enUS;
+
   const [search, setSearch] = useState("");
   const [tempoFilter, setTempoFilter] = useState("todos");
   const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -95,22 +87,27 @@ export default function HomiliasLista() {
     });
   };
 
+  const getTempoLabel = (value: string | null): string => {
+    if (!value) return "-";
+    return t(`homilias.seasons.${value}`, value);
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-serif text-2xl font-semibold text-foreground">
-            Homilias
+            {t("homilias.title")}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Gerir as homilias da paróquia
+            {t("homilias.subtitle")}
           </p>
         </div>
         <Button asChild>
           <Link to="/admin/homilias/nova">
             <Plus className="mr-2 h-4 w-4" />
-            Nova Homilia
+            {t("homilias.new")}
           </Link>
         </Button>
       </div>
@@ -120,7 +117,7 @@ export default function HomiliasLista() {
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Pesquisar por título ou evangelho..."
+            placeholder={t("homilias.list.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9"
@@ -132,9 +129,10 @@ export default function HomiliasLista() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {TEMPOS_LITURGICOS.map((tempo) => (
-              <SelectItem key={tempo.value} value={tempo.value}>
-                {tempo.label}
+            <SelectItem value="todos">{t("homilias.list.filters.allSeasons")}</SelectItem>
+            {TEMPOS_LITURGICOS_KEYS.map((tempo) => (
+              <SelectItem key={tempo} value={tempo}>
+                {t(`homilias.seasons.${tempo}`)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -146,16 +144,16 @@ export default function HomiliasLista() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[120px]">Data</TableHead>
-              <TableHead>Título</TableHead>
-              <TableHead className="hidden md:table-cell">Evangelho</TableHead>
+              <TableHead className="w-[120px]">{t("homilias.table.date")}</TableHead>
+              <TableHead>{t("homilias.table.title")}</TableHead>
+              <TableHead className="hidden md:table-cell">{t("homilias.table.gospel")}</TableHead>
               <TableHead className="hidden lg:table-cell">
-                Tempo Litúrgico
+                {t("homilias.table.season")}
               </TableHead>
               <TableHead className="hidden sm:table-cell w-[100px]">
-                Estatísticas
+                {t("homilias.table.stats")}
               </TableHead>
-              <TableHead className="w-[100px]">Estado</TableHead>
+              <TableHead className="w-[100px]">{t("homilias.table.status")}</TableHead>
               <TableHead className="w-[60px]"></TableHead>
             </TableRow>
           </TableHeader>
@@ -192,11 +190,11 @@ export default function HomiliasLista() {
                 <TableCell colSpan={7} className="h-32 text-center">
                   <div className="flex flex-col items-center gap-2 text-muted-foreground">
                     <Headphones className="h-8 w-8" />
-                    <p>Nenhuma homilia encontrada</p>
+                    <p>{t("homilias.list.empty")}</p>
                     <Button asChild variant="outline" size="sm">
                       <Link to="/admin/homilias/nova">
                         <Plus className="mr-2 h-4 w-4" />
-                        Criar primeira homilia
+                        {t("homilias.createFirst")}
                       </Link>
                     </Button>
                   </div>
@@ -207,7 +205,7 @@ export default function HomiliasLista() {
                 <>
                   <TableRow key={homilia.id}>
                     <TableCell className="font-medium">
-                      {format(new Date(homilia.data), "dd/MM/yyyy")}
+                      {format(new Date(homilia.data), "dd/MM/yyyy", { locale: dateLocale })}
                     </TableCell>
                     <TableCell>
                       <div className="flex flex-col gap-1">
@@ -226,8 +224,8 @@ export default function HomiliasLista() {
                             }
                           >
                             {expandedPlayer === homilia.id
-                              ? "Ocultar player"
-                              : "▶ Ouvir"}
+                              ? t("homilias.actions.hidePlayer")
+                              : `▶ ${t("homilias.actions.play")}`}
                           </Button>
                         )}
                       </div>
@@ -261,7 +259,7 @@ export default function HomiliasLista() {
                             : ""
                         }
                       >
-                        {homilia.publicado ? "Publicado" : "Rascunho"}
+                        {homilia.publicado ? t("homilias.status.published") : t("homilias.status.draft")}
                       </Badge>
                     </TableCell>
                     <TableCell>
@@ -275,7 +273,7 @@ export default function HomiliasLista() {
                           <DropdownMenuItem asChild>
                             <Link to={`/admin/homilias/${homilia.id}`}>
                               <Pencil className="mr-2 h-4 w-4" />
-                              Editar
+                              {t("common.edit")}
                             </Link>
                           </DropdownMenuItem>
                           <DropdownMenuItem
@@ -284,12 +282,12 @@ export default function HomiliasLista() {
                             {homilia.publicado ? (
                               <>
                                 <EyeOff className="mr-2 h-4 w-4" />
-                                Despublicar
+                                {t("homilias.actions.unpublish")}
                               </>
                             ) : (
                               <>
                                 <Eye className="mr-2 h-4 w-4" />
-                                Publicar
+                                {t("homilias.actions.publish")}
                               </>
                             )}
                           </DropdownMenuItem>
@@ -299,7 +297,7 @@ export default function HomiliasLista() {
                             onClick={() => setDeleteId(homilia.id)}
                           >
                             <Trash2 className="mr-2 h-4 w-4" />
-                            Eliminar
+                            {t("homilias.actions.delete")}
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -328,20 +326,19 @@ export default function HomiliasLista() {
       <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Eliminar homilia?</AlertDialogTitle>
+            <AlertDialogTitle>{t("homilias.deleteDialog.title")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação é irreversível. O ficheiro de áudio também será
-              eliminado permanentemente.
+              {t("homilias.deleteDialog.description")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               disabled={isDeleting}
             >
-              {isDeleting ? "A eliminar..." : "Eliminar"}
+              {isDeleting ? t("common.loading") : t("homilias.actions.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
