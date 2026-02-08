@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { supportedLanguages, languageNames, type SupportedLanguage } from "./index";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface LanguageSwitcherProps {
   variant?: "icon" | "full";
@@ -16,12 +17,19 @@ interface LanguageSwitcherProps {
 
 export function LanguageSwitcher({ variant = "icon", className }: LanguageSwitcherProps) {
   const { i18n, t } = useTranslation();
+  const { user, updatePreferredLanguage } = useAuth();
 
   const currentLanguage = (i18n.language as SupportedLanguage) || "pt-PT";
 
-  const changeLanguage = (lng: SupportedLanguage) => {
+  const changeLanguage = async (lng: SupportedLanguage) => {
+    // Always update i18n and localStorage immediately for instant feedback
     i18n.changeLanguage(lng);
     localStorage.setItem("preferred-language", lng);
+
+    // If user is authenticated, persist to database
+    if (user) {
+      await updatePreferredLanguage(lng);
+    }
   };
 
   return (
