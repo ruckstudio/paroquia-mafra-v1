@@ -2,13 +2,15 @@ import { createContext, useContext, useEffect, useState, ReactNode } from "react
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
+import i18n from "@/i18n";
+import type { SupportedLanguage } from "@/i18n";
 
 type AppRole = Database["public"]["Enums"]["app_role"];
 
 interface AuthContextType {
   user: User | null;
   session: Session | null;
-  profile: { id: string; nome: string; avatar_url: string | null } | null;
+  profile: { id: string; nome: string; avatar_url: string | null; preferred_language: SupportedLanguage | null } | null;
   roles: AppRole[];
   isLoading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
@@ -16,6 +18,7 @@ interface AuthContextType {
   resetPassword: (email: string) => Promise<{ error: Error | null }>;
   hasRole: (role: AppRole) => boolean;
   isAdmin: boolean;
+  updatePreferredLanguage: (language: SupportedLanguage) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -33,12 +36,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Fetch profile
       const { data: profileData } = await supabase
         .from("profiles")
-        .select("id, nome, avatar_url")
+        .select("id, nome, avatar_url, preferred_language")
         .eq("id", userId)
         .single();
 
       if (profileData) {
-        setProfile(profileData);
+        setProfile({
+          id: profileData.id,
+          nome: profileData.nome,
+          avatar_url: profileData.avatar_url,
+          preferred_language: profileData.preferred_language as SupportedLanguage | null,
+        });
+        
+        // Apply user's preferred language if set
+        if (profileData.preferred_language) {
+          i18n.changeLanguage(profileData.preferred_language);
+          localStorage.setItem("preferred-language", profileData.preferred_language);
+        }
       }
 
       // Fetch roles
@@ -120,6 +134,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const isAdmin = hasRole("admin") || hasRole("super_admin");
 
+  const updatePreferredLanguage = async (language: SupportedLanguage) => {
+    if (!user) return;
+
+    try {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ preferred_language: language })
+        .eq("id", user.id);
+
+      if (error) throw error;
+
+      // Update local state
+      if (profile) {
+        setProfile({ ...profile, preferred_language: language });
+      }
+
+      // Update i18n and localStorage
+      i18n.changeLanguage(language);
+      localStorage.setItem("preferred-language", language);
+    } catch (error) {
+      console.error("Error updating preferred language:", error);
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -133,6 +171,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         resetPassword,
         hasRole,
         isAdmin,
+        updatePreferredLanguage,
       }}
     >
       {children}
