@@ -21,10 +21,25 @@ const Galeria = lazy(() => import("./pages/paroquia/Galeria"));
 
 // Lazy load - Liturgia pages
 const Horarios = lazy(() => import("./pages/liturgia/Horarios"));
+const LiturgiaDiaria = lazy(() => import("./pages/liturgia/LiturgiaDiaria"));
+const Procissoes = lazy(() => import("./pages/liturgia/Procissoes"));
 
 // Lazy load - Sacramentos pages
 const PedidoBatismo = lazy(() => import("./pages/sacramentos/PedidoBatismo"));
 const PedidoCasamento = lazy(() => import("./pages/sacramentos/PedidoCasamento"));
+const OutrosSacramentos = lazy(() => import("./pages/sacramentos/OutrosSacramentos"));
+
+// Lazy load - Public pages (placeholder/coming soon)
+const Irmandade = lazy(() => import("./pages/paroquia/Irmandade"));
+const Homilias = lazy(() => import("./pages/Homilias"));
+const Catequese = lazy(() => import("./pages/Catequese"));
+const Eventos = lazy(() => import("./pages/comunidade/Eventos"));
+const Grupos = lazy(() => import("./pages/comunidade/Grupos"));
+const CentroSocial = lazy(() => import("./pages/comunidade/CentroSocial"));
+const GaleriaComunidade = lazy(() => import("./pages/comunidade/GaleriaComunidade"));
+const Contacto = lazy(() => import("./pages/Contacto"));
+const AvisosPage = lazy(() => import("./pages/Avisos"));
+const Privacidade = lazy(() => import("./pages/Privacidade"));
 
 // Lazy load - Admin pages
 const AdminLogin = lazy(() => import("./pages/admin/Login"));
@@ -72,13 +87,28 @@ const App = () => (
             <Route path="/paroquia/templos" element={<Layout><LazyPage><Templos /></LazyPage></Layout>} />
             <Route path="/paroquia/paroco" element={<Layout><LazyPage><Paroco /></LazyPage></Layout>} />
             <Route path="/paroquia/galeria" element={<Layout><LazyPage><Galeria /></LazyPage></Layout>} />
+            <Route path="/paroquia/irmandade" element={<Layout><LazyPage><Irmandade /></LazyPage></Layout>} />
             
             {/* Liturgia - Lazy loaded */}
             <Route path="/liturgia/horarios" element={<Layout><LazyPage><Horarios /></LazyPage></Layout>} />
+            <Route path="/liturgia/diaria" element={<Layout><LazyPage><LiturgiaDiaria /></LazyPage></Layout>} />
+            <Route path="/liturgia/procissoes" element={<Layout><LazyPage><Procissoes /></LazyPage></Layout>} />
 
             {/* Sacramentos - Lazy loaded */}
             <Route path="/sacramentos/batismo" element={<Layout><LazyPage><PedidoBatismo /></LazyPage></Layout>} />
             <Route path="/sacramentos/casamento" element={<Layout><LazyPage><PedidoCasamento /></LazyPage></Layout>} />
+            <Route path="/sacramentos/outros" element={<Layout><LazyPage><OutrosSacramentos /></LazyPage></Layout>} />
+
+            {/* Public pages */}
+            <Route path="/homilias" element={<Layout><LazyPage><Homilias /></LazyPage></Layout>} />
+            <Route path="/catequese" element={<Layout><LazyPage><Catequese /></LazyPage></Layout>} />
+            <Route path="/comunidade/eventos" element={<Layout><LazyPage><Eventos /></LazyPage></Layout>} />
+            <Route path="/comunidade/grupos" element={<Layout><LazyPage><Grupos /></LazyPage></Layout>} />
+            <Route path="/comunidade/centro-social" element={<Layout><LazyPage><CentroSocial /></LazyPage></Layout>} />
+            <Route path="/comunidade/galeria" element={<Layout><LazyPage><GaleriaComunidade /></LazyPage></Layout>} />
+            <Route path="/contacto" element={<Layout><LazyPage><Contacto /></LazyPage></Layout>} />
+            <Route path="/avisos" element={<Layout><LazyPage><AvisosPage /></LazyPage></Layout>} />
+            <Route path="/privacidade" element={<Layout><LazyPage><Privacidade /></LazyPage></Layout>} />
 
             {/* Admin Login - Lazy loaded */}
             <Route path="/admin/login" element={<LazyPage><AdminLogin /></LazyPage>} />
