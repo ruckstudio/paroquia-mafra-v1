@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { LiturgicalColorDemo } from "@/components/LiturgicalColorDemo";
 import {
   Mic,
   FileText,
@@ -352,6 +353,9 @@ export default function Dashboard() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Liturgical Color Calendar */}
+      <LiturgicalColorDemo />
 
       {/* Placeholder for future analytics */}
       <Card className="border-dashed">
