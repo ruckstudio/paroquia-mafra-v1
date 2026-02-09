@@ -32,6 +32,8 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { Homilia } from "@/hooks/useHomilias";
+import { useLiturgicalColor } from "@/hooks/useLiturgicalColor";
+import { calculateLiturgicalColorPure } from "@/lib/liturgical/calculator";
 
 const TEMPOS_LITURGICOS_KEYS = ["advento", "natal", "quaresma", "pascoa", "tempo_comum"] as const;
 
@@ -60,23 +62,18 @@ function getDefaultDate(): Date {
   return dayOfWeek === 0 ? today : nextSunday(today);
 }
 
-function detectTempoLiturgico(date: Date): string {
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
-
-  if ((month === 11 && day >= 27) || (month === 12 && day <= 24)) {
-    return "advento";
-  }
-  if ((month === 12 && day >= 25) || (month === 1 && day <= 12)) {
-    return "natal";
-  }
-  if (month === 2 && day >= 14) return "quaresma";
-  if (month === 3 && day <= 31) return "quaresma";
-  if (month === 4 || (month === 5 && day <= 31)) {
-    return "pascoa";
-  }
-
-  return "tempo_comum";
+/**
+ * Mapeia o season do useLiturgicalColor para as chaves usadas no formulário
+ */
+function mapSeasonToKey(season: string): string {
+  const seasonLower = season.toLowerCase();
+  
+  if (seasonLower.includes('advento')) return 'advento';
+  if (seasonLower.includes('natal') || seasonLower.includes('epifania') || seasonLower.includes('sagrada família')) return 'natal';
+  if (seasonLower.includes('quaresma') || seasonLower.includes('laetare')) return 'quaresma';
+  if (seasonLower.includes('pascal') || seasonLower.includes('páscoa') || seasonLower.includes('pentecostes') || seasonLower.includes('ascensão') || seasonLower.includes('trindade')) return 'pascoa';
+  
+  return 'tempo_comum';
 }
 
 export function HomiliaForm({
@@ -88,23 +85,28 @@ export function HomiliaForm({
   const { t, i18n } = useTranslation("admin");
   const dateLocale = i18n.language === "pt-PT" ? pt : enUS;
 
+  // Detect initial liturgical season
+  const defaultDate = defaultValues?.data
+    ? new Date(defaultValues.data)
+    : getDefaultDate();
+  
+  // Use hook para o valor inicial
+  const { season: initialSeason } = useLiturgicalColor(defaultDate);
+  const initialTempo = mapSeasonToKey(initialSeason);
+
   const generateTitle = (date: Date, tempoLiturgico: string): string => {
     const tempoLabel = t(`homilias.seasons.${tempoLiturgico}`, tempoLiturgico);
     const formattedDate = format(date, "d 'de' MMMM", { locale: dateLocale });
     return `Homilia - ${tempoLabel} - ${formattedDate}`;
   };
 
-  const defaultDate = defaultValues?.data
-    ? new Date(defaultValues.data)
-    : getDefaultDate();
-
   const form = useForm<HomiliaFormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       data: defaultDate,
       evangelho_referencia: defaultValues?.evangelho_referencia || "",
-      titulo: defaultValues?.titulo || generateTitle(defaultDate, detectTempoLiturgico(defaultDate)),
-      tempo_liturgico: defaultValues?.tempo_liturgico || detectTempoLiturgico(defaultDate),
+      titulo: defaultValues?.titulo || generateTitle(defaultDate, initialTempo),
+      tempo_liturgico: defaultValues?.tempo_liturgico || initialTempo,
       evangelho_texto: defaultValues?.evangelho_texto || "",
       tags: defaultValues?.tags?.join(", ") || "",
       transcricao: defaultValues?.transcricao || "",
@@ -113,7 +115,9 @@ export function HomiliaForm({
 
   const handleDateChange = (date: Date | undefined) => {
     if (!date) return;
-    const tempo = detectTempoLiturgico(date);
+    // Use função pura (não hook) para callbacks
+    const { season } = calculateLiturgicalColorPure(date);
+    const tempo = mapSeasonToKey(season);
     form.setValue("tempo_liturgico", tempo);
     const currentTitle = form.getValues("titulo");
     if (currentTitle.startsWith("Homilia -")) {

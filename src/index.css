@@ -40,12 +40,14 @@
     --brand-gold-light: 43 70% 68%;
     --brand-gold-dark: 43 55% 42%;
     
-    /* Liturgical Colors */
-    --liturgy-green: 142 40% 35%;
-    --liturgy-purple: 280 35% 40%;
-    --liturgy-red: 0 65% 45%;
-    --liturgy-white: 0 0% 98%;
-    --liturgy-rose: 350 45% 65%;
+    /* Liturgical Colors - 6 cores litúrgicas tradicionais */
+    --liturgy-green: 142 40% 35%;      /* Verde - Tempo Comum */
+    --liturgy-purple: 280 35% 40%;     /* Roxo - Advento/Quaresma */
+    --liturgy-red: 0 65% 45%;          /* Vermelho - Mártires/Pentecostes */
+    --liturgy-white: 0 0% 98%;         /* Branco - Páscoa/Natal */
+    --liturgy-rose: 350 45% 65%;       /* Rosa - Gaudete/Laetare */
+    --liturgy-blue: 214 70% 55%;       /* Azul Mariano - Festas de N. Senhora */
+    --liturgy-gold: 43 74% 49%;        /* Dourado - Maiores Solenidades */
     
     /* Liturgical Accent - dynamically set based on liturgical season */
     --liturgical-accent: var(--liturgy-green);
@@ -244,6 +246,14 @@
   
   .liturgy-rose {
     @apply bg-liturgy-rose/15 text-liturgy-rose;
+  }
+  
+  .liturgy-blue {
+    @apply bg-liturgy-blue/15 text-liturgy-blue;
+  }
+  
+  .liturgy-gold {
+    @apply bg-brand/15 text-brand-dark;
   }
 }
 
