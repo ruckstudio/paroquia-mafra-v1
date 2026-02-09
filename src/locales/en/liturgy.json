@@ -14,8 +14,10 @@
       "saturday": "Saturday",
       "weekdays": "Weekdays",
       "confessions": "Confessions",
-      "adoration": "Adoration"
+      "adoration": "Adoration",
+      "special": "Special Celebrations"
     },
+    "noSchedules": "No schedules available at the moment.",
     "table": {
       "time": "Time",
       "location": "Location",

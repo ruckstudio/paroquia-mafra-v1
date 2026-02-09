@@ -14,8 +14,10 @@
       "saturday": "Sábado",
       "weekdays": "Dias de Semana",
       "confessions": "Confissões",
-      "adoration": "Adoração"
+      "adoration": "Adoração",
+      "special": "Celebrações Especiais"
     },
+    "noSchedules": "Nenhum horário disponível de momento.",
     "table": {
       "time": "Horário",
       "location": "Local",
