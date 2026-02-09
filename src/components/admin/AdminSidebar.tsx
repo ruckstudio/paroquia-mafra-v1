@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Church,
+  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -37,6 +38,7 @@ const navItems = [
 ];
 
 const settingsItems = [
+  { to: "/admin/utilizadores", icon: Users, label: "Utilizadores" },
   { to: "/admin/configuracoes", icon: Settings, label: "Definições" },
 ];
 
