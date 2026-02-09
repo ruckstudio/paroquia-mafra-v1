@@ -34,6 +34,7 @@ import {
 } from "@/components/home/HomeSkeletons";
 import { LiturgicalBadge } from "@/components/LiturgicalBadge";
 import { useLiturgicalColor } from "@/hooks/useLiturgicalColor";
+import { LiturgicalColorDemo } from "@/components/LiturgicalColorDemo";
 
 // Static mock data for liturgia do dia (would come from external API in future)
 const mockLiturgiaHoje = {
@@ -235,6 +236,20 @@ const Index = () => {
                 </div>
               </CardContent>
             </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Demo Cores Litúrgicas */}
+      <section className="heritage-section bg-secondary/20">
+        <div className="heritage-container">
+          <motion.div
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+          >
+            <LiturgicalColorDemo />
           </motion.div>
         </div>
       </section>
