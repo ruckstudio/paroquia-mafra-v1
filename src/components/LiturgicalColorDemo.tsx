@@ -3,7 +3,8 @@
  * Paróquia de Santo André - Mafra, Portugal
  */
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
+import { calculateEasterDate } from '@/lib/liturgical/easter';
 import { format } from 'date-fns';
 import { pt } from 'date-fns/locale';
 import { CalendarIcon } from 'lucide-react';
@@ -128,14 +129,7 @@ export function LiturgicalColorDemo() {
         <div>
           <p className="text-xs text-muted-foreground mb-3 uppercase tracking-wider font-medium">Datas importantes</p>
           <div className="flex flex-wrap gap-2">
-            {[
-              { label: 'Natal', date: new Date(selectedDate.getFullYear(), 11, 25) },
-              { label: 'Páscoa 2025', date: new Date(2025, 3, 20) },
-              { label: '4ª Cinzas 2025', date: new Date(2025, 2, 5) },
-              { label: 'Fátima (13 Mai)', date: new Date(selectedDate.getFullYear(), 4, 13) },
-              { label: 'Sto. André (30 Nov)', date: new Date(selectedDate.getFullYear(), 10, 30) },
-              { label: 'Pentecostes 2025', date: new Date(2025, 5, 8) },
-            ].map(({ label, date }) => (
+            {quickDates.map(({ label, date }) => (
               <Button
                 key={label}
                 variant="outline"
