@@ -59,6 +59,11 @@ const AvisosLista = lazy(() => import("./pages/admin/avisos/AvisosLista"));
 const AvisoNovo = lazy(() => import("./pages/admin/avisos/AvisoNovo"));
 const AvisoEditar = lazy(() => import("./pages/admin/avisos/AvisoEditar"));
 
+// Lazy load - Admin Eventos
+const EventosLista = lazy(() => import("./pages/admin/eventos/EventosLista"));
+const EventoNovo = lazy(() => import("./pages/admin/eventos/EventoNovo"));
+const EventoEditar = lazy(() => import("./pages/admin/eventos/EventoEditar"));
+
 const queryClient = new QueryClient();
 
 // Wrapper for public pages with Suspense
@@ -134,8 +139,10 @@ const App = () => (
               <Route path="avisos" element={<LazyAdminPage><AvisosLista /></LazyAdminPage>} />
               <Route path="avisos/novo" element={<LazyAdminPage><AvisoNovo /></LazyAdminPage>} />
               <Route path="avisos/:id" element={<LazyAdminPage><AvisoEditar /></LazyAdminPage>} />
-              {/* Placeholder routes */}
-              <Route path="eventos" element={<PlaceholderPage title="Eventos" />} />
+              {/* Eventos */}
+              <Route path="eventos" element={<LazyAdminPage><EventosLista /></LazyAdminPage>} />
+              <Route path="eventos/novo" element={<LazyAdminPage><EventoNovo /></LazyAdminPage>} />
+              <Route path="eventos/:id" element={<LazyAdminPage><EventoEditar /></LazyAdminPage>} />
               <Route path="horarios" element={<PlaceholderPage title="Horários de Missas" />} />
               <Route path="configuracoes" element={<PlaceholderPage title="Definições" />} />
               <Route path="perfil" element={<PlaceholderPage title="Perfil" />} />
