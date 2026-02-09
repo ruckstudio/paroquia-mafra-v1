@@ -91,6 +91,8 @@ export default {
         red: "hsl(var(--liturgy-red))",
         white: "hsl(var(--liturgy-white))",
         rose: "hsl(var(--liturgy-rose))",
+        blue: "hsl(var(--liturgy-blue))",
+        gold: "hsl(var(--liturgy-gold))",
       },
       header: {
         DEFAULT: "hsl(var(--header-bg))",

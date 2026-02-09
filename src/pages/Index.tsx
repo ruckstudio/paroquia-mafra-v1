@@ -32,13 +32,13 @@ import {
   EventosSkeleton,
   HomiliaSkeleton,
 } from "@/components/home/HomeSkeletons";
+import { LiturgicalBadge } from "@/components/LiturgicalBadge";
+import { useLiturgicalColor } from "@/hooks/useLiturgicalColor";
 
 // Static mock data for liturgia do dia (would come from external API in future)
 const mockLiturgiaHoje = {
   data: new Date().toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" }),
-  tempoLiturgico: "Tempo Comum",
   semana: "3ª Semana",
-  corLiturgica: "verde",
   santo: "São Timóteo e São Tito",
   primeiraLeitura: "2 Tim 1, 1-8",
   salmo: "Salmo 95",
@@ -198,9 +198,7 @@ const Index = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge className="liturgy-green">
-                      {mockLiturgiaHoje.tempoLiturgico}
-                    </Badge>
+                    <LiturgicalBadge size="sm" />
                     <Badge variant="outline">{mockLiturgiaHoje.semana}</Badge>
                   </div>
                 </div>
