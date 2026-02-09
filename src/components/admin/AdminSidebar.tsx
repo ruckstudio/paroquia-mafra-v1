@@ -104,13 +104,14 @@ export function AdminSidebar({ collapsed, onToggle }: AdminSidebarProps) {
       <div className="flex h-16 items-center justify-between border-b border-sidebar-border px-4">
         {!collapsed && (
           <div className="flex items-center gap-2">
-            <Church className="h-6 w-6 text-accent" />
+            {/* Brand icon - decorative, uses brand gold */}
+            <Church className="h-6 w-6 text-brand" />
             <span className="font-serif text-lg font-semibold text-sidebar-foreground">
               Admin
             </span>
           </div>
         )}
-        {collapsed && <Church className="mx-auto h-6 w-6 text-accent" />}
+        {collapsed && <Church className="mx-auto h-6 w-6 text-brand" />}
         <Button
           variant="ghost"
           size="icon"

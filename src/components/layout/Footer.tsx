@@ -53,7 +53,8 @@ export function Footer() {
           {/* Brand & Contact */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-3 mb-6">
-              <div className="flex items-center justify-center w-12 h-12 rounded-full bg-accent text-accent-foreground">
+              {/* Brand logo - decorative, uses brand gold */}
+              <div className="flex items-center justify-center w-12 h-12 rounded-full bg-brand text-accent-foreground">
                 <Church className="w-6 h-6" />
               </div>
               <div className="flex flex-col">

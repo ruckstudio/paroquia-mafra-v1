@@ -68,27 +68,38 @@ export default {
             warm: "hsl(var(--heritage-marble-warm))",
             cool: "hsl(var(--heritage-marble-cool))",
           },
-          gold: {
-            DEFAULT: "hsl(var(--heritage-gold))",
-            light: "hsl(var(--heritage-gold-light))",
-            dark: "hsl(var(--heritage-gold-dark))",
-          },
+        gold: {
+          DEFAULT: "hsl(var(--heritage-gold))",
+          light: "hsl(var(--heritage-gold-light))",
+          dark: "hsl(var(--heritage-gold-dark))",
         },
-        liturgy: {
-          green: "hsl(var(--liturgy-green))",
-          purple: "hsl(var(--liturgy-purple))",
-          red: "hsl(var(--liturgy-red))",
-          white: "hsl(var(--liturgy-white))",
-          rose: "hsl(var(--liturgy-rose))",
-        },
-        header: {
-          DEFAULT: "hsl(var(--header-bg))",
-          border: "hsl(var(--header-border))",
-        },
-        footer: {
-          DEFAULT: "hsl(var(--footer-bg))",
-          foreground: "hsl(var(--footer-foreground))",
-        },
+      },
+      // Brand colors - preserved gold for secondary/decorative use
+      brand: {
+        DEFAULT: "hsl(var(--brand-gold))",
+        light: "hsl(var(--brand-gold-light))",
+        dark: "hsl(var(--brand-gold-dark))",
+      },
+      // Liturgical accent - dynamic based on liturgical season
+      liturgical: {
+        DEFAULT: "hsl(var(--liturgical-accent))",
+        foreground: "hsl(var(--liturgical-accent-foreground))",
+      },
+      liturgy: {
+        green: "hsl(var(--liturgy-green))",
+        purple: "hsl(var(--liturgy-purple))",
+        red: "hsl(var(--liturgy-red))",
+        white: "hsl(var(--liturgy-white))",
+        rose: "hsl(var(--liturgy-rose))",
+      },
+      header: {
+        DEFAULT: "hsl(var(--header-bg))",
+        border: "hsl(var(--header-border))",
+      },
+      footer: {
+        DEFAULT: "hsl(var(--footer-bg))",
+        foreground: "hsl(var(--footer-foreground))",
+      },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -150,6 +161,7 @@ export default {
         heritage: "0 4px 20px -4px hsl(var(--heritage-stone) / 0.1)",
         "heritage-lg": "0 8px 30px -8px hsl(var(--heritage-stone) / 0.15)",
         gold: "0 4px 20px -4px hsl(var(--heritage-gold) / 0.3)",
+        brand: "0 4px 20px -4px hsl(var(--brand-gold) / 0.3)",
       },
     },
   },

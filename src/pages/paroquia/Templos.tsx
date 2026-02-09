@@ -204,7 +204,7 @@ const Templos = () => {
                           {t("temples.buttons.viewOnMap")}
                         </a>
                       </Button>
-                      <Button asChild size="sm" className="flex-1 bg-accent hover:bg-heritage-gold-dark">
+                      <Button asChild size="sm" className="flex-1 bg-accent hover:bg-brand-dark">
                         <Link to="/liturgia/horarios">
                           <Calendar className="w-4 h-4 mr-2" />
                           {t("temples.buttons.allSchedules")}
