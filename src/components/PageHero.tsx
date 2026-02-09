@@ -83,18 +83,18 @@ const PageHero = ({ icon: Icon, title, description, badge, backgroundImage }: Pa
               </motion.div>
             )}
 
-            {/* Icon with decorative lines */}
+            {/* Decorative lines - uses brand gold */}
             <motion.div 
               className="flex items-center justify-center gap-4 mb-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
             >
-              <div className="h-px w-16 md:w-24 bg-gradient-to-r from-transparent to-accent/60" />
+              <div className="h-px w-16 md:w-24 bg-gradient-to-r from-transparent to-brand/60" />
               <div className="w-14 h-14 rounded-full bg-accent/20 backdrop-blur-sm flex items-center justify-center border border-accent/30">
                 <Icon className="w-7 h-7 text-accent" />
               </div>
-              <div className="h-px w-16 md:w-24 bg-gradient-to-l from-transparent to-accent/60" />
+              <div className="h-px w-16 md:w-24 bg-gradient-to-l from-transparent to-brand/60" />
             </motion.div>
 
             {/* Title */}

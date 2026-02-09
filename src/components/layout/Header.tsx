@@ -157,7 +157,7 @@ export function Header() {
           {/* CTA Button + Language Switcher */}
           <div className="hidden md:flex items-center gap-2">
             <LanguageSwitcher variant="icon" />
-            <Button asChild variant="default" className="bg-accent text-accent-foreground hover:bg-heritage-gold-dark shadow-gold hover:scale-[1.02] transition-all duration-200">
+            <Button asChild variant="default" className="bg-accent text-accent-foreground hover:bg-brand-dark shadow-gold hover:scale-[1.02] transition-all duration-200">
               <Link to="/liturgia/horarios">
                 <Cross className="w-4 h-4 mr-2" />
                 {t("navigation.massSchedules")}
@@ -248,7 +248,7 @@ export function Header() {
               </div>
               
               <div className="pt-4">
-                <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-heritage-gold-dark">
+                <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-brand-dark">
                   <Link to="/liturgia/horarios" onClick={() => setMobileMenuOpen(false)}>
                     <Cross className="w-4 h-4 mr-2" />
                     {t("navigation.massSchedules")}

@@ -123,17 +123,17 @@ const Index = () => {
               </span>
             </motion.div>
 
-            {/* Ornament */}
+            {/* Ornament - decorative, uses brand gold */}
             <div className="flex items-center justify-center gap-4 mb-8">
-              <div className="h-px w-20 bg-gradient-to-r from-transparent to-accent" />
-              <Church className="w-10 h-10 text-accent drop-shadow-lg" />
-              <div className="h-px w-20 bg-gradient-to-l from-transparent to-accent" />
+              <div className="h-px w-20 bg-gradient-to-r from-transparent to-brand" />
+              <Church className="w-10 h-10 text-brand drop-shadow-lg" />
+              <div className="h-px w-20 bg-gradient-to-l from-transparent to-brand" />
             </div>
 
             <h1 className="font-serif text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-6 drop-shadow-lg tracking-tight">
               Paróquia de Santo André
             </h1>
-            <p className="text-2xl md:text-3xl text-accent font-serif mb-3 drop-shadow-md">
+            <p className="text-2xl md:text-3xl text-brand font-serif mb-3 drop-shadow-md">
               Mafra
             </p>
             <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto mb-10 drop-shadow-sm">
@@ -146,7 +146,7 @@ const Index = () => {
               transition={{ duration: 0.6, delay: 0.5 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-heritage-gold-light shadow-gold hover:scale-[1.02] transition-all duration-200 text-base px-8">
+              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-brand-light shadow-gold hover:scale-[1.02] transition-all duration-200 text-base px-8">
                 <Link to="/liturgia/horarios">
                   <Clock className="w-5 h-5 mr-2" />
                   Horários de Missas
