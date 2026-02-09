@@ -41,6 +41,23 @@ export function LiturgicalColorDemo() {
 
   const displayColor = canUseGold ? liturgicalColors.dourado : liturgicalColors[color];
 
+  const quickDates = useMemo(() => {
+    const year = selectedDate.getFullYear();
+    const easter = calculateEasterDate(year);
+    const ashWednesday = new Date(easter);
+    ashWednesday.setDate(easter.getDate() - 46);
+    const pentecost = new Date(easter);
+    pentecost.setDate(easter.getDate() + 49);
+    return [
+      { label: 'Natal', date: new Date(year, 11, 25) },
+      { label: `Páscoa ${year}`, date: easter },
+      { label: `4ª Cinzas ${year}`, date: ashWednesday },
+      { label: 'Fátima (13 Mai)', date: new Date(year, 4, 13) },
+      { label: 'Sto. André (30 Nov)', date: new Date(year, 10, 30) },
+      { label: `Pentecostes ${year}`, date: pentecost },
+    ];
+  }, [selectedDate]);
+
   return (
     <Card className="border-accent/20 shadow-heritage overflow-hidden">
       <CardHeader className="bg-secondary/50 border-b border-border">
