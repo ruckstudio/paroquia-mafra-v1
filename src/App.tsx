@@ -69,6 +69,7 @@ const HorariosLista = lazy(() => import("./pages/admin/horarios/HorariosLista"))
 
 // Lazy load - Admin Utilizadores
 const UtilizadoresLista = lazy(() => import("./pages/admin/utilizadores/UtilizadoresLista"));
+const AdminPerfil = lazy(() => import("./pages/admin/Perfil"));
 const HorarioNovo = lazy(() => import("./pages/admin/horarios/HorarioNovo"));
 const HorarioEditar = lazy(() => import("./pages/admin/horarios/HorarioEditar"));
 
@@ -158,7 +159,7 @@ const App = () => (
               {/* Utilizadores */}
               <Route path="utilizadores" element={<LazyAdminPage><UtilizadoresLista /></LazyAdminPage>} />
               <Route path="configuracoes" element={<PlaceholderPage title="Definições" />} />
-              <Route path="perfil" element={<PlaceholderPage title="Perfil" />} />
+              <Route path="perfil" element={<LazyAdminPage><AdminPerfil /></LazyAdminPage>} />
             </Route>
             
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

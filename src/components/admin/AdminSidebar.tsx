@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, Link } from "react-router-dom";
 import {
   LayoutDashboard,
   Mic,
@@ -12,6 +12,7 @@ import {
   ChevronRight,
   Church,
   Users,
+  User,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -151,11 +152,22 @@ export function AdminSidebar({ collapsed, onToggle }: AdminSidebarProps) {
       {/* Footer */}
       <div className="border-t border-sidebar-border p-3">
         {!collapsed && profile && (
-          <div className="mb-3 px-3">
+          <Link to="/admin/perfil" className="mb-3 block rounded-md px-3 py-2 hover:bg-sidebar-accent/50 transition-colors">
             <p className="truncate text-sm font-medium text-sidebar-foreground">
               {profile.nome}
             </p>
-          </div>
+            <p className="truncate text-xs text-sidebar-foreground/50">Ver perfil</p>
+          </Link>
+        )}
+        {collapsed && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Link to="/admin/perfil" className="mb-3 flex h-9 w-9 mx-auto items-center justify-center rounded-md hover:bg-sidebar-accent/50 transition-colors">
+                <User className="h-5 w-5 text-sidebar-foreground/70" />
+              </Link>
+            </TooltipTrigger>
+            <TooltipContent side="right" sideOffset={10}>Perfil</TooltipContent>
+          </Tooltip>
         )}
         
         <Tooltip>
