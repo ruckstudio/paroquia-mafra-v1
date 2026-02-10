@@ -33,8 +33,8 @@ export default function CentroSocial() {
 
           {/* Services */}
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-foreground mb-5">Serviços</h2>
-            <div className="grid sm:grid-cols-2 gap-6">
+            <h2 className="font-serif text-xl sm:text-2xl font-semibold text-foreground mb-4 sm:mb-5">Serviços</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {servicos.map((s) => {
                 const Icon = s.icon;
                 return (
@@ -55,7 +55,7 @@ export default function CentroSocial() {
           </div>
 
           {/* Schedule & Contact */}
-          <div className="grid sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             <Card className="border-accent/20 shadow-heritage">
               <CardHeader>
                 <CardTitle className="font-serif text-lg flex items-center gap-2">

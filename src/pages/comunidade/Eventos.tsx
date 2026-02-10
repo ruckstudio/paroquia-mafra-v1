@@ -90,12 +90,13 @@ export default function Eventos() {
       <section className="heritage-section">
         <div className="heritage-container space-y-6">
           {/* Category filter */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible scrollbar-none">
             {CATEGORIAS.map((cat) => (
               <Button
                 key={cat.value}
                 variant={categoria === cat.value ? "default" : "outline"}
                 size="sm"
+                className="shrink-0"
                 onClick={() => setCategoria(cat.value)}
               >
                 {cat.label}

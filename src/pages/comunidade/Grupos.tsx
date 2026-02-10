@@ -61,22 +61,22 @@ export default function Grupos() {
 
       <section className="heritage-section">
         <div className="heritage-container">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {grupos.map((grupo) => {
               const Icon = grupo.icon;
               return (
-                <Card key={grupo.nome} className="border-accent/20 shadow-heritage hover:shadow-md transition-shadow">
+                <Card key={grupo.nome} className="border-accent/20 shadow-heritage hover:shadow-md transition-all duration-300 hover:-translate-y-0.5">
                   <CardHeader className="pb-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-accent/10">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-accent/10 shrink-0">
                         <Icon className="h-5 w-5 text-accent" />
                       </div>
-                      <CardTitle className="font-serif text-lg">{grupo.nome}</CardTitle>
+                      <CardTitle className="font-serif text-base sm:text-lg leading-tight">{grupo.nome}</CardTitle>
                     </div>
                   </CardHeader>
-                  <CardContent className="space-y-2">
-                    <p className="text-sm text-muted-foreground">{grupo.descricao}</p>
-                    <div className="text-xs text-muted-foreground space-y-0.5 pt-2 border-t">
+                  <CardContent className="space-y-2 pt-0">
+                    <p className="text-sm text-muted-foreground leading-relaxed">{grupo.descricao}</p>
+                    <div className="text-xs text-muted-foreground space-y-1 pt-3 border-t border-border/60">
                       <p><span className="font-medium text-foreground">Horário:</span> {grupo.horario}</p>
                       <p><span className="font-medium text-foreground">Responsável:</span> {grupo.responsavel}</p>
                     </div>

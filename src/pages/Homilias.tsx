@@ -127,13 +127,13 @@ export default function Homilias() {
             <HomiliasSkeleton />
           ) : listHomilias.length > 0 && (
             <>
-              <h2 className="font-serif text-xl font-semibold text-foreground">
+              <h2 className="font-serif text-lg sm:text-xl font-semibold text-foreground">
                 Homilias anteriores
               </h2>
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 {listHomilias.map((homilia) => (
-                  <Card key={homilia.id} className="border-accent/10">
-                    <CardContent className="p-5">
+                  <Card key={homilia.id} className="border-accent/10 hover:border-accent/25 transition-colors">
+                    <CardContent className="p-4 sm:p-5">
                       <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                         <div className="flex-1 min-w-0 space-y-1">
                           <h3 className="font-serif font-semibold text-foreground line-clamp-1">
