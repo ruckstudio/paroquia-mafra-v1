@@ -26,6 +26,10 @@ type ParishData = {
   paroquia_nome: string;
   paroquia_localizacao: string;
   paroquia_contacto: string;
+  paroquia_telefone: string;
+  paroquia_morada: string;
+  paroquia_morada_linha2: string;
+  paroquia_horario_secretaria: string;
 };
 
 export default function Configuracoes() {
@@ -36,6 +40,10 @@ export default function Configuracoes() {
     paroquia_nome: "",
     paroquia_localizacao: "",
     paroquia_contacto: "",
+    paroquia_telefone: "",
+    paroquia_morada: "",
+    paroquia_morada_linha2: "",
+    paroquia_horario_secretaria: "",
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -50,7 +58,7 @@ export default function Configuracoes() {
       const { data, error } = await supabase
         .from("configuracoes")
         .select("chave, valor")
-        .in("chave", ["paroquia_nome", "paroquia_localizacao", "paroquia_contacto"]);
+        .in("chave", ["paroquia_nome", "paroquia_localizacao", "paroquia_contacto", "paroquia_telefone", "paroquia_morada", "paroquia_morada_linha2", "paroquia_horario_secretaria"]);
 
       if (!error && data) {
         const map: Record<string, string> = {};
@@ -61,6 +69,10 @@ export default function Configuracoes() {
           paroquia_nome: map.paroquia_nome ?? "",
           paroquia_localizacao: map.paroquia_localizacao ?? "",
           paroquia_contacto: map.paroquia_contacto ?? "",
+          paroquia_telefone: map.paroquia_telefone ?? "",
+          paroquia_morada: map.paroquia_morada ?? "",
+          paroquia_morada_linha2: map.paroquia_morada_linha2 ?? "",
+          paroquia_horario_secretaria: map.paroquia_horario_secretaria ?? "",
         });
       }
       setLoading(false);
@@ -136,6 +148,42 @@ export default function Configuracoes() {
                 value={parish.paroquia_contacto}
                 disabled={loading}
                 onChange={(e) => setParish((p) => ({ ...p, paroquia_contacto: e.target.value }))}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="parish-phone">Telefone</Label>
+              <Input
+                id="parish-phone"
+                value={parish.paroquia_telefone}
+                disabled={loading}
+                onChange={(e) => setParish((p) => ({ ...p, paroquia_telefone: e.target.value }))}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="parish-address">Morada</Label>
+              <Input
+                id="parish-address"
+                value={parish.paroquia_morada}
+                disabled={loading}
+                onChange={(e) => setParish((p) => ({ ...p, paroquia_morada: e.target.value }))}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="parish-address2">Morada (linha 2)</Label>
+              <Input
+                id="parish-address2"
+                value={parish.paroquia_morada_linha2}
+                disabled={loading}
+                onChange={(e) => setParish((p) => ({ ...p, paroquia_morada_linha2: e.target.value }))}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="parish-hours">Horário de Secretaria</Label>
+              <Input
+                id="parish-hours"
+                value={parish.paroquia_horario_secretaria}
+                disabled={loading}
+                onChange={(e) => setParish((p) => ({ ...p, paroquia_horario_secretaria: e.target.value }))}
               />
             </div>
             <Button onClick={handleSave} disabled={saving || loading} className="w-full">

@@ -43,6 +43,7 @@ export default function Contacto() {
   const { data: config } = useConfiguracoes([
     "paroquia_nome", "paroquia_localizacao", "paroquia_contacto",
     "paroquia_telefone", "paroquia_morada", "paroquia_morada_linha2",
+    "paroquia_horario_secretaria",
   ]);
 
   const form = useForm<ContactFormValues>({
@@ -72,6 +73,7 @@ export default function Contacto() {
   const morada2 = config?.paroquia_morada_linha2 || "2640-492 Mafra";
   const telefone = config?.paroquia_telefone || "+351 261 816 170";
   const email = config?.paroquia_contacto || "paroquia.mafra@patriarcado-lisboa.pt";
+  const horario = config?.paroquia_horario_secretaria || "Segunda a Sexta: 9h30 – 12h30 / 14h30 – 18h00 | Sábado: 9h30 – 12h30";
 
   return (
     <>
@@ -121,8 +123,9 @@ export default function Contacto() {
                     <Clock className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                     <div className="text-sm">
                       <p className="font-medium text-foreground">Horário de atendimento</p>
-                      <p className="text-muted-foreground">Segunda a Sexta: 9h30 – 12h30 / 14h30 – 18h00</p>
-                      <p className="text-muted-foreground">Sábado: 9h30 – 12h30</p>
+                      {horario.split("|").map((line, i) => (
+                        <p key={i} className="text-muted-foreground">{line.trim()}</p>
+                      ))}
                     </div>
                   </div>
                 </CardContent>
