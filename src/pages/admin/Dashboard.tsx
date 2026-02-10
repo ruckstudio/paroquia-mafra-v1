@@ -17,6 +17,7 @@ import {
   AlertTriangle,
   Clock,
   TrendingUp,
+  MessageSquare,
 } from "lucide-react";
 
 interface DashboardStats {
@@ -24,6 +25,7 @@ interface DashboardStats {
   homiliasMes: number;
   avisosAtivos: number;
   eventosProximos: number;
+  mensagensNaoLidas: number;
 }
 
 interface PedidoUrgente {
@@ -63,6 +65,7 @@ export default function Dashboard() {
         { count: homiliasMes },
         { count: avisosAtivos },
         { count: eventosProximos },
+        { count: mensagensNaoLidas },
         { data: urgentes },
         { data: expirando },
       ] = await Promise.all([
@@ -83,6 +86,10 @@ export default function Dashboard() {
           .select("*", { count: "exact", head: true })
           .eq("publicado", true)
           .gte("data_inicio", now.toISOString()),
+        supabase
+          .from("mensagens_contacto")
+          .select("*", { count: "exact", head: true })
+          .eq("lida", false),
         supabase
           .from("pedidos_sacramentos")
           .select("id, tipo, created_at, dados")
@@ -105,6 +112,7 @@ export default function Dashboard() {
         homiliasMes: homiliasMes || 0,
         avisosAtivos: avisosAtivos || 0,
         eventosProximos: eventosProximos || 0,
+        mensagensNaoLidas: mensagensNaoLidas || 0,
       });
 
       setPedidosUrgentes((urgentes as PedidoUrgente[]) || []);
@@ -203,13 +211,20 @@ export default function Dashboard() {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <StatCard
           title={t("dashboard.stats.pendingRequests")}
           value={stats?.pedidosPendentes || 0}
           icon={FileText}
           href="/admin/pedidos"
           highlight={(stats?.pedidosPendentes || 0) > 0}
+        />
+        <StatCard
+          title="Mensagens não lidas"
+          value={stats?.mensagensNaoLidas || 0}
+          icon={MessageSquare}
+          href="/admin/mensagens"
+          highlight={(stats?.mensagensNaoLidas || 0) > 0}
         />
         <StatCard
           title={t("dashboard.stats.homiliesThisMonth")}

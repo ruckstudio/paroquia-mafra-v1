@@ -11,6 +11,7 @@ import {
   ExternalLink 
 } from "lucide-react";
 import { LanguageSwitcher } from "@/i18n/LanguageSwitcher";
+import { useConfiguracoes } from "@/hooks/useConfiguracoes";
 
 // Footer links structure with translation keys
 const getFooterLinks = (t: (key: string) => string) => ({
@@ -44,6 +45,16 @@ export function Footer() {
   const { t } = useTranslation();
   const currentYear = new Date().getFullYear();
   const footerLinks = getFooterLinks(t);
+  const { data: config } = useConfiguracoes([
+    "paroquia_telefone", "paroquia_morada", "paroquia_morada_linha2",
+    "paroquia_contacto", "paroquia_horario_secretaria",
+  ]);
+
+  const telefone = config?.paroquia_telefone || t("footer.phone");
+  const morada = config?.paroquia_morada || t("footer.address");
+  const morada2 = config?.paroquia_morada_linha2 || t("footer.postalCode");
+  const email = config?.paroquia_contacto || t("footer.email");
+  const horario = config?.paroquia_horario_secretaria || t("footer.officeSchedule");
 
   return (
     <footer className="bg-footer text-footer-foreground">
@@ -75,27 +86,29 @@ export function Footer() {
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                 <div>
-                  <p>{t("footer.address")}</p>
-                  <p>{t("footer.postalCode")}</p>
+                  <p>{morada}</p>
+                  <p>{morada2}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-accent shrink-0" />
-                <a href="tel:+351261816170" className="hover:text-accent transition-colors">
-                  {t("footer.phone")}
+                <a href={`tel:${telefone.replace(/\s/g, "")}`} className="hover:text-accent transition-colors">
+                  {telefone}
                 </a>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-accent shrink-0" />
-                <a href="mailto:paroquia.mafra@patriarcado-lisboa.pt" className="hover:text-accent transition-colors">
-                  {t("footer.email")}
+                <a href={`mailto:${email}`} className="hover:text-accent transition-colors">
+                  {email}
                 </a>
               </div>
               <div className="flex items-start gap-3">
                 <Clock className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                 <div>
                   <p className="font-medium">{t("footer.officeHours")}</p>
-                  <p className="text-footer-foreground/70">{t("footer.officeSchedule")}</p>
+                  {horario.split("|").map((line, i) => (
+                    <p key={i} className="text-footer-foreground/70">{line.trim()}</p>
+                  ))}
                 </div>
               </div>
             </div>
