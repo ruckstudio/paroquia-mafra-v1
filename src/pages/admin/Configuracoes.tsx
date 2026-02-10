@@ -1,12 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserRole } from "@/hooks/useUserRole";
 import { AdminBreadcrumb } from "@/components/admin/AdminBreadcrumb";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import {
   Settings,
   Bell,
@@ -14,16 +18,76 @@ import {
   Shield,
   Church,
   Info,
+  Save,
+  Loader2,
 } from "lucide-react";
+
+type ParishData = {
+  paroquia_nome: string;
+  paroquia_localizacao: string;
+  paroquia_contacto: string;
+};
 
 export default function Configuracoes() {
   const { profile } = useAuth();
   const { getHighestRole, canManageUsers } = useUserRole();
 
+  const [parish, setParish] = useState<ParishData>({
+    paroquia_nome: "",
+    paroquia_localizacao: "",
+    paroquia_contacto: "",
+  });
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
   // Local UI state only — no persistence yet
   const [notifPedidos, setNotifPedidos] = useState(true);
   const [notifEventos, setNotifEventos] = useState(true);
   const [notifAvisos, setNotifAvisos] = useState(false);
+
+  useEffect(() => {
+    async function fetch() {
+      const { data, error } = await supabase
+        .from("configuracoes")
+        .select("chave, valor")
+        .in("chave", ["paroquia_nome", "paroquia_localizacao", "paroquia_contacto"]);
+
+      if (!error && data) {
+        const map: Record<string, string> = {};
+        data.forEach((r: { chave: string; valor: string }) => {
+          map[r.chave] = r.valor;
+        });
+        setParish({
+          paroquia_nome: map.paroquia_nome ?? "",
+          paroquia_localizacao: map.paroquia_localizacao ?? "",
+          paroquia_contacto: map.paroquia_contacto ?? "",
+        });
+      }
+      setLoading(false);
+    }
+    fetch();
+  }, []);
+
+  const handleSave = async () => {
+    setSaving(true);
+    const entries = Object.entries(parish) as [string, string][];
+    const promises = entries.map(([chave, valor]) =>
+      supabase
+        .from("configuracoes")
+        .update({ valor, updated_at: new Date().toISOString() })
+        .eq("chave", chave)
+    );
+
+    const results = await Promise.all(promises);
+    const hasError = results.some((r) => r.error);
+
+    if (hasError) {
+      toast.error("Erro ao guardar as definições.");
+    } else {
+      toast.success("Definições guardadas com sucesso.");
+    }
+    setSaving(false);
+  };
 
   return (
     <div className="space-y-6">
@@ -47,22 +111,41 @@ export default function Configuracoes() {
             <CardDescription>Dados gerais apresentados no site público.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="space-y-1">
-              <Label className="text-muted-foreground">Nome</Label>
-              <p className="text-sm font-medium">Paróquia de São Bartolomeu</p>
+            <div className="space-y-1.5">
+              <Label htmlFor="parish-name">Nome</Label>
+              <Input
+                id="parish-name"
+                value={parish.paroquia_nome}
+                disabled={loading}
+                onChange={(e) => setParish((p) => ({ ...p, paroquia_nome: e.target.value }))}
+              />
             </div>
-            <div className="space-y-1">
-              <Label className="text-muted-foreground">Localização</Label>
-              <p className="text-sm font-medium">Coimbra, Portugal</p>
+            <div className="space-y-1.5">
+              <Label htmlFor="parish-location">Localização</Label>
+              <Input
+                id="parish-location"
+                value={parish.paroquia_localizacao}
+                disabled={loading}
+                onChange={(e) => setParish((p) => ({ ...p, paroquia_localizacao: e.target.value }))}
+              />
             </div>
-            <div className="space-y-1">
-              <Label className="text-muted-foreground">Contacto</Label>
-              <p className="text-sm font-medium">geral@paroquiasaobartolomeu.pt</p>
+            <div className="space-y-1.5">
+              <Label htmlFor="parish-contact">Contacto</Label>
+              <Input
+                id="parish-contact"
+                value={parish.paroquia_contacto}
+                disabled={loading}
+                onChange={(e) => setParish((p) => ({ ...p, paroquia_contacto: e.target.value }))}
+              />
             </div>
-            <div className="flex items-center gap-2 rounded-md bg-muted/50 p-3 text-xs text-muted-foreground">
-              <Info className="h-4 w-4 shrink-0" />
-              <span>A edição destes dados estará disponível numa versão futura.</span>
-            </div>
+            <Button onClick={handleSave} disabled={saving || loading} className="w-full">
+              {saving ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <Save className="mr-2 h-4 w-4" />
+              )}
+              Guardar alterações
+            </Button>
           </CardContent>
         </Card>
 
