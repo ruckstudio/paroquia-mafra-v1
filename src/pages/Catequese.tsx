@@ -55,15 +55,15 @@ export default function Catequese() {
             <h2 className="font-serif text-2xl font-semibold text-foreground mb-5 flex items-center gap-2">
               <Calendar className="h-6 w-6 text-accent" /> Horários por Ano
             </h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {anos.map((ano) => (
-                <Card key={ano.nivel} className="border-accent/10">
-                  <CardContent className="p-4 flex items-center justify-between">
-                    <div>
-                      <p className="font-semibold text-foreground">{ano.nivel}</p>
+                <Card key={ano.nivel} className="border-accent/10 hover:border-accent/25 transition-colors">
+                  <CardContent className="p-4 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-foreground text-sm sm:text-base">{ano.nivel}</p>
                       <p className="text-xs text-muted-foreground">{ano.faixa}</p>
                     </div>
-                    <Badge variant="secondary" className="text-xs">{ano.horario}</Badge>
+                    <Badge variant="secondary" className="text-xs shrink-0">{ano.horario}</Badge>
                   </CardContent>
                 </Card>
               ))}

@@ -85,9 +85,9 @@ export default function Contacto() {
 
       <section className="heritage-section">
         <div className="heritage-container">
-          <div className="grid lg:grid-cols-5 gap-10">
+          <div className="grid lg:grid-cols-5 gap-6 lg:gap-10">
             {/* Contact Info */}
-            <div className="lg:col-span-2 space-y-6">
+            <div className="lg:col-span-2 space-y-4 sm:space-y-6 order-2 lg:order-1">
               <Card className="border-accent/20 shadow-heritage">
                 <CardHeader>
                   <CardTitle className="font-serif text-xl">Secretaria Paroquial</CardTitle>
@@ -145,7 +145,7 @@ export default function Contacto() {
             </div>
 
             {/* Contact Form */}
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-3 order-1 lg:order-2">
               <Card className="border-accent/20 shadow-heritage">
                 <CardHeader>
                   <CardTitle className="font-serif text-xl">Enviar Mensagem</CardTitle>

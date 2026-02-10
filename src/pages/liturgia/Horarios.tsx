@@ -146,7 +146,7 @@ const Horarios = () => {
               animate={{ opacity: 1, y: 0 }}
               className="flex justify-center mb-8"
             >
-              <TabsList className="grid grid-cols-2 md:grid-cols-4 gap-1">
+              <TabsList className="grid grid-cols-2 md:grid-cols-4 gap-1 w-full max-w-lg">
                 <TabsTrigger value="domingo">{t("schedules.tabs.sunday")}</TabsTrigger>
                 <TabsTrigger value="sabado">{t("schedules.tabs.saturday")}</TabsTrigger>
                 <TabsTrigger value="semana">{t("schedules.tabs.weekdays")}</TabsTrigger>
