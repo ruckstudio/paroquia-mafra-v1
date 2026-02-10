@@ -13,6 +13,7 @@ import {
   Church,
   Users,
   User,
+  MessageSquare,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
@@ -23,6 +24,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useMensagensNaoLidas } from "@/hooks/useMensagens";
 
 interface AdminSidebarProps {
   collapsed: boolean;
@@ -33,6 +35,7 @@ const navItems = [
   { to: "/admin", icon: LayoutDashboard, label: "Dashboard", end: true },
   { to: "/admin/homilias", icon: Mic, label: "Homilias" },
   { to: "/admin/pedidos", icon: FileText, label: "Pedidos" },
+  { to: "/admin/mensagens", icon: MessageSquare, label: "Mensagens", badge: true },
   { to: "/admin/avisos", icon: Bell, label: "Avisos" },
   { to: "/admin/eventos", icon: Calendar, label: "Eventos" },
   { to: "/admin/horarios", icon: Clock, label: "Horários" },
@@ -46,6 +49,7 @@ const settingsItems = [
 export function AdminSidebar({ collapsed, onToggle }: AdminSidebarProps) {
   const location = useLocation();
   const { signOut, profile } = useAuth();
+  const { data: naoLidas } = useMensagensNaoLidas();
 
   const isActive = (path: string, end?: boolean) => {
     if (end) {
@@ -59,11 +63,13 @@ export function AdminSidebar({ collapsed, onToggle }: AdminSidebarProps) {
     icon: Icon,
     label,
     end,
+    badge,
   }: {
     to: string;
     icon: typeof LayoutDashboard;
     label: string;
     end?: boolean;
+    badge?: boolean;
   }) => {
     const active = isActive(to, end);
 
@@ -71,14 +77,24 @@ export function AdminSidebar({ collapsed, onToggle }: AdminSidebarProps) {
       <NavLink
         to={to}
         className={cn(
-          "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+          "relative flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
           active
             ? "bg-sidebar-accent text-sidebar-accent-foreground"
             : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
         )}
       >
         <Icon className="h-5 w-5 shrink-0" />
-        {!collapsed && <span>{label}</span>}
+        {!collapsed && <span className="flex-1">{label}</span>}
+        {!collapsed && badge && naoLidas && naoLidas > 0 ? (
+          <span className="ml-auto flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground">
+            {naoLidas}
+          </span>
+        ) : null}
+        {collapsed && badge && naoLidas && naoLidas > 0 ? (
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium text-primary-foreground">
+            {naoLidas}
+          </span>
+        ) : null}
       </NavLink>
     );
 
