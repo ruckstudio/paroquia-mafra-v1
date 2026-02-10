@@ -54,6 +54,10 @@ const HomiliaEditar = lazy(() => import("./pages/admin/homilias/HomiliaEditar"))
 const PedidosLista = lazy(() => import("./pages/admin/pedidos/PedidosLista"));
 const PedidoDetalhe = lazy(() => import("./pages/admin/pedidos/PedidoDetalhe"));
 
+// Lazy load - Admin Mensagens
+const MensagensLista = lazy(() => import("./pages/admin/mensagens/MensagensLista"));
+const MensagemDetalhe = lazy(() => import("./pages/admin/mensagens/MensagemDetalhe"));
+
 // Lazy load - Admin Avisos
 const AvisosLista = lazy(() => import("./pages/admin/avisos/AvisosLista"));
 const AvisoNovo = lazy(() => import("./pages/admin/avisos/AvisoNovo"));
@@ -145,6 +149,9 @@ const App = () => (
               {/* Pedidos */}
               <Route path="pedidos" element={<LazyAdminPage><PedidosLista /></LazyAdminPage>} />
               <Route path="pedidos/:id" element={<LazyAdminPage><PedidoDetalhe /></LazyAdminPage>} />
+              {/* Mensagens */}
+              <Route path="mensagens" element={<LazyAdminPage><MensagensLista /></LazyAdminPage>} />
+              <Route path="mensagens/:id" element={<LazyAdminPage><MensagemDetalhe /></LazyAdminPage>} />
               {/* Avisos */}
               <Route path="avisos" element={<LazyAdminPage><AvisosLista /></LazyAdminPage>} />
               <Route path="avisos/novo" element={<LazyAdminPage><AvisoNovo /></LazyAdminPage>} />
