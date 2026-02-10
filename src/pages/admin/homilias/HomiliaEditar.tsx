@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AudioUploader } from "@/components/admin/homilias/AudioUploader";
-import { AudioPlayer } from "@/components/admin/homilias/AudioPlayer";
+import { AudioPlayer } from "@/components/audio/AudioPlayer";
 import { HomiliaForm, HomiliaFormData } from "@/components/admin/homilias/HomiliaForm";
 import { useHomilia, useHomilias, useUploadAudio } from "@/hooks/useHomilias";
 

@@ -4,7 +4,7 @@ import { ArrowLeft, Music } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AudioUploader } from "@/components/admin/homilias/AudioUploader";
-import { AudioPlayer } from "@/components/admin/homilias/AudioPlayer";
+import { AudioPlayer } from "@/components/audio/AudioPlayer";
 import { HomiliaForm, HomiliaFormData } from "@/components/admin/homilias/HomiliaForm";
 import { useHomilias, useUploadAudio } from "@/hooks/useHomilias";
 import { useAuth } from "@/contexts/AuthContext";
