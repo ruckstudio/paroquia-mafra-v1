@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -9,22 +8,15 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
+  Form, FormControl, FormField, FormItem, FormLabel, FormMessage,
 } from "@/components/ui/form";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import SimplePageHero from "@/components/SimplePageHero";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { useConfiguracoes } from "@/hooks/useConfiguracoes";
 
 const contactSchema = z.object({
   nome: z.string().trim().min(2, "O nome deve ter pelo menos 2 caracteres").max(100),
@@ -47,23 +39,39 @@ const assuntos = [
 
 export default function Contacto() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const { data: config } = useConfiguracoes([
+    "paroquia_nome", "paroquia_localizacao", "paroquia_contacto",
+    "paroquia_telefone", "paroquia_morada", "paroquia_morada_linha2",
+  ]);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      nome: "",
-      email: "",
-      telefone: "",
-      assunto: "",
-      mensagem: "",
-    },
+    defaultValues: { nome: "", email: "", telefone: "", assunto: "", mensagem: "" },
   });
 
-  const onSubmit = (_data: ContactFormValues) => {
-    // For now, just show success — email integration will be added later
+  const onSubmit = async (data: ContactFormValues) => {
+    setIsSending(true);
+    const { error } = await supabase.from("mensagens_contacto").insert({
+      nome: data.nome,
+      email: data.email,
+      telefone: data.telefone || null,
+      assunto: data.assunto,
+      mensagem: data.mensagem,
+    });
+    setIsSending(false);
+    if (error) {
+      toast.error("Erro ao enviar mensagem. Tente novamente.");
+      return;
+    }
     setSubmitted(true);
-    toast.success("Mensagem registada! O envio por email será ativado em breve.");
+    toast.success("Mensagem enviada com sucesso!");
   };
+
+  const morada = config?.paroquia_morada || "Terreiro D. João V";
+  const morada2 = config?.paroquia_morada_linha2 || "2640-492 Mafra";
+  const telefone = config?.paroquia_telefone || "+351 261 816 170";
+  const email = config?.paroquia_contacto || "paroquia.mafra@patriarcado-lisboa.pt";
 
   return (
     <>
@@ -87,16 +95,16 @@ export default function Contacto() {
                     <MapPin className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                     <div className="text-sm">
                       <p className="font-medium text-foreground">Morada</p>
-                      <p className="text-muted-foreground">Terreiro D. João V</p>
-                      <p className="text-muted-foreground">2640-492 Mafra</p>
+                      <p className="text-muted-foreground">{morada}</p>
+                      <p className="text-muted-foreground">{morada2}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Phone className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                     <div className="text-sm">
                       <p className="font-medium text-foreground">Telefone</p>
-                      <a href="tel:+351261816170" className="text-muted-foreground hover:text-accent transition-colors">
-                        +351 261 816 170
+                      <a href={`tel:${telefone.replace(/\s/g, "")}`} className="text-muted-foreground hover:text-accent transition-colors">
+                        {telefone}
                       </a>
                     </div>
                   </div>
@@ -104,8 +112,8 @@ export default function Contacto() {
                     <Mail className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                     <div className="text-sm">
                       <p className="font-medium text-foreground">Email</p>
-                      <a href="mailto:paroquia.mafra@patriarcado-lisboa.pt" className="text-muted-foreground hover:text-accent transition-colors break-all">
-                        paroquia.mafra@patriarcado-lisboa.pt
+                      <a href={`mailto:${email}`} className="text-muted-foreground hover:text-accent transition-colors break-all">
+                        {email}
                       </a>
                     </div>
                   </div>
@@ -120,22 +128,16 @@ export default function Contacto() {
                 </CardContent>
               </Card>
 
-              {/* Map placeholder */}
+              {/* Google Maps embed */}
               <Card className="border-accent/20 shadow-heritage overflow-hidden">
-                <div className="aspect-video bg-muted flex items-center justify-center">
-                  <div className="text-center text-muted-foreground">
-                    <MapPin className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                    <p className="text-sm">Terreiro D. João V, Mafra</p>
-                    <a
-                      href="https://maps.google.com/?q=Basílica+de+Mafra"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-accent hover:underline mt-1 inline-block"
-                    >
-                      Abrir no Google Maps →
-                    </a>
-                  </div>
-                </div>
+                <iframe
+                  title="Localização da Paróquia"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3105.5!2d-9.3262!3d38.9368!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1ed5b5e5e5e5e5%3A0x0!2sBas%C3%ADlica+de+Mafra!5e0!3m2!1spt-PT!2spt!4v1700000000000"
+                  className="w-full aspect-video border-0"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </Card>
             </div>
 
@@ -154,9 +156,9 @@ export default function Contacto() {
                       <div className="flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 mb-4">
                         <CheckCircle className="w-8 h-8 text-accent" />
                       </div>
-                      <h3 className="font-serif text-xl font-semibold mb-2">Mensagem registada</h3>
+                      <h3 className="font-serif text-xl font-semibold mb-2">Mensagem enviada</h3>
                       <p className="text-muted-foreground max-w-sm mb-6">
-                        Obrigado pelo seu contacto. A funcionalidade de envio por email será ativada em breve. Entretanto, pode contactar-nos diretamente por telefone ou email.
+                        Obrigado pelo seu contacto. Entraremos em contacto consigo o mais brevemente possível.
                       </p>
                       <Button variant="outline" onClick={() => { setSubmitted(false); form.reset(); }}>
                         Enviar outra mensagem
@@ -166,95 +168,58 @@ export default function Contacto() {
                     <Form {...form}>
                       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                         <div className="grid sm:grid-cols-2 gap-5">
-                          <FormField
-                            control={form.control}
-                            name="nome"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel>Nome *</FormLabel>
-                                <FormControl>
-                                  <Input placeholder="O seu nome" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                          <FormField
-                            control={form.control}
-                            name="email"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel>Email *</FormLabel>
-                                <FormControl>
-                                  <Input type="email" placeholder="email@exemplo.com" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                        </div>
-
-                        <div className="grid sm:grid-cols-2 gap-5">
-                          <FormField
-                            control={form.control}
-                            name="telefone"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel>Telefone</FormLabel>
-                                <FormControl>
-                                  <Input type="tel" placeholder="+351 ..." {...field} />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                          <FormField
-                            control={form.control}
-                            name="assunto"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel>Assunto *</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                  <FormControl>
-                                    <SelectTrigger>
-                                      <SelectValue placeholder="Selecione o assunto" />
-                                    </SelectTrigger>
-                                  </FormControl>
-                                  <SelectContent>
-                                    {assuntos.map((a) => (
-                                      <SelectItem key={a.value} value={a.value}>
-                                        {a.label}
-                                      </SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                        </div>
-
-                        <FormField
-                          control={form.control}
-                          name="mensagem"
-                          render={({ field }) => (
+                          <FormField control={form.control} name="nome" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Mensagem *</FormLabel>
-                              <FormControl>
-                                <Textarea
-                                  placeholder="Escreva a sua mensagem..."
-                                  className="min-h-[140px] resize-y"
-                                  {...field}
-                                />
-                              </FormControl>
+                              <FormLabel>Nome *</FormLabel>
+                              <FormControl><Input placeholder="O seu nome" {...field} /></FormControl>
                               <FormMessage />
                             </FormItem>
-                          )}
-                        />
-
-                        <Button type="submit" className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-brand-dark">
+                          )} />
+                          <FormField control={form.control} name="email" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Email *</FormLabel>
+                              <FormControl><Input type="email" placeholder="email@exemplo.com" {...field} /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-5">
+                          <FormField control={form.control} name="telefone" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Telefone</FormLabel>
+                              <FormControl><Input type="tel" placeholder="+351 ..." {...field} /></FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                          <FormField control={form.control} name="assunto" render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Assunto *</FormLabel>
+                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                  <SelectTrigger><SelectValue placeholder="Selecione o assunto" /></SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {assuntos.map((a) => (
+                                    <SelectItem key={a.value} value={a.value}>{a.label}</SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )} />
+                        </div>
+                        <FormField control={form.control} name="mensagem" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Mensagem *</FormLabel>
+                            <FormControl>
+                              <Textarea placeholder="Escreva a sua mensagem..." className="min-h-[140px] resize-y" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <Button type="submit" disabled={isSending} className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-brand-dark">
                           <Send className="w-4 h-4 mr-2" />
-                          Enviar mensagem
+                          {isSending ? "A enviar..." : "Enviar mensagem"}
                         </Button>
                       </form>
                     </Form>

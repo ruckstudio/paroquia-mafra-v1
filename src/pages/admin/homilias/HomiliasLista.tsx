@@ -51,7 +51,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AudioPlayer } from "@/components/admin/homilias/AudioPlayer";
+import { AudioPlayer } from "@/components/audio/AudioPlayer";
 import { useHomilias, Homilia } from "@/hooks/useHomilias";
 
 const TEMPOS_LITURGICOS_KEYS = ["advento", "natal", "quaresma", "pascoa", "tempo_comum"] as const;
