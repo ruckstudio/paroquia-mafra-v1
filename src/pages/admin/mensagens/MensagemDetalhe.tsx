@@ -10,11 +10,16 @@ import {
   Trash2,
   MessageSquare,
   MailOpen,
+  Send,
+  Reply,
+  Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Textarea } from "@/components/ui/textarea";
+import { Separator } from "@/components/ui/separator";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -34,6 +39,8 @@ export default function MensagemDetalhe() {
   const { toggleLida, deleteMensagem, isDeleting } = useMensagens();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [markedAsRead, setMarkedAsRead] = useState(false);
+  const [replyText, setReplyText] = useState("");
+  const [showReplyForm, setShowReplyForm] = useState(false);
 
   // Auto-mark as read
   useEffect(() => {
@@ -118,18 +125,73 @@ export default function MensagemDetalhe() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* Message Content */}
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <MessageSquare className="h-5 w-5" />
-              Mensagem
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="whitespace-pre-wrap text-foreground">{mensagem.mensagem}</p>
-          </CardContent>
-        </Card>
+        {/* Message Content + Reply */}
+        <div className="space-y-6 lg:col-span-2">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MessageSquare className="h-5 w-5" />
+                Mensagem
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="whitespace-pre-wrap text-foreground">{mensagem.mensagem}</p>
+            </CardContent>
+          </Card>
+
+          {/* Reply Form */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Reply className="h-5 w-5" />
+                Responder
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {!showReplyForm ? (
+                <Button variant="outline" className="w-full" onClick={() => setShowReplyForm(true)}>
+                  <Reply className="mr-2 h-4 w-4" />
+                  Escrever resposta para {mensagem.nome}
+                </Button>
+              ) : (
+                <>
+                  <div className="rounded-lg bg-muted/50 p-3 text-sm">
+                    <p className="text-muted-foreground">
+                      <span className="font-medium text-foreground">Para:</span> {mensagem.nome} &lt;{mensagem.email}&gt;
+                    </p>
+                    <p className="text-muted-foreground">
+                      <span className="font-medium text-foreground">Assunto:</span> Re: {mensagem.assunto}
+                    </p>
+                  </div>
+                  <Textarea
+                    placeholder="Escreva a sua resposta..."
+                    value={replyText}
+                    onChange={(e) => setReplyText(e.target.value)}
+                    className="min-h-[150px] resize-y"
+                  />
+                  <div className="flex items-center gap-2 rounded-md bg-muted/50 p-3 text-xs text-muted-foreground">
+                    <Info className="h-4 w-4 shrink-0" />
+                    <span>O envio de email será ativado após integração com o serviço Resend.</span>
+                  </div>
+                  <Separator />
+                  <div className="flex gap-2 justify-end">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => { setShowReplyForm(false); setReplyText(""); }}
+                    >
+                      Cancelar
+                    </Button>
+                    <Button size="sm" disabled={!replyText.trim()}>
+                      <Send className="mr-2 h-4 w-4" />
+                      Enviar resposta
+                    </Button>
+                  </div>
+                </>
+              )}
+            </CardContent>
+          </Card>
+        </div>
 
         {/* Contact Info */}
         <Card>
