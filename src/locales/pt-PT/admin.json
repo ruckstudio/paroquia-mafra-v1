@@ -6,8 +6,10 @@
       "pendingRequests": "Pedidos Pendentes",
       "homiliesThisMonth": "Homilias este Mês",
       "activeNotices": "Avisos Ativos",
-      "upcomingEvents": "Próximos Eventos"
+      "upcomingEvents": "Próximos Eventos",
+      "unreadMessages": "Mensagens não lidas"
     },
+    "noName": "Sem nome",
     "quickActions": {
       "title": "Ações Rápidas",
       "newHomily": "Nova Homilia",
@@ -226,6 +228,59 @@
       "scheduleDate": "Agendar Data",
       "saveNotes": "Guardar Notas",
       "back": "Voltar à Lista"
+    }
+  },
+  "mensagens": {
+    "title": "Mensagens de Contacto",
+    "subtitle": "Gerir mensagens recebidas através do formulário de contacto",
+    "searchPlaceholder": "Pesquisar por nome, email ou assunto...",
+    "filters": {
+      "all": "Todas",
+      "unread": "Não lidas",
+      "read": "Lidas"
+    },
+    "table": {
+      "name": "Nome",
+      "email": "Email",
+      "subject": "Assunto",
+      "date": "Data",
+      "status": "Estado"
+    },
+    "status": {
+      "read": "Lida",
+      "new": "Nova"
+    },
+    "actions": {
+      "viewDetail": "Ver Detalhe",
+      "markRead": "Marcar como lida",
+      "markUnread": "Marcar como não lida",
+      "delete": "Eliminar"
+    },
+    "empty": "Nenhuma mensagem encontrada",
+    "deleteDialog": {
+      "title": "Eliminar mensagem?",
+      "description": "Esta ação é irreversível. A mensagem será permanentemente eliminada.",
+      "deleting": "A eliminar..."
+    },
+    "detail": {
+      "notFound": "Mensagem não encontrada",
+      "backToList": "Voltar à lista",
+      "receivedAt": "Recebida em {{date}}",
+      "markUnread": "Marcar não lida",
+      "markRead": "Marcar lida",
+      "message": "Mensagem",
+      "reply": "Responder",
+      "replyTo": "Escrever resposta para {{name}}",
+      "to": "Para:",
+      "subject": "Assunto:",
+      "replyPlaceholder": "Escreva a sua resposta...",
+      "resendNotice": "O envio de email será ativado após integração com o serviço Resend.",
+      "sendReply": "Enviar resposta",
+      "cancel": "Cancelar",
+      "contactInfo": "Dados de Contacto",
+      "name": "Nome",
+      "email": "Email",
+      "phone": "Telefone"
     }
   },
   "common": {

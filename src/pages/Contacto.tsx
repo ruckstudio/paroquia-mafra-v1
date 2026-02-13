@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from "lucide-react";
@@ -18,26 +19,20 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useConfiguracoes } from "@/hooks/useConfiguracoes";
 
-const contactSchema = z.object({
-  nome: z.string().trim().min(2, "O nome deve ter pelo menos 2 caracteres").max(100),
-  email: z.string().trim().email("Email inválido").max(255),
+const createContactSchema = (t: (key: string) => string) => z.object({
+  nome: z.string().trim().min(2, t("contactPage.validation.nameMin")).max(100),
+  email: z.string().trim().email(t("contactPage.validation.emailInvalid")).max(255),
   telefone: z.string().trim().max(20).optional().or(z.literal("")),
-  assunto: z.string().min(1, "Selecione um assunto"),
-  mensagem: z.string().trim().min(10, "A mensagem deve ter pelo menos 10 caracteres").max(2000),
+  assunto: z.string().min(1, t("contactPage.validation.subjectRequired")),
+  mensagem: z.string().trim().min(10, t("contactPage.validation.messageMin")).max(2000),
 });
 
-type ContactFormValues = z.infer<typeof contactSchema>;
+type ContactFormValues = z.infer<ReturnType<typeof createContactSchema>>;
 
-const assuntos = [
-  { value: "informacao", label: "Informação geral" },
-  { value: "sacramento", label: "Sacramentos" },
-  { value: "catequese", label: "Catequese" },
-  { value: "certidao", label: "Certidões" },
-  { value: "evento", label: "Eventos" },
-  { value: "outro", label: "Outro assunto" },
-];
+const subjectKeys = ["informacao", "sacramento", "catequese", "certidao", "evento", "outro"] as const;
 
 export default function Contacto() {
+  const { t } = useTranslation("common");
   const [submitted, setSubmitted] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const { data: config } = useConfiguracoes([
@@ -45,6 +40,8 @@ export default function Contacto() {
     "paroquia_telefone", "paroquia_morada", "paroquia_morada_linha2",
     "paroquia_horario_secretaria",
   ]);
+
+  const contactSchema = createContactSchema(t);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -62,11 +59,11 @@ export default function Contacto() {
     });
     setIsSending(false);
     if (error) {
-      toast.error("Erro ao enviar mensagem. Tente novamente.");
+      toast.error(t("contactPage.errors.sendFailed"));
       return;
     }
     setSubmitted(true);
-    toast.success("Mensagem enviada com sucesso!");
+    toast.success(t("contactPage.success.title"));
   };
 
   const morada = config?.paroquia_morada || "Terreiro D. João V";
@@ -78,9 +75,9 @@ export default function Contacto() {
   return (
     <>
       <SimplePageHero
-        title="Contacto"
-        subtitle="Entre em contacto com a secretaria paroquial."
-        breadcrumbs={[{ label: "Contacto" }]}
+        title={t("contactPage.title")}
+        subtitle={t("contactPage.subtitle")}
+        breadcrumbs={[{ label: t("contactPage.title") }]}
       />
 
       <section className="heritage-section">
@@ -90,13 +87,13 @@ export default function Contacto() {
             <div className="lg:col-span-2 space-y-4 sm:space-y-6 order-2 lg:order-1">
               <Card className="border-accent/20 shadow-heritage">
                 <CardHeader>
-                  <CardTitle className="font-serif text-xl">Secretaria Paroquial</CardTitle>
+                  <CardTitle className="font-serif text-xl">{t("contactPage.office.title")}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-5">
                   <div className="flex items-start gap-3">
                     <MapPin className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                     <div className="text-sm">
-                      <p className="font-medium text-foreground">Morada</p>
+                      <p className="font-medium text-foreground">{t("contactPage.office.address")}</p>
                       <p className="text-muted-foreground">{morada}</p>
                       <p className="text-muted-foreground">{morada2}</p>
                     </div>
@@ -104,7 +101,7 @@ export default function Contacto() {
                   <div className="flex items-start gap-3">
                     <Phone className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                     <div className="text-sm">
-                      <p className="font-medium text-foreground">Telefone</p>
+                      <p className="font-medium text-foreground">{t("contactPage.office.phone")}</p>
                       <a href={`tel:${telefone.replace(/\s/g, "")}`} className="text-muted-foreground hover:text-accent transition-colors">
                         {telefone}
                       </a>
@@ -113,7 +110,7 @@ export default function Contacto() {
                   <div className="flex items-start gap-3">
                     <Mail className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                     <div className="text-sm">
-                      <p className="font-medium text-foreground">Email</p>
+                      <p className="font-medium text-foreground">{t("contactPage.office.email")}</p>
                       <a href={`mailto:${email}`} className="text-muted-foreground hover:text-accent transition-colors break-all">
                         {email}
                       </a>
@@ -122,7 +119,7 @@ export default function Contacto() {
                   <div className="flex items-start gap-3">
                     <Clock className="w-5 h-5 mt-0.5 text-accent shrink-0" />
                     <div className="text-sm">
-                      <p className="font-medium text-foreground">Horário de atendimento</p>
+                      <p className="font-medium text-foreground">{t("contactPage.office.hours")}</p>
                       {horario.split("|").map((line, i) => (
                         <p key={i} className="text-muted-foreground">{line.trim()}</p>
                       ))}
@@ -148,9 +145,9 @@ export default function Contacto() {
             <div className="lg:col-span-3 order-1 lg:order-2">
               <Card className="border-accent/20 shadow-heritage">
                 <CardHeader>
-                  <CardTitle className="font-serif text-xl">Enviar Mensagem</CardTitle>
+                  <CardTitle className="font-serif text-xl">{t("contactPage.form.title")}</CardTitle>
                   <p className="text-sm text-muted-foreground">
-                    Preencha o formulário e entraremos em contacto consigo o mais brevemente possível.
+                    {t("contactPage.form.description")}
                   </p>
                 </CardHeader>
                 <CardContent>
@@ -159,12 +156,12 @@ export default function Contacto() {
                       <div className="flex items-center justify-center w-16 h-16 rounded-full bg-accent/10 mb-4">
                         <CheckCircle className="w-8 h-8 text-accent" />
                       </div>
-                      <h3 className="font-serif text-xl font-semibold mb-2">Mensagem enviada</h3>
+                      <h3 className="font-serif text-xl font-semibold mb-2">{t("contactPage.success.title")}</h3>
                       <p className="text-muted-foreground max-w-sm mb-6">
-                        Obrigado pelo seu contacto. Entraremos em contacto consigo o mais brevemente possível.
+                        {t("contactPage.success.description")}
                       </p>
                       <Button variant="outline" onClick={() => { setSubmitted(false); form.reset(); }}>
-                        Enviar outra mensagem
+                        {t("contactPage.success.sendAnother")}
                       </Button>
                     </div>
                   ) : (
@@ -173,15 +170,15 @@ export default function Contacto() {
                         <div className="grid sm:grid-cols-2 gap-5">
                           <FormField control={form.control} name="nome" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Nome *</FormLabel>
-                              <FormControl><Input placeholder="O seu nome" {...field} /></FormControl>
+                              <FormLabel>{t("contactPage.form.name")}</FormLabel>
+                              <FormControl><Input placeholder={t("contactPage.form.namePlaceholder")} {...field} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
                           <FormField control={form.control} name="email" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Email *</FormLabel>
-                              <FormControl><Input type="email" placeholder="email@exemplo.com" {...field} /></FormControl>
+                              <FormLabel>{t("contactPage.form.email")}</FormLabel>
+                              <FormControl><Input type="email" placeholder={t("contactPage.form.emailPlaceholder")} {...field} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
@@ -189,21 +186,21 @@ export default function Contacto() {
                         <div className="grid sm:grid-cols-2 gap-5">
                           <FormField control={form.control} name="telefone" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Telefone</FormLabel>
-                              <FormControl><Input type="tel" placeholder="+351 ..." {...field} /></FormControl>
+                              <FormLabel>{t("contactPage.form.phone")}</FormLabel>
+                              <FormControl><Input type="tel" placeholder={t("contactPage.form.phonePlaceholder")} {...field} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
                           <FormField control={form.control} name="assunto" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Assunto *</FormLabel>
+                              <FormLabel>{t("contactPage.form.subject")}</FormLabel>
                               <Select onValueChange={field.onChange} defaultValue={field.value}>
                                 <FormControl>
-                                  <SelectTrigger><SelectValue placeholder="Selecione o assunto" /></SelectTrigger>
+                                  <SelectTrigger><SelectValue placeholder={t("contactPage.form.subjectPlaceholder")} /></SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                  {assuntos.map((a) => (
-                                    <SelectItem key={a.value} value={a.value}>{a.label}</SelectItem>
+                                  {subjectKeys.map((key) => (
+                                    <SelectItem key={key} value={key}>{t(`contactPage.subjects.${key}`)}</SelectItem>
                                   ))}
                                 </SelectContent>
                               </Select>
@@ -213,16 +210,16 @@ export default function Contacto() {
                         </div>
                         <FormField control={form.control} name="mensagem" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Mensagem *</FormLabel>
+                            <FormLabel>{t("contactPage.form.message")}</FormLabel>
                             <FormControl>
-                              <Textarea placeholder="Escreva a sua mensagem..." className="min-h-[140px] resize-y" {...field} />
+                              <Textarea placeholder={t("contactPage.form.messagePlaceholder")} className="min-h-[140px] resize-y" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
                         <Button type="submit" disabled={isSending} className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-brand-dark">
                           <Send className="w-4 h-4 mr-2" />
-                          {isSending ? "A enviar..." : "Enviar mensagem"}
+                          {isSending ? t("contactPage.form.sending") : t("contactPage.form.submit")}
                         </Button>
                       </form>
                     </Form>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
 import {
   Search,
@@ -54,6 +55,7 @@ import { useMensagens } from "@/hooks/useMensagens";
 type EstadoFiltro = "todas" | "lidas" | "nao_lidas";
 
 export default function MensagensLista() {
+  const { t } = useTranslation("admin");
   const [estadoFilter, setEstadoFilter] = useState<EstadoFiltro>("todas");
   const [search, setSearch] = useState("");
   const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -75,9 +77,9 @@ export default function MensagensLista() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-2xl font-semibold text-foreground">Mensagens de Contacto</h1>
+        <h1 className="font-serif text-2xl font-semibold text-foreground">{t("mensagens.title")}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Gerir mensagens recebidas através do formulário de contacto
+          {t("mensagens.subtitle")}
         </p>
       </div>
 
@@ -86,7 +88,7 @@ export default function MensagensLista() {
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Pesquisar por nome, email ou assunto..."
+            placeholder={t("mensagens.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-9"
@@ -98,9 +100,9 @@ export default function MensagensLista() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="todas">Todas</SelectItem>
-            <SelectItem value="nao_lidas">Não lidas</SelectItem>
-            <SelectItem value="lidas">Lidas</SelectItem>
+            <SelectItem value="todas">{t("mensagens.filters.all")}</SelectItem>
+            <SelectItem value="nao_lidas">{t("mensagens.filters.unread")}</SelectItem>
+            <SelectItem value="lidas">{t("mensagens.filters.read")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -110,11 +112,11 @@ export default function MensagensLista() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Nome</TableHead>
-              <TableHead className="hidden md:table-cell">Email</TableHead>
-              <TableHead>Assunto</TableHead>
-              <TableHead className="hidden sm:table-cell w-[100px]">Data</TableHead>
-              <TableHead className="w-[100px]">Estado</TableHead>
+              <TableHead>{t("mensagens.table.name")}</TableHead>
+              <TableHead className="hidden md:table-cell">{t("mensagens.table.email")}</TableHead>
+              <TableHead>{t("mensagens.table.subject")}</TableHead>
+              <TableHead className="hidden sm:table-cell w-[100px]">{t("mensagens.table.date")}</TableHead>
+              <TableHead className="w-[100px]">{t("mensagens.table.status")}</TableHead>
               <TableHead className="w-[60px]"></TableHead>
             </TableRow>
           </TableHeader>
@@ -135,7 +137,7 @@ export default function MensagensLista() {
                 <TableCell colSpan={6} className="h-32 text-center">
                   <div className="flex flex-col items-center gap-2 text-muted-foreground">
                     <MessageSquare className="h-8 w-8" />
-                    <p>Nenhuma mensagem encontrada</p>
+                    <p>{t("mensagens.empty")}</p>
                   </div>
                 </TableCell>
               </TableRow>
@@ -164,12 +166,12 @@ export default function MensagensLista() {
                     {msg.lida ? (
                       <Badge variant="secondary" className="gap-1">
                         <MailOpen className="h-3 w-3" />
-                        Lida
+                        {t("mensagens.status.read")}
                       </Badge>
                     ) : (
                       <Badge className="gap-1 bg-primary/10 text-primary border-0">
                         <Mail className="h-3 w-3" />
-                        Nova
+                        {t("mensagens.status.new")}
                       </Badge>
                     )}
                   </TableCell>
@@ -184,14 +186,14 @@ export default function MensagensLista() {
                         <DropdownMenuItem asChild>
                           <Link to={`/admin/mensagens/${msg.id}`}>
                             <Eye className="mr-2 h-4 w-4" />
-                            Ver Detalhe
+                            {t("mensagens.actions.viewDetail")}
                           </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem onClick={() => toggleLida({ id: msg.id, lida: !msg.lida })}>
                           {msg.lida ? (
-                            <><Mail className="mr-2 h-4 w-4" />Marcar como não lida</>
+                            <><Mail className="mr-2 h-4 w-4" />{t("mensagens.actions.markUnread")}</>
                           ) : (
-                            <><MailOpen className="mr-2 h-4 w-4" />Marcar como lida</>
+                            <><MailOpen className="mr-2 h-4 w-4" />{t("mensagens.actions.markRead")}</>
                           )}
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
@@ -200,7 +202,7 @@ export default function MensagensLista() {
                           onClick={() => setDeleteId(msg.id)}
                         >
                           <Trash2 className="mr-2 h-4 w-4" />
-                          Eliminar
+                          {t("mensagens.actions.delete")}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -216,19 +218,19 @@ export default function MensagensLista() {
       <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Eliminar mensagem?</AlertDialogTitle>
+            <AlertDialogTitle>{t("mensagens.deleteDialog.title")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação é irreversível. A mensagem será permanentemente eliminada.
+              {t("mensagens.deleteDialog.description")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               disabled={isDeleting}
             >
-              {isDeleting ? "A eliminar..." : "Eliminar"}
+              {isDeleting ? t("mensagens.deleteDialog.deleting") : t("mensagens.actions.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

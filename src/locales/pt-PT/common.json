@@ -105,5 +105,54 @@
     "officeAvailable": "A secretaria paroquial está disponível para esclarecer qualquer dúvida.",
     "phone": "Tel",
     "hours": "Seg-Sex: 9h30-12h30, 14h30-18h"
+  },
+  "contactPage": {
+    "title": "Contacto",
+    "subtitle": "Entre em contacto com a secretaria paroquial.",
+    "office": {
+      "title": "Secretaria Paroquial",
+      "address": "Morada",
+      "phone": "Telefone",
+      "email": "Email",
+      "hours": "Horário de atendimento"
+    },
+    "form": {
+      "title": "Enviar Mensagem",
+      "description": "Preencha o formulário e entraremos em contacto consigo o mais brevemente possível.",
+      "name": "Nome *",
+      "namePlaceholder": "O seu nome",
+      "email": "Email *",
+      "emailPlaceholder": "email@exemplo.com",
+      "phone": "Telefone",
+      "phonePlaceholder": "+351 ...",
+      "subject": "Assunto *",
+      "subjectPlaceholder": "Selecione o assunto",
+      "message": "Mensagem *",
+      "messagePlaceholder": "Escreva a sua mensagem...",
+      "submit": "Enviar mensagem",
+      "sending": "A enviar..."
+    },
+    "subjects": {
+      "informacao": "Informação geral",
+      "sacramento": "Sacramentos",
+      "catequese": "Catequese",
+      "certidao": "Certidões",
+      "evento": "Eventos",
+      "outro": "Outro assunto"
+    },
+    "success": {
+      "title": "Mensagem enviada",
+      "description": "Obrigado pelo seu contacto. Entraremos em contacto consigo o mais brevemente possível.",
+      "sendAnother": "Enviar outra mensagem"
+    },
+    "errors": {
+      "sendFailed": "Erro ao enviar mensagem. Tente novamente."
+    },
+    "validation": {
+      "nameMin": "O nome deve ter pelo menos 2 caracteres",
+      "emailInvalid": "Email inválido",
+      "subjectRequired": "Selecione um assunto",
+      "messageMin": "A mensagem deve ter pelo menos 10 caracteres"
+    }
   }
 }

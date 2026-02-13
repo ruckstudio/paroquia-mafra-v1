@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
 import { pt } from "date-fns/locale";
+import { enUS } from "date-fns/locale";
 import {
   ArrowLeft,
   User,
@@ -35,12 +37,15 @@ import { useMensagem, useMensagens } from "@/hooks/useMensagens";
 export default function MensagemDetalhe() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation("admin");
   const { data: mensagem, isLoading } = useMensagem(id);
   const { toggleLida, deleteMensagem, isDeleting } = useMensagens();
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [markedAsRead, setMarkedAsRead] = useState(false);
   const [replyText, setReplyText] = useState("");
   const [showReplyForm, setShowReplyForm] = useState(false);
+
+  const dateLocale = i18n.language === "pt-PT" ? pt : enUS;
 
   // Auto-mark as read
   useEffect(() => {
@@ -80,13 +85,19 @@ export default function MensagemDetalhe() {
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <MessageSquare className="h-12 w-12 text-muted-foreground" />
-        <p className="mt-4 text-muted-foreground">Mensagem não encontrada</p>
+        <p className="mt-4 text-muted-foreground">{t("mensagens.detail.notFound")}</p>
         <Button variant="outline" className="mt-4" onClick={() => navigate("/admin/mensagens")}>
-          Voltar à lista
+          {t("mensagens.detail.backToList")}
         </Button>
       </div>
     );
   }
+
+  const formattedDate = format(
+    new Date(mensagem.created_at),
+    i18n.language === "pt-PT" ? "d 'de' MMMM 'de' yyyy 'às' HH:mm" : "MMMM d, yyyy 'at' HH:mm",
+    { locale: dateLocale }
+  );
 
   return (
     <div className="space-y-6">
@@ -100,26 +111,25 @@ export default function MensagemDetalhe() {
             <div className="flex items-center gap-3">
               <h1 className="font-serif text-2xl font-semibold text-foreground">{mensagem.assunto}</h1>
               <Badge variant={mensagem.lida ? "secondary" : "default"}>
-                {mensagem.lida ? "Lida" : "Nova"}
+                {mensagem.lida ? t("mensagens.status.read") : t("mensagens.status.new")}
               </Badge>
             </div>
             <p className="mt-1 text-sm text-muted-foreground">
-              Recebida em{" "}
-              {format(new Date(mensagem.created_at), "d 'de' MMMM 'de' yyyy 'às' HH:mm", { locale: pt })}
+              {t("mensagens.detail.receivedAt", { date: formattedDate })}
             </p>
           </div>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={handleToggleLida}>
             {mensagem.lida ? (
-              <><Mail className="mr-2 h-4 w-4" />Marcar não lida</>
+              <><Mail className="mr-2 h-4 w-4" />{t("mensagens.detail.markUnread")}</>
             ) : (
-              <><MailOpen className="mr-2 h-4 w-4" />Marcar lida</>
+              <><MailOpen className="mr-2 h-4 w-4" />{t("mensagens.detail.markRead")}</>
             )}
           </Button>
           <Button variant="destructive" size="sm" onClick={() => setShowDeleteDialog(true)}>
             <Trash2 className="mr-2 h-4 w-4" />
-            Eliminar
+            {t("mensagens.actions.delete")}
           </Button>
         </div>
       </div>
@@ -131,7 +141,7 @@ export default function MensagemDetalhe() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <MessageSquare className="h-5 w-5" />
-                Mensagem
+                {t("mensagens.detail.message")}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -144,34 +154,34 @@ export default function MensagemDetalhe() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Reply className="h-5 w-5" />
-                Responder
+                {t("mensagens.detail.reply")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {!showReplyForm ? (
                 <Button variant="outline" className="w-full" onClick={() => setShowReplyForm(true)}>
                   <Reply className="mr-2 h-4 w-4" />
-                  Escrever resposta para {mensagem.nome}
+                  {t("mensagens.detail.replyTo", { name: mensagem.nome })}
                 </Button>
               ) : (
                 <>
                   <div className="rounded-lg bg-muted/50 p-3 text-sm">
                     <p className="text-muted-foreground">
-                      <span className="font-medium text-foreground">Para:</span> {mensagem.nome} &lt;{mensagem.email}&gt;
+                      <span className="font-medium text-foreground">{t("mensagens.detail.to")}</span> {mensagem.nome} &lt;{mensagem.email}&gt;
                     </p>
                     <p className="text-muted-foreground">
-                      <span className="font-medium text-foreground">Assunto:</span> Re: {mensagem.assunto}
+                      <span className="font-medium text-foreground">{t("mensagens.detail.subject")}</span> Re: {mensagem.assunto}
                     </p>
                   </div>
                   <Textarea
-                    placeholder="Escreva a sua resposta..."
+                    placeholder={t("mensagens.detail.replyPlaceholder")}
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
                     className="min-h-[150px] resize-y"
                   />
                   <div className="flex items-center gap-2 rounded-md bg-muted/50 p-3 text-xs text-muted-foreground">
                     <Info className="h-4 w-4 shrink-0" />
-                    <span>O envio de email será ativado após integração com o serviço Resend.</span>
+                    <span>{t("mensagens.detail.resendNotice")}</span>
                   </div>
                   <Separator />
                   <div className="flex gap-2 justify-end">
@@ -180,11 +190,11 @@ export default function MensagemDetalhe() {
                       size="sm"
                       onClick={() => { setShowReplyForm(false); setReplyText(""); }}
                     >
-                      Cancelar
+                      {t("mensagens.detail.cancel")}
                     </Button>
                     <Button size="sm" disabled={!replyText.trim()}>
                       <Send className="mr-2 h-4 w-4" />
-                      Enviar resposta
+                      {t("mensagens.detail.sendReply")}
                     </Button>
                   </div>
                 </>
@@ -196,20 +206,20 @@ export default function MensagemDetalhe() {
         {/* Contact Info */}
         <Card>
           <CardHeader>
-            <CardTitle>Dados de Contacto</CardTitle>
+            <CardTitle>{t("mensagens.detail.contactInfo")}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
               <User className="h-5 w-5 text-muted-foreground" />
               <div>
-                <p className="text-xs text-muted-foreground">Nome</p>
+                <p className="text-xs text-muted-foreground">{t("mensagens.detail.name")}</p>
                 <p className="font-medium">{mensagem.nome}</p>
               </div>
             </div>
             <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
               <Mail className="h-5 w-5 text-muted-foreground" />
               <div>
-                <p className="text-xs text-muted-foreground">Email</p>
+                <p className="text-xs text-muted-foreground">{t("mensagens.detail.email")}</p>
                 <a href={`mailto:${mensagem.email}`} className="font-medium text-primary hover:underline">
                   {mensagem.email}
                 </a>
@@ -219,7 +229,7 @@ export default function MensagemDetalhe() {
               <div className="flex items-center gap-3 rounded-lg bg-muted/50 p-3">
                 <Phone className="h-5 w-5 text-muted-foreground" />
                 <div>
-                  <p className="text-xs text-muted-foreground">Telefone</p>
+                  <p className="text-xs text-muted-foreground">{t("mensagens.detail.phone")}</p>
                   <a href={`tel:${mensagem.telefone}`} className="font-medium text-primary hover:underline">
                     {mensagem.telefone}
                   </a>
@@ -234,19 +244,19 @@ export default function MensagemDetalhe() {
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Eliminar mensagem?</AlertDialogTitle>
+            <AlertDialogTitle>{t("mensagens.deleteDialog.title")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação é irreversível. A mensagem será permanentemente eliminada.
+              {t("mensagens.deleteDialog.description")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>{t("mensagens.detail.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               disabled={isDeleting}
             >
-              {isDeleting ? "A eliminar..." : "Eliminar"}
+              {isDeleting ? t("mensagens.deleteDialog.deleting") : t("mensagens.actions.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

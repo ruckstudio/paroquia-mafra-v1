@@ -6,8 +6,10 @@
       "pendingRequests": "Pending Requests",
       "homiliesThisMonth": "Homilies this Month",
       "activeNotices": "Active Notices",
-      "upcomingEvents": "Upcoming Events"
+      "upcomingEvents": "Upcoming Events",
+      "unreadMessages": "Unread Messages"
     },
+    "noName": "No name",
     "quickActions": {
       "title": "Quick Actions",
       "newHomily": "New Homily",
@@ -226,6 +228,59 @@
       "scheduleDate": "Schedule Date",
       "saveNotes": "Save Notes",
       "back": "Back to List"
+    }
+  },
+  "mensagens": {
+    "title": "Contact Messages",
+    "subtitle": "Manage messages received through the contact form",
+    "searchPlaceholder": "Search by name, email or subject...",
+    "filters": {
+      "all": "All",
+      "unread": "Unread",
+      "read": "Read"
+    },
+    "table": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "date": "Date",
+      "status": "Status"
+    },
+    "status": {
+      "read": "Read",
+      "new": "New"
+    },
+    "actions": {
+      "viewDetail": "View Detail",
+      "markRead": "Mark as read",
+      "markUnread": "Mark as unread",
+      "delete": "Delete"
+    },
+    "empty": "No messages found",
+    "deleteDialog": {
+      "title": "Delete message?",
+      "description": "This action cannot be undone. The message will be permanently deleted.",
+      "deleting": "Deleting..."
+    },
+    "detail": {
+      "notFound": "Message not found",
+      "backToList": "Back to list",
+      "receivedAt": "Received on {{date}}",
+      "markUnread": "Mark unread",
+      "markRead": "Mark read",
+      "message": "Message",
+      "reply": "Reply",
+      "replyTo": "Write reply to {{name}}",
+      "to": "To:",
+      "subject": "Subject:",
+      "replyPlaceholder": "Write your reply...",
+      "resendNotice": "Email sending will be enabled after Resend service integration.",
+      "sendReply": "Send reply",
+      "cancel": "Cancel",
+      "contactInfo": "Contact Details",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone"
     }
   },
   "common": {
