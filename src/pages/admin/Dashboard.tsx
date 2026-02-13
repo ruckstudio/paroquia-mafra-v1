@@ -220,7 +220,7 @@ export default function Dashboard() {
           highlight={(stats?.pedidosPendentes || 0) > 0}
         />
         <StatCard
-          title="Mensagens não lidas"
+          title={t("dashboard.stats.unreadMessages")}
           value={stats?.mensagensNaoLidas || 0}
           icon={MessageSquare}
           href="/admin/mensagens"
@@ -307,7 +307,7 @@ export default function Dashboard() {
                         {t(`types.${pedido.tipo}`, { defaultValue: pedido.tipo })}
                       </p>
                       <p className="text-sm text-orange-700">
-                        {(pedido.dados as { nome?: string })?.nome || "Sem nome"}
+                        {(pedido.dados as { nome?: string })?.nome || t("dashboard.noName")}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-orange-600">
