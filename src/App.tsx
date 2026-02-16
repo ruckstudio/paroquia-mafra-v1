@@ -178,15 +178,4 @@ const App = () => (
     </BrowserRouter>
   </QueryClientProvider>
 );
-
-// Temporary placeholder component
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <div className="flex flex-col items-center justify-center py-12">
-      <h1 className="font-serif text-2xl font-semibold text-foreground">{title}</h1>
-      <p className="mt-2 text-muted-foreground">Esta página será implementada em breve.</p>
-    </div>
-  );
-}
-
 export default App;
